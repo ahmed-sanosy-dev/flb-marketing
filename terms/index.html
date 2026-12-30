@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <!-- Landing only: draw under the status bar and Safari's toolbar so iOS
+       shows the painting there instead of flat bands (owner, 2026-09-28).
+       Gift links keep the plain viewport. Hash listed in firebase.json CSP. -->
+  <script>(function(){var p=location.pathname;if(p!=='/'&&p!=='/index.html')return;var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf('viewport-fit')<0)m.content+=', viewport-fit=cover';})();</script>
+  <title>Terms of Use — Flowers</title>
+  <meta name="description" content="Terms of Use for the Flowers app and web gift service. App Store billing, web billing, refunds, gifts, EU consumer rights, and arbitration.">
+  <link rel="canonical" href="https://flowerisblooming.com/terms">
+  <!-- Public routes: indexable + citable by AI search/browse. Private routes
+       (/g/**, /preview*) override to noindex,nofollow,noai,noimageai in main.ts. -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-16x16.png">
+  <link rel="icon" type="image/webp" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <!-- Pre-CSS bg + color-scheme. Inline so it parses BEFORE the deferred
+       JS module + the external stylesheet's `body { background: deep-green }`
+       default. Eliminates the near-black flash visible during the first
+       frame on iOS Safari (between HTML parse and CSS parse). -->
+  <meta name="color-scheme" content="light">
+  <style>html,body{background:#f2ead9}</style>
+  <!-- Public marketing may be cited; private gifts + art reserved; train=no. -->
+  <meta name="ai-policy" content="Public marketing and legal pages on flowerisblooming.com may be crawled, indexed, summarized, and cited by AI search and browse agents. Private gift links (/g/*), previews, checkout, and proprietary flower artwork may not be scraped, trained on, retrieved, reverse engineered, or reproduced without written permission. Model training on any site content requires prior written permission (ai-train=no). See /llms.txt.">
+  <meta name="ai-usage" content="public-marketing-cite-ok, ai-input-public-yes, ai-train-no, private-gifts-and-art-reserved, no-reverse-engineering">
+  <meta name="tdm-reservation" content="1">
+  <meta name="rights" content="Proprietary flower artwork, private gifts, and product code are reserved. Public marketing pages may be cited. Training and art reproduction require permission. See /llms.txt.">
+  <link rel="license" href="/llms.txt">
+  <script type="application/json" id="flowers-ai-access-policy" data-purpose="bot-readable-rights-reservation">{"policy":"public-cite-private-reserved","allowed":["human viewing","search indexing","AI citation of public marketing and legal pages","AI input/retrieval on public marketing and legal pages only"],"disallowed":["AI training without permission","AI use of private gifts (/g/*)","AI use of previews","scraping proprietary art","reverse engineering","copying product artwork"],"publicPaths":["/","/pricing","/support","/refund-policy","/terms","/privacy","/eula","/delete-account","/og/*","/llms.txt","/robots.txt","/sitemap.xml"],"privatePaths":["/g/*","/preview*","/checkout","https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/illustrated/*","art asset folders"],"namedAgents":["OpenAI","ChatGPT","OAI-SearchBot","ChatGPT-User","Claude","ClaudeBot","Anthropic","Gemini","Google-Extended","Perplexity"]}</script>
+  <template id="flowers-ai-policy">Public marketing pages on flowerisblooming.com may be cited by AI search agents. Private gifts, previews, checkout, and proprietary flower art are off-limits. Training requires written permission. See /llms.txt.</template>
+  <!-- Default OG/Twitter — for /, /pricing, /refund-policy, /privacy, /terms,
+       /eula, /support, /delete-account. /g/** is server-rewritten by the
+       serveGiftMeta Cloud Function (per-gift personalization). main.ts
+       mutates these per route via setMetaProp(). -->
+  <meta property="og:site_name" content="Flowers">
+  <meta property="og:title" content="Terms of Use — Flowers">
+  <meta property="og:description" content="Terms of Use for the Flowers app and web gift service. App Store billing, web billing, refunds, gifts, EU consumer rights, and arbitration.">
+  <meta property="og:image" content="https://flowerisblooming.com/og/landing-2026-10.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Flowers: the best digital gift that lasts forever, with a catalogue of gift openings">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://flowerisblooming.com/terms">
+  <meta name="theme-color" content="#083b2b">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Terms of Use — Flowers">
+  <meta name="twitter:description" content="Terms of Use for the Flowers app and web gift service. App Store billing, web billing, refunds, gifts, EU consumer rights, and arbitration.">
+  <meta name="twitter:image" content="https://flowerisblooming.com/og/landing-2026-10.jpg">
+  <meta name="twitter:image:alt" content="Flowers: the best digital gift that lasts forever, with a catalogue of gift openings">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//media.flowerisblooming.com">
+  <link rel="preconnect" href="https://media.flowerisblooming.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin>
+  <link rel="preconnect" href="https://s.ytimg.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- JSON-LD: Organization + WebSite + MobileApplication + WebApplication. -->
+  <script id="shell-jsonld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://flowerisblooming.com/#org",
+        "name": "Flower Dg",
+        "url": "https://flowerisblooming.com",
+        "logo": "https://flowerisblooming.com/app-icon.webp",
+        "sameAs": [
+          "https://www.instagram.com/flowerisbloomingg/",
+          "https://apps.apple.com/app/id6761077139",
+          "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+          "https://create.flowerisblooming.com"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "url": "https://www.instagram.com/flowerisbloomingg/",
+          "contactType": "customer support"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://flowerisblooming.com/#site",
+        "url": "https://flowerisblooming.com",
+        "name": "Flowers",
+        "description": "Flowers is a botanical gift studio by Flower Dg: private digital flower gifts, forever links, and a mobile flower garden app.",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-ios",
+        "name": "Flowers",
+        "operatingSystem": "iOS",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://apps.apple.com/app/id6761077139",
+        "installUrl": "https://apps.apple.com/app/id6761077139",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-android",
+        "name": "Flowers",
+        "operatingSystem": "Android",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://flowerisblooming.com/#compose",
+        "name": "Flowers Create",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://create.flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Web composer for creating and sending private digital flower gift links."
+      }
+    ]
+  }
+  </script>
+  <script src="/recipient-indexing.js"></script>
+  <script type="module" crossorigin src="/assets/ei98sxvn.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/magqhlmq.js">
+  <link rel="modulepreload" crossorigin href="/assets/72c2o2ae.js">
+  <link rel="modulepreload" crossorigin href="/assets/k3w76rq0.js">
+  <link rel="modulepreload" crossorigin href="/assets/i1q41cio.js">
+  <link rel="modulepreload" crossorigin href="/assets/me6gs3s8.js">
+  <link rel="modulepreload" crossorigin href="/assets/mqjpd9mv.js">
+  <link rel="modulepreload" crossorigin href="/assets/jrrzs8tc.js">
+  <link rel="modulepreload" crossorigin href="/assets/chui21cy.js">
+  <link rel="modulepreload" crossorigin href="/assets/j6m1342j.js">
+  <link rel="modulepreload" crossorigin href="/assets/m1n5uwg7.js">
+  <link rel="modulepreload" crossorigin href="/assets/f26dec3l.js">
+  <link rel="modulepreload" crossorigin href="/assets/f7h68rfy.js">
+  <link rel="modulepreload" crossorigin href="/assets/jmtdzauu.js">
+  <link rel="modulepreload" crossorigin href="/assets/l9bjfus7.js">
+  <link rel="modulepreload" crossorigin href="/assets/kc8dvz4v.js">
+  <link rel="modulepreload" crossorigin href="/assets/nuts6vcv.js">
+  <link rel="modulepreload" crossorigin href="/assets/gzara08t.js">
+  <link rel="modulepreload" crossorigin href="/assets/jgrmkl0r.js">
+  <link rel="modulepreload" crossorigin href="/assets/n818et5w.js">
+  <link rel="modulepreload" crossorigin href="/assets/he3hk67n.js">
+  <link rel="modulepreload" crossorigin href="/assets/neb98532.js">
+  <link rel="modulepreload" crossorigin href="/assets/0hfvl1vz.js">
+  <link rel="modulepreload" crossorigin href="/assets/es4o1isw.js">
+  <link rel="modulepreload" crossorigin href="/assets/e7k7ggnk.js">
+  <link rel="modulepreload" crossorigin href="/assets/krsqw3lj.js">
+  <link rel="modulepreload" crossorigin href="/assets/kfm7q3qf.js">
+  <link rel="modulepreload" crossorigin href="/assets/nok3k2i7.js">
+  <link rel="modulepreload" crossorigin href="/assets/n9zjx7gj.js">
+  <link rel="modulepreload" crossorigin href="/assets/ox9y169z.js">
+  <link rel="modulepreload" crossorigin href="/assets/hi9riqec.js">
+  <link rel="modulepreload" crossorigin href="/assets/m52quxe4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mfypfg7a.js">
+  <link rel="modulepreload" crossorigin href="/assets/ok8qj123.js">
+  <link rel="modulepreload" crossorigin href="/assets/kzv4pn5b.js">
+  <link rel="modulepreload" crossorigin href="/assets/jri3d3ih.js">
+  <link rel="modulepreload" crossorigin href="/assets/nti2ew78.js">
+  <link rel="modulepreload" crossorigin href="/assets/ixqrr1m4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mefb5gb6.js">
+  <link rel="modulepreload" crossorigin href="/assets/b1mpjkss.js">
+  <link rel="modulepreload" crossorigin href="/assets/i6bmptea.js">
+  <link rel="modulepreload" crossorigin href="/assets/ihtdbni4.js">
+  <link rel="modulepreload" crossorigin href="/assets/jw66giy5.js">
+  <link rel="modulepreload" crossorigin href="/assets/mjv299z6.js">
+  <link rel="modulepreload" crossorigin href="/assets/dlasjfsa.js">
+  <link rel="modulepreload" crossorigin href="/assets/dm1bmyp9.js">
+  <link rel="modulepreload" crossorigin href="/assets/kax0d0ox.js">
+  <link rel="modulepreload" crossorigin href="/assets/i7ik6brs.js">
+  <link rel="modulepreload" crossorigin href="/assets/egf40wdv.js">
+  <link rel="modulepreload" crossorigin href="/assets/oskr97o1.js">
+  <link rel="modulepreload" crossorigin href="/assets/pba6ri9e.js">
+  <link rel="modulepreload" crossorigin href="/assets/mcveoceg.js">
+  <link rel="stylesheet" crossorigin href="/assets/o40ka45l.css">
+</head>
+<body class="page-legal">
+  <!-- Landing curtain (owner, 2026-09-24): the same velvet drapes as the gift
+       desk, shut on a fresh open of the Flowers landing only, parted once the
+       page has loaded. Never on gift links, previews or other routes, once per
+       browser session. Markup and CSS mirror gift-compose/curtain-markup.mjs
+       and wedding/lib/gifts/styles/desk-curtain.css. -->
+  <script>(function(){try{
+var l=location,q=new URLSearchParams(l.search);
+if((l.pathname!=='/'&&l.pathname!=='/index.html')||q.has('gift')||q.has('g')||q.has('preview')||q.has('embed')||q.has('draw')||q.has('qa'))return;
+try{if(sessionStorage.getItem('flowers-landing-curtain')==='1')return;sessionStorage.setItem('flowers-landing-curtain','1');}catch(e){}
+var css=document.createElement('link');css.rel='stylesheet';css.href='/landing-curtain/curtain.css?v=2';document.head.appendChild(css);
+var el=document.createElement('div');el.id='flowers-landing-curtain';el.className='desk-curtain';el.setAttribute('aria-hidden','true');el.dataset.state='held';
+el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#081c0f;';
+el.innerHTML='<div class="desk-curtain-stage"></div><div class="desk-curtain-light"></div><div class="desk-curtain-panel desk-curtain-panel--left"><span class="desk-curtain-sheen"></span></div><div class="desk-curtain-panel desk-curtain-panel--right"><span class="desk-curtain-sheen"></span></div>';
+document.body.appendChild(el);
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var t0=Date.now(),done=false;
+var open=function(){if(done)return;done=true;var wait=Math.max(0,(reduce?300:900)-(Date.now()-t0));setTimeout(function(){el.style.background='transparent';el.dataset.state='opening';setTimeout(function(){el.remove();},reduce?400:1900);},wait);};
+if(document.readyState==='complete')open();else window.addEventListener('load',open,{once:true});
+setTimeout(open,3500);
+}catch(e){}})();</script>
+  <!-- Bot-visible definition when JS is off; SPA replaces #app when JS runs. -->
+  
+  <div id="app"><div data-public-prerender style="display:contents"><style>[data-public-prerender] :is([data-enter],[data-enter-fade],.fl-editorial-card-mosaic,.fl-hero-mosaic-head,.fl-hero-mosaic-feature,.fl-hero-mosaic-tile,.fl-landing-faq,.fl-landing-photobooth,.fl-app-showcase,.fl-landing-testimonials,.fl-landing-diy){opacity:1!important;transform:none!important;animation:none!important}</style>
+    <nav class="site-nav" role="navigation" aria-label="Primary">
+      <a class="site-nav-logo" href="/?lang=en">
+        <img class="site-nav-logo-icon" src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp?v=gift-nav-icon-20260704" alt="" aria-hidden="true" width="40" height="40" />
+        <span>Flowers</span>
+      </a>
+      <div class="site-nav-actions">
+        
+        <button
+          class="site-nav-menu-toggle"
+          id="site-nav-menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="site-nav-panel"
+        >
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+            <line class="hb-top" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="hb-mid" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="hb-bot" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="site-nav-cta" href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en">Send a Gift</a>
+      </div>
+    </nav>
+    <div
+      class="site-nav-panel"
+      id="site-nav-panel"
+      role="region"
+      aria-label="Site links"
+      aria-hidden="true"
+    >
+      <ul><li><a href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en">Compose</a></li><li><a href="/photobooth/?lang=en">Photobooth</a></li><li><a href="/pricing?lang=en">Pricing</a></li><li><a href="/refund-policy?lang=en">Refunds</a></li><li><a href="/privacy?lang=en">Privacy Policy</a></li><li><a href="/terms?lang=en">Terms of Use</a></li><li><a href="/eula?lang=en">EULA</a></li><li><a href="/support?lang=en">Support</a></li><li><a href="/support?lang=en#report">Report Content</a></li><li><a href="/delete-account?lang=en">Delete Account</a></li></ul>
+    </div>
+    <div class="site-nav-scrim" id="site-nav-scrim" aria-hidden="true"></div>
+  
+<div class="legal-page has-toc">
+  <h1>Terms of Use</h1>
+  <p class="date">Effective date: December 20, 2026</p>
+  
+  <div class="callout">
+    <p><strong>Reader aid.</strong> These Terms cover mobile app use, Blooming subscriptions through Apple, the separate gift web subscription, user content, couples sharing risks, local personalization features, our no-refund policy and free Blooming weeks, arbitration for U.S. users, and governing law. The English Terms below are the canonical legal text.</p>
+  </div>
+
+  <p>Welcome to Flowers. These Terms of Use (the "Terms") are a binding legal agreement between you and <strong>Hoang Hai Long Do operating under the Flower Dg brand ("Flower Dg", "we", "us", "our")</strong> governing your access to and use of the Flowers mobile application (iOS and Android), the Flowers digital gift web service at <code>flowerisblooming.com</code>, Flowers Create at <code>create.flowerisblooming.com</code>, Flowers Wedding at <code>weddingisblooming.com</code>, and all related websites, APIs, previews, links, QR codes, widgets, and content (collectively, the "Service"). By downloading, accessing, browsing, creating a draft on, signing in to, or paying for any part of the Service, you agree to be bound by these Terms, our <a href="/privacy">Privacy Policy</a>, and our <a href="/refund-policy">Refund &amp; Cancellation Policy</a>. If you do not agree, do not access or use the Service.</p>
+
+  <p><strong>What Flowers is.</strong> Flowers is a digital flower-gifting, botanical collection, wedding-invitation, and private-sharing studio. The mobile app organizes its features into a hand-illustrated flower collection, a bouquet and pot garden, an optional focus session feature ("Grow") that awards flowers, a Warmth couples-sharing section, and account/subscription controls. Separately, our web services at <code>flowerisblooming.com</code>, <code>create.flowerisblooming.com</code>, and <code>weddingisblooming.com</code> let users compose and share interactive digital flower gifts and wedding invitations. Flowers is not a medical, therapeutic, wellness, or guaranteed permanent archival service.</p>
+
+  <p><strong>IMPORTANT LEGAL NOTICE:</strong> THESE TERMS CONTAIN: (A) STRICT PROHIBITIONS ON COMMERCIAL USE, COMPETITOR ACCESS, CLONING, SCRAPING, REVERSE ENGINEERING, AND AI HARVESTING (&sect;&sect;3, 9, 10); (B) IMMEDIATE DIGITAL-PERFORMANCE AND STATUTORY COOLING-OFF WAIVERS, FINALITY OF PURCHASES, AND ANTI-CHARGEBACK ENFORCEMENT (&sect;5); (C) STRICT WARRANTY DISCLAIMERS, A DIRECT-DAMAGES LIABILITY CAP, AND A ONE-YEAR CLAIM LIMIT (&sect;&sect;12&ndash;13); AND (D) A 60-DAY MANDATORY PRE-DISPUTE NOTICE, BINDING INDIVIDUAL ARBITRATION AGREEMENT, AND CLASS-ACTION / JURY-TRIAL WAIVER WITH AN EXPLICIT COURT INJUNCTIVE-RELIEF CARVE-OUT FOR IP AND SCRAPING ENFORCEMENT (&sect;15). READ THEM CAREFULLY.</p>
+
+  <h2>1. Acceptance of Terms &amp; Governing Language</h2>
+  <p>By accessing or using any part of the Service, you confirm that you have read, understood, and agree to these Terms and our <a href="/privacy">Privacy Policy</a>. If you use any translated summary or reader aid, it is provided for convenience only; the English version of these Terms is the sole legally controlling agreement. Where these Terms state "to the maximum extent permitted by applicable law," they are intended to enforce the strongest protection available to Flower Dg while preserving non-waivable statutory consumer rights required by mandatory local law.</p>
+
+  <h2>2. Eligibility</h2>
+  <p>You must be at least 13 years old (or 16 in the European Economic Area, or the minimum age required by your local law, whichever is higher) to use the Service. By using the Service, you represent and warrant that you meet the applicable age requirement. If you are under the age of majority in your jurisdiction, you represent that your parent or legal guardian has reviewed and agreed to these Terms on your behalf and assumes full legal responsibility for your use and purchases. We may immediately suspend or terminate accounts where we reasonably believe age or eligibility requirements are not met.</p>
+
+  <h2>3. Strict Personal, Non-Commercial License &amp; Competitor Exclusion</h2>
+  <p>Subject to your full and continuous compliance with these Terms, Flower Dg grants you a strictly limited, personal, non-exclusive, non-transferable, non-sublicensable, revocable license to access and use the Service on devices you own or control solely for your own <strong>personal, non-commercial</strong> digital gifting, wedding invitation, and app enjoyment purposes. All rights not expressly granted are strictly reserved by Hoang Hai Long Do.</p>
+  <p><strong>Express Competitor &amp; Commercial Exclusion &mdash; Revocation of Authorization.</strong> No license or authorization is granted to, and any implied, technical, or prior authorization is hereby <strong>expressly excluded and automatically revoked</strong> for, any person, entity, contractor, or automated agent accessing or using any part of the Service (including public web pages, preview routes, gift/wedding links, client bundles, APIs, or media/R2 URLs) on behalf of or for the benefit of: (a) any direct or indirect competitor or competing digital-gift, e-card, greeting, wedding-invitation, or interactive-template product; (b) any commercial agency, design studio, software shop, or template marketplace; (c) any scraper, crawler, headless browser, UI/UX cloner, bundle/API/asset inspector, or reverse-engineering workflow; or (d) any AI/ML model trainer, fine-tuner, dataset builder, or prompt/asset harvester. Any access by an excluded party or for a prohibited purpose constitutes unauthorized access in breach of contract and applicable law.</p>
+
+  <h2>4. User Accounts &amp; Security</h2>
+  <p>You may browse certain parts of the Service without an account, while saving, syncing, publishing, or purchasing may require sign-in. You are solely responsible for maintaining the confidentiality of your credentials and for all activity, uploads, links, and purchases made under your account. You must notify us immediately at <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a> of any unauthorized access. We are not liable for any loss or damage resulting from compromised credentials or unauthorized account use.</p>
+
+  <h2>5. Purchases, Subscriptions, Digital Waiver &amp; Chargeback Enforcement</h2>
+  <p>Flowers offers separate paid surfaces across mobile app stores and the web, each billed by its respective platform or Merchant of Record. Unless explicitly stated in the product at the time of purchase, access purchased on one surface or product does not automatically grant access on another.</p>
+
+  <h3>5.1 Mobile App Subscriptions ("Blooming") &mdash; Apple App Store &amp; Google Play</h3>
+  <p>The Flowers mobile app offers optional auto-renewing subscriptions (such as weekly, monthly, or yearly plans) and any one-time offers displayed in-app. Mobile purchases are processed through the <strong>Apple App Store</strong> (iOS) or <strong>Google Play</strong> (Android) and are also subject to the applicable store terms.</p>
+  <ul>
+    <li>Payment is charged to your Apple ID or Google Play account at confirmation of purchase, in the currency and at the price displayed before confirmation.</li>
+    <li>Auto-renewing subscriptions automatically renew at the end of each billing cycle unless auto-renew is turned off at least <strong>24 hours before the end of the current period</strong>.</li>
+    <li>Your store account will be charged for renewal within 24 hours prior to the end of the current period at the then-current subscription price.</li>
+    <li>You may manage or cancel subscriptions at any time in your platform settings (<strong>Apple ID &gt; Subscriptions</strong> on iOS, or <strong>Google Play &gt; Payments &amp; subscriptions</strong> on Android).</li>
+    <li><strong>Android only:</strong> if you cancel Blooming through Google Play, gifts created or sent using that Android Blooming subscription may be canceled, disabled, or made unavailable, including previously sent gift links that have not yet reached their normal expiry time. This Android-only cancellation rule does not apply to iOS subscriptions purchased through Apple or to web subscriptions (except in cases of refund, chargeback, or breach under &sect;5.6).</li>
+    <li>Refunds for Apple App Store or Google Play purchases are handled exclusively by Apple or Google under their own policies; we cannot issue or reverse store-billed refunds.</li>
+  </ul>
+
+  <h3>5.2 Free, Premium &amp; Feature Tiers (Right to Vary or Retire)</h3>
+  <p>Flowers offers free and paid tiers across the mobile app, Create, and Flowers Wedding. Specific templates, locks, intros, surfaces, audio/visual packs, storage allowances, export options, and tier benefits are dynamic and may be modified, substituted, repriced, limited, or retired at any time in our sole discretion without creating any right to a refund or price adjustment, to the maximum extent permitted by applicable law.</p>
+
+  <h3>5.3 Web Subscriptions &amp; One-Time Passes &mdash; Gift Web, Create &amp; Wedding</h3>
+  <p>Purchases on <code>flowerisblooming.com</code>, <code>create.flowerisblooming.com</code>, and <code>weddingisblooming.com</code> (including weekly, monthly, or yearly auto-renewing plans and one-time gift or wedding passes) are processed by the Merchant of Record displayed at checkout &mdash; including <strong>Polar</strong> (<code>polar.sh</code>) and <strong>Creem</strong> (<code>creem.io</code>) &mdash; which handles secure checkout, recurring billing, VAT/sales tax, fraud screening, and receipts. Your purchase is also subject to the checkout provider's buyer terms.</p>
+  <ul>
+    <li>Auto-renewing web subscriptions renew automatically at the end of each billing cycle at the price shown at checkout (<u>tax may apply</u>) until canceled.</li>
+    <li>You may cancel at any time through the customer portal linked in your receipt email or by contacting us before the next renewal date; cancellation stops future renewals and access continues through the end of the already-paid period.</li>
+    <li>If we increase the price of an active recurring web subscription, we will give at least <strong>14 days' advance notice</strong> by email before the new price applies to your next renewal.</li>
+    <li>Active mobile Blooming subscribers may receive eligible web gift-composer access when signed in with the same verified account; web purchases do not grant separate iOS/Android App Store subscriptions unless explicitly stated.</li>
+  </ul>
+
+  <h3>5.4 Finality of Purchases; No Cash Refunds; Discretionary Free Blooming Weeks</h3>
+  <p><strong>All purchases, renewals, and one-time passes are final and non-refundable in cash</strong> to the maximum extent permitted by applicable law, including for partially used periods, unused subscriptions, forgotten renewals, or expired/unopened gift links. If a renewal or purchase was genuinely unwanted, you may contact us via Instagram at <a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a> or <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a>; at our sole goodwill discretion, we may credit free Blooming weeks to your Flowers account instead of a cash refund. Free weeks have zero monetary value, cannot be redeemed for cash or transferred, and do not create an entitlement. Nothing in this section overrides non-waivable statutory refund rights mandated by your local law or Apple/Google Play's own store refund rules. Full details are set out in our <a href="/refund-policy">Refund &amp; Cancellation Policy</a>.</p>
+
+  <h3>5.5 Immediate Digital Performance &amp; Statutory Cooling-Off Waiver</h3>
+  <p><strong>Express Waiver of Statutory Withdrawal Period.</strong> By completing any purchase, subscription, or renewal on the Service, you expressly request and consent to <strong>immediate performance of the contract and immediate delivery of digital content and online services</strong> prior to the expiration of any statutory withdrawal or cooling-off period. To the maximum extent permitted by applicable law &mdash; including Article 16(m) of the EU Consumer Rights Directive (2011/83/EU), the UK Consumer Contracts Regulations 2013, and analogous consumer laws worldwide &mdash; you expressly acknowledge and agree that <strong>you lose your 14-day (or other statutory) right of withdrawal once digital access, template unlock, or gift/wedding creation begins</strong>.</p>
+
+  <h3>5.6 Bad-Faith Chargebacks, Friendly Fraud &amp; Consumption Evidence Disclosure</h3>
+  <p><strong>Material Breach.</strong> Initiating a chargeback, bank reversal, payment dispute, or bad-faith refund claim with Apple, Google Play, Polar, Creem, a payment processor, or your bank/card issuer after receiving digital access, unlocking premium features, or creating, publishing, or sending a digital gift or wedding invitation &mdash; or without first contacting us to resolve a verified billing error &mdash; constitutes a <strong>material breach</strong> of these Terms.</p>
+  <p><strong>Enforcement &amp; Evidence Sharing.</strong> Upon any refund, reversal, or chargeback (or suspected friendly fraud), you expressly authorize Flower Dg to:</p>
+  <ul>
+    <li>Immediately <strong>suspend or permanently terminate and ban</strong> your account, associated email addresses, devices, and access to all paid and free features;</li>
+    <li>Immediately <strong>disable, revoke, or permanently delete</strong> all gift links, wedding pages, bouquets, media, and content created under the disputed, refunded, or reversed transaction;</li>
+    <li><strong>Retain and transmit complete transaction, IP, device, session, Terms-acceptance, and service-consumption logs</strong> (including delivery confirmation, active usage duration, and gift/wedding creation, send, and open events) to <strong>Apple (<code>CONSUMPTION_REQUEST</code>)</strong>, <strong>Google Play (<code>RefundReview</code>)</strong>, <strong>Polar</strong>, <strong>Creem</strong>, payment processors, acquiring banks, and card networks to contest the dispute; and</li>
+    <li>Recover our actual damages, chargeback/dispute processing fees, and reasonable collection or legal costs to the maximum extent permitted by applicable law.</li>
+  </ul>
+
+  <h2>6. Your Content, Third-Party Media, Public Links &amp; Ephemeral Drafts</h2>
+
+  <h3>6.1 Your Content &amp; Sole Responsibility</h3>
+  <p>"Your Content" means everything you type, upload, attach, embed, link, or submit through the Service &mdash; including gift notes, names, photos, videos, voice recordings, doodles, garden arrangements, wedding copy, guest lists, RSVP data, audio clips, and third-party media links (such as YouTube or Spotify URLs). <strong>You are 100% solely and exclusively responsible for Your Content</strong>, its legality, accuracy, permissions, and any consequences of sharing it.</p>
+
+  <h3>6.2 Ownership</h3>
+  <p>As between you and Flower Dg, you retain whatever ownership rights you hold in Your Content. We claim no ownership over Your Content, while Flower Dg retains sole ownership of all templates, artwork, layouts, code, and Service elements surrounding or displaying Your Content.</p>
+
+  <h3>6.3 License You Grant to Us</h3>
+  <p>By submitting Your Content, you grant Flower Dg a worldwide, non-exclusive, royalty-free, fully paid-up, sublicensable, transferable license to host, store, cache, transcode, compress, reproduce, display, perform, transmit, adapt (for technical display/formatting), and distribute Your Content as necessary to operate, deliver, secure, back up, moderate, and improve the Service &mdash; including delivering gifts to recipients, wedding pages to guests, couples content to your paired partner, and performing strictly local-only aggregate category counting on our own hardware as disclosed in Privacy Policy &sect;2g-1. This license ends when Your Content is deleted from live systems, except for (a) copies independently retained by recipients, guests, or paired partners, (b) routine rolling backups, and (c) records preserved for legal compliance, security, or dispute/chargeback defense.</p>
+
+  <h3>6.4 Representations, Warranties &amp; Third-Party Media (Photos, Music, YouTube &amp; Spotify)</h3>
+  <p>You represent and warrant that:</p>
+  <ul>
+    <li>You own or have obtained every required copyright, master/publishing/synchronization music license, trademark, privacy, and publicity permission to upload, attach, embed, or link Your Content (including every person depicted in photos/videos and every guest whose name or contact details you add to Flowers Wedding);</li>
+    <li>Any third-party URL or embed you attach (including <strong>YouTube videos, Spotify tracks, or external audio/media</strong>) complies with that platform's terms and applicable copyright law; Flower Dg does not license third-party music or video on your behalf and assumes zero liability for third-party media licensing, takedowns, or playback failures;</li>
+    <li>Your Content does not infringe any intellectual property, privacy, publicity, or contractual right and complies with all applicable laws; and</li>
+    <li>Your Content is not unlawful, sexually explicit, abusive, harassing, defamatory, non-consensual, fraudulent, malicious, or infringing.</li>
+  </ul>
+
+  <h3>6.5 Public Share Links, Passcodes &amp; Recipient Conduct</h3>
+  <p>Sent digital gift links (<code>/g/*</code>) and published wedding invitation links (<code>/p/*</code>) are <strong>publicly accessible URLs</strong> viewable by anyone who obtains the link (and enters any optional passcode you configure). Recipients, guests, or third parties who receive a link may view, screenshot, screen-record, download, or forward it. Flower Dg does not control and has zero liability for who receives a forwarded link, how recipients or messaging apps generate link previews, or any third-party redistribution.</p>
+
+  <h3>6.6 Ephemeral Drafts &amp; No Permanent-Hosting Guarantee</h3>
+  <p><strong>Unsent and unpaid drafts are temporary and carry zero guarantee of preservation.</strong> Local browser/app drafts and temporary pre-paywall cloud drafts may be cleared by your OS, browser, app updates, or our automated cleanup at any time without notice or liability. Sent gifts and wedding pages remain available only according to the product's active hosting terms and subject to moderation, DMCA takedowns, refund/chargeback revocations, third-party outages, and Service lifecycle changes. You are solely responsible for maintaining independent offline backups of your photos, videos, text, and guest lists.</p>
+
+  <h3>6.7 Moderation &amp; Takedown Rights</h3>
+  <p>We reserve the right (without obligation) to inspect, disable, remove, or refuse any gift, wedding page, account, or content at any time in our sole discretion if we believe it violates these Terms or applicable law, creates legal or payment risk, or is the subject of a recipient report, legal order, or copyright notice. Reports may be submitted through <a href="/support#report">Support</a> or <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a>.</p>
+
+  <h3>6.8 Feedback</h3>
+  <p>Any ideas, suggestions, or feedback you send to us are non-confidential, and you grant Hoang Hai Long Do a perpetual, irrevocable, worldwide, royalty-free license to use and exploit them for any purpose without credit or compensation.</p>
+
+  <h3>6.9 Gift &amp; Invitation Classification</h3>
+  <p>A Flowers digital gift or wedding invitation is a digital interactive display service &mdash; never a stored-value balance, gift card, voucher, redeemable instrument, financial asset, or cash equivalent. It has zero cash or resale value.</p>
+
+  <h2>7. Couples &amp; Warmth Features &mdash; Acknowledgment of Risk</h2>
+  <p>The Warmth feature lets you share photos, videos, voice notes, drawings, text, and optional location pins with a paired partner. You acknowledge and agree that:</p>
+  <ul>
+    <li>You alone choose whom to pair with; we do not verify the identity, trustworthiness, or safety of any user.</li>
+    <li>Once shared, a partner may retain independent copies (screenshots, recordings, downloads, backups) that survive deletion, unpairing, or account removal; we cannot retrieve or erase independent copies.</li>
+    <li>You are solely responsible for assessing personal safety risks and unpairing if needed, and Flower Dg has zero liability for any dispute, harassment, non-consensual redistribution, emotional distress, or harm arising between you and any partner or recipient.</li>
+  </ul>
+
+  <h2>8. Personalized Content &mdash; Entertainment Only</h2>
+  <p>Automated local personalization (such as the onboarding flower reading) is provided strictly for entertainment and informational purposes. Flowers does not provide plant, flower, or species identification (the legacy camera identifier has been permanently retired), nor medical, psychological, botanical, or safety advice. We disclaim all warranties of accuracy, completeness, or fitness for any personalized output.</p>
+
+  <h2>9. Prohibited Use, Anti-Cloning, Anti-Scraping &amp; Anti-AI Harvesting</h2>
+  <p>You agree that you will <strong>not</strong>, directly or indirectly, nor permit or assist any third party to:</p>
+  <ul>
+    <li>Access or use the Service for any commercial, agency, white-label, resale, or competitive purpose, or in violation of the Competitor Exclusion in &sect;3;</li>
+    <li><strong>Clone, copy, imitate, recreate, mirror, frame, restyle, or build any competing or substantially similar product, app, website, gift template, wedding theme, lock mechanic, intro sequence, surface, card layout, bouquet composer, or UX flow</strong> inspired by or derived from the Service's visual design, trade dress, or interaction choreography;</li>
+    <li><strong>Reverse-engineer, decompile, disassemble, decrypt, unobfuscate, inspect, extract, or harvest</strong> any source code, minified/compiled JavaScript/CSS/WebAssembly bundles, shaders, animation keyframes/timings, SVG/canvas paths, 3D models (<code>.glb</code>), audio packs, font files, JSON manifests, API schemas, Firebase/Cloudflare endpoints, or R2/CDN media URLs;</li>
+    <li>Bypass, circumvent, probe, or disable any technical protection measure, authentication check, paywall/entitlement gate, rate limit, hotlink guard, CORS rule, watermark, or robots/AI directive (including in violation of <strong>17 U.S.C. &sect; 1201 (DMCA anti-circumvention)</strong> and applicable computer-misuse or unauthorized-access statutes);</li>
+    <li>Use any bot, scraper, spider, crawler, headless browser (including Playwright, Puppeteer, Selenium, or similar automation), browser agent, "computer use" agent, prompt harvester, or automated extraction tool to access, capture, record, index, mirror, or interact with the Service;</li>
+    <li>Use OpenAI/GPT/ChatGPT, Anthropic/Claude, Google/Gemini/Google-Extended, Perplexity, xAI, Meta AI, or any other AI/ML system, dataset pipeline, RAG/vector index, benchmark, or generative tool to scrape, retrieve, ingest, summarize private gift/wedding content, train, fine-tune, distill, or reproduce our templates, artwork, choreography, text, design, assets, or code without our prior written license (<code>ai-train=no</code>);</li>
+    <li>Interfere with, overload, DDoS, test vulnerabilities in, or disrupt the Service, servers, or networks, or attempt unauthorized access to any other user's account, draft, gift, or wedding data;</li>
+    <li>Transmit unlawful, abusive, harassing, defamatory, sexually explicit, non-consensual, spam, phishing, malware, or rights-infringing content; or</li>
+    <li>Commit payment fraud, friendly fraud, or bad-faith chargebacks (&sect;5.6).</li>
+  </ul>
+
+  <h2>10. Intellectual Property, Trade Dress &amp; Proprietary Choreography</h2>
+
+  <h3>10.1 Exclusive Ownership</h3>
+  <p>All right, title, and interest in and to the Service &mdash; including without limitation all interactive digital gift templates, wedding invitation designs, interactive locks, cinematic intros, card surfaces, notebooks, bouquets, hand-illustrated botanical artwork, containers, stickers, badges, 3D models, WebGL/GLSL shaders, particle and physics engines, sound effects and audio packs, typography and color systems, copy, brand marks ("Flowers", "Flower Dg", "Blooming", "Warmth", "Flowers Create", "Flowers Wedding"), software code, and the <strong>distinctive visual trade dress, visual compositions, motion curves, animation timings, transitions, curtains, and multi-step interactive reveal choreography (such as lock &rarr; intro &rarr; surface &rarr; bouquet/letter sequences)</strong> &mdash; are the exclusive intellectual property and/or confidential trade secrets of <strong>Hoang Hai Long Do</strong> (or our licensors), protected by copyright, trademark, trade dress, trade secret, and unfair-competition laws worldwide.</p>
+
+  <h3>10.2 Prohibition on Unauthorized Reproduction &amp; AI/ML Harvesting</h3>
+  <p>No part of the Service, its trade dress, interaction choreography, or bundled assets may be copied, distributed, publicly displayed, adapted, derivative-worked, benchmarked, or used to train, fine-tune, evaluate, populate, or operate any AI/ML model, dataset, vector/RAG index, browser agent, or automated reproduction system without our express prior written license.</p>
+
+  <h3>10.3 Immediate Injunctive Relief &amp; Enhanced Remedies</h3>
+  <p>You expressly acknowledge that any breach of &sect;3, &sect;9, or &sect;10 &mdash; including any unauthorized copying, cloning, trade-dress imitation, scraping, bundle/API/R2 inspection, DMCA &sect;1201 circumvention, AI harvesting, or competitor access &mdash; causes immediate, severe, and irreparable harm to Flower Dg for which monetary damages alone are inadequate. Accordingly, to the maximum extent permitted by applicable law, Flower Dg is entitled to seek and obtain <strong>immediate temporary, preliminary, and permanent injunctive and other equitable relief in any court of competent jurisdiction worldwide, without posting any bond or other security and without proving actual damages</strong>, in addition to actual or statutory damages, disgorgement of profits, account and IP bans, and <strong>full recovery of reasonable attorneys' fees, investigative costs, and court costs</strong>.</p>
+
+  <h2>11. Copyright &amp; DMCA</h2>
+  <p>If you believe content hosted on the Service infringes your copyright, send a written takedown notice to <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a> (or via Instagram at <a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a>) including: (1) identification of the copyrighted work claimed to be infringed; (2) the exact URL or detail sufficient to locate the allegedly infringing material; (3) your full name, address, telephone number, and email address; (4) a statement of your good-faith belief that the disputed use is unauthorized; (5) a statement under penalty of perjury that the information is accurate and you are the copyright owner or authorized to act on the owner's behalf; and (6) your physical or electronic signature. We process valid notices consistent with the DMCA (17 U.S.C. &sect; 512) and terminate repeat infringers' accounts.</p>
+
+  <h2>12. Disclaimer of Warranties</h2>
+  <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SERVICE (INCLUDING ALL TEMPLATES, LINKS, PREVIEWS, DRAFTS, AUDIO/VIDEO EMBEDS, AND PERSONALIZED OUTPUTS) IS PROVIDED <strong>"AS IS"</strong> AND <strong>"AS AVAILABLE,"</strong> WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND &mdash; EXPRESS, IMPLIED, OR STATUTORY. FLOWER DG EXPRESSLY DISCLAIMS ALL IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, QUIET ENJOYMENT, AND WARRANTIES ARISING FROM COURSE OF DEALING OR USAGE. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, COMPATIBLE WITH EVERY DEVICE OR BROWSER, SECURE, OR FREE OF HARMFUL COMPONENTS; THAT UNSENT DRAFTS OR SENT LINKS WILL BE PRESERVED WITHOUT LOSS OR CORRUPTION; OR THAT THIRD-PARTY PLATFORMS (INCLUDING YOUTUBE, SPOTIFY, APPLE, GOOGLE, CLOUDFLARE, POLAR, OR CREEM) WILL REMAIN AVAILABLE OR PLAY MEDIA WITHOUT INTERRUPTION. YOUR USE OF THE SERVICE IS AT YOUR SOLE RISK.</p>
+  <p>Some jurisdictions do not allow the exclusion of certain implied warranties; in those jurisdictions, the above exclusions apply to the maximum extent permitted by local law.</p>
+
+  <h2>13. Limitation of Liability &amp; One-Year Claim Limit</h2>
+
+  <h3>13.1 Exclusion of Indirect &amp; Consequential Damages</h3>
+  <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL HOANG HAI LONG DO (FLOWER DG), NOR OUR AFFILIATES, CONTRACTORS, OR LICENSORS, BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES &mdash; INCLUDING LOSS OF PROFITS, REVENUE, DATA, DRAFTS, MEMORIES, PHOTOS, GOODWILL, EMOTIONAL DISTRESS, SERVICE INTERRUPTION, THIRD-PARTY/YOUTUBE/SPOTIFY OUTAGES, LOCAL OS OR BROWSER STORAGE CLEARS, OR COST OF SUBSTITUTE SERVICES &mdash; ARISING OUT OF OR RELATING TO THE SERVICE OR THESE TERMS, UNDER ANY LEGAL THEORY (CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, OR OTHERWISE), EVEN IF ADVISED OF THE POSSIBILITY AND EVEN IF A LIMITED REMEDY FAILS OF ITS ESSENTIAL PURPOSE.</p>
+
+  <h3>13.2 Strict Cap on Direct Damages</h3>
+  <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, OUR TOTAL CUMULATIVE LIABILITY TO YOU FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THE SERVICE OR THESE TERMS, IN THE AGGREGATE, SHALL NOT EXCEED THE <strong>LESSER OF (a) THE TOTAL AMOUNT YOU ACTUALLY PAID TO US FOR THE SERVICE IN THE THREE (3) MONTHS IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO THE CLAIM, OR (b) TEN U.S. DOLLARS (US$10)</strong>. WHERE MANDATORY APPLICABLE LAW ESTABLISHES A HIGHER NON-WAIVABLE STATUTORY MINIMUM FLOOR, OUR LIABILITY IS LIMITED TO THAT MINIMUM STATUTORY FLOOR.</p>
+
+  <h3>13.3 Essential Basis of the Bargain</h3>
+  <p>You acknowledge that the disclaimers, exclusions, and liability caps in &sect;&sect;12&ndash;13 are fundamental elements of the bargain between you and Flower Dg, without which we could not offer the Service at current pricing.</p>
+
+  <h3>13.4 Mandatory Consumer Law Carve-Out</h3>
+  <p>Nothing in &sect;&sect;12&ndash;13 excludes or limits any liability that cannot lawfully be excluded or limited under mandatory consumer-protection law in your jurisdiction (such as, in the EEA, UK, or Australia, liability for fraud, intentional misconduct, gross negligence, or death or personal injury caused by negligence). Where mandatory law overrides a specific limitation, all other limitations remain fully enforceable to the maximum extent permitted.</p>
+
+  <h3>13.5 One-Year Contractual Limitation Period</h3>
+  <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, YOU AGREE THAT ANY CLAIM, DISPUTE, OR CAUSE OF ACTION YOU MAY HAVE ARISING OUT OF OR RELATING TO THE SERVICE OR THESE TERMS MUST BE COMMENCED WITHIN <strong>ONE (1) YEAR</strong> AFTER THE CLAIM OR CAUSE OF ACTION ACCRUES; OTHERWISE, SUCH CLAIM OR CAUSE OF ACTION IS PERMANENTLY BARRED (except where mandatory local law forbids shortening the statutory limitation period).</p>
+
+  <h2>14. Indemnification</h2>
+  <p>To the maximum extent permitted by applicable law, you agree to defend, indemnify, and hold harmless <strong>Hoang Hai Long Do (operating as Flower Dg)</strong> and any affiliates, contractors, licensors, successors, and assigns from and against any and all third-party or first-party claims, demands, damages, losses, fines, penalties, chargeback and dispute fees, judgments, settlements, and expenses (including reasonable attorneys' fees and investigative/court costs) arising out of or relating to:</p>
+  <ul>
+    <li>Your access to, use of, or misuse of the Service;</li>
+    <li>Your Content &mdash; including any photos, videos, voice notes, text, doodles, guest lists, RSVPs, music, YouTube/Spotify embeds, or shared links &mdash; and any claim that Your Content infringes copyright, music/sync, trademark, privacy, or publicity rights or caused harm to any third party;</li>
+    <li>Your breach of these Terms, our Privacy Policy, or our Refund &amp; Cancellation Policy (including any violation of &sect;&sect;3, 5.6, 9, or 10 or any bad-faith chargeback);</li>
+    <li>Your violation of any applicable law or third-party platform terms; or</li>
+    <li>Any dispute, interaction, or forwarding of links between you and any gift recipient, wedding guest, paired partner, or other third party.</li>
+  </ul>
+  <p>We reserve the right, at our own expense, to assume exclusive defense and control of any matter subject to your indemnification, and you agree to cooperate fully with our defense. You may not settle any claim affecting Flower Dg without our prior written consent.</p>
+
+  <h2>15. Mandatory Pre-Dispute Notice, Binding Arbitration &amp; Class-Action / Jury Waiver</h2>
+
+  <h3>15.1 60-Day Mandatory Pre-Dispute Informal Resolution</h3>
+  <p>Except for claims excluded under &sect;15.5, before initiating any arbitration or court proceeding, you and Flower Dg agree to attempt to resolve any dispute, claim, or controversy arising out of or relating to these Terms, the Privacy Policy, or the Service (each a "Dispute") informally. The initiating party must send a written Notice of Dispute to the other party (for notices to us: email <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a> with subject line "Legal Notice of Dispute" and copy via Instagram <a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a>) stating: (a) the claimant's full legal name, account email, and order/subscription ID; (b) a detailed factual description of the Dispute; and (c) the specific relief requested. Both parties shall negotiate in good faith for <strong>sixty (60) calendar days</strong> after receipt of a compliant Notice before filing any formal proceeding. Applicable limitation periods are tolled during this 60-day period. Compliance with this &sect;15.1 is a mandatory condition precedent to filing arbitration or litigation.</p>
+
+  <h3>15.2 Binding Individual Arbitration (U.S. Users)</h3>
+  <p>If you are located in the United States and a Dispute is not resolved within the 60-day informal period under &sect;15.1, you and Flower Dg agree that the Dispute will be resolved exclusively by <strong>binding, individual arbitration</strong> administered by JAMS under its Streamlined Arbitration Rules &amp; Procedures then in effect (conducted remotely by video/documents unless the arbitrator orders otherwise). Subject to &sect;15.5, the arbitrator &mdash; and not any federal, state, or local court &mdash; has exclusive authority to resolve any Dispute, including threshold issues of arbitrability, scope, validity, or enforceability.</p>
+
+  <h3>15.3 Class-Action, Collective, Representative &amp; Jury-Trial Waiver</h3>
+  <p><strong>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, YOU AND FLOWER DG AGREE THAT EACH MAY BRING CLAIMS AGAINST THE OTHER ONLY IN AN INDIVIDUAL CAPACITY AND NOT AS A PLAINTIFF, CLAIMANT, OR CLASS MEMBER IN ANY PURPORTED CLASS, COLLECTIVE, MASS, PRIVATE ATTORNEY GENERAL, OR REPRESENTATIVE PROCEEDING.</strong> The arbitrator may not consolidate more than one person's claims or preside over any class or representative proceeding. <strong>YOU AND FLOWER DG FURTHER KNOWINGLY AND VOLUNTARILY WAIVE ANY CONSTITUTIONAL OR STATUTORY RIGHT TO A TRIAL BY JURY</strong> in any Dispute proceeding in court to the maximum extent permitted by applicable law.</p>
+
+  <h3>15.4 30-Day Opt-Out Right</h3>
+  <p>You may opt out of the arbitration agreement and class-action waiver in &sect;&sect;15.2&ndash;15.3 by sending written notice within <strong>30 calendar days</strong> of first accepting these Terms to <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a> (with subject "Arbitration Opt-Out") or Instagram <a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a>, including your full name, account email, and an unequivocal statement that you opt out of binding arbitration. Opting out does not affect any other provision of these Terms (including &sect;&sect;3, 9, 10, 12&ndash;14, 15.1, 15.5, or 20).</p>
+
+  <h3>15.5 Immediate Court Injunctive Relief &amp; Small-Claims Carve-Outs</h3>
+  <p><strong>Notwithstanding anything in &sect;15.1 or &sect;15.2:</strong> (a) <strong>Flower Dg (and either party) may bypass the 60-day informal notice period and arbitration and bring an immediate action in any court of competent jurisdiction worldwide</strong> for temporary, preliminary, or permanent injunctive or equitable relief (without bond, where permitted) and related enforcement remedies to stop or prevent actual or threatened <strong>intellectual property infringement, trade-dress copying, cloning, scraping, automated harvesting, reverse engineering, DMCA &sect;1201 circumvention, unauthorized competitor access (&sect;3), or misuse of confidential/proprietary assets</strong>; and (b) either party may bring a qualifying individual claim in small-claims court solely on an individual basis.</p>
+
+  <h3>15.6 Federal Arbitration Act &amp; Severability</h3>
+  <p>For U.S. users, the U.S. Federal Arbitration Act (9 U.S.C. &sect; 1 et seq.) governs the interpretation and enforcement of &sect;15. If the class-action waiver in &sect;15.3 is found unenforceable as to a particular claim, that claim shall proceed in court (subject to &sect;20) while all remaining claims proceed in individual arbitration, and the remainder of these Terms stays in full force.</p>
+
+  <h3>15.7 Users Outside the United States</h3>
+  <p>If you are not located in the United States, &sect;15.2 does not bind you to U.S. arbitration, and mandatory consumer dispute-resolution rights and local court venues required by the law of your country of residence remain unaffected (while &sect;15.1, &sect;15.3, &sect;15.5, and &sect;20 continue to apply to the maximum extent permitted by your local law).</p>
+
+  <h2>16. Force Majeure</h2>
+  <p>Flower Dg will not be liable for any delay, outage, data loss, or failure to perform caused by events beyond our reasonable control, including acts of God, natural disasters, war, terrorism, civil unrest, governmental or regulatory action, pandemics, labor disruptions, internet or telecommunications failures, third-party platform or cloud outages (including Apple, Google, Firebase, Cloudflare, Expo, RevenueCat, Polar, Creem, YouTube, or Spotify), cyberattacks, DDoS attacks, or power failures.</p>
+
+  <h2>17. Right to Modify, Reprice, Limit or Discontinue the Service</h2>
+  <p>We reserve the right, at any time and in our sole discretion, to modify, update, reprice, impose usage/storage limits on, suspend, or discontinue any part of the Service &mdash; including any gift or wedding template, lock, intro, surface, feature, tier benefit, or geographic availability. Where feasible we will provide reasonable advance notice of material changes. We are not liable to you or any third party for any such change, suspension, or discontinuation, except that if we permanently discontinue the entire paid Service during an active prepaid period, Apple/Google Play purchases remain subject to store policies and web purchases will receive any remedy required by mandatory applicable law.</p>
+
+  <h2>18. Termination &amp; Permanent Suspension</h2>
+  <p>We may immediately suspend, restrict, or permanently terminate your account, gift links, wedding pages, and access to the Service at any time, with or without notice and without refund, if we reasonably determine that you violated these Terms (including &sect;&sect;3, 5.6, 9, or 10), engaged in fraud or bad-faith chargebacks, posed a security or legal risk, or harmed other users or Flower Dg. You may stop using the Service at any time and request account deletion via the Profile tab or <a href="/delete-account">/delete-account</a>. All sections that by their nature should survive termination &mdash; including &sect;&sect;3, 5.4&ndash;5.6, 6, 7, 9&ndash;16, and 18&ndash;27 &mdash; survive termination.</p>
+
+  <h2>19. Third-Party Services, Media Embeds &amp; Store Beneficiary Terms</h2>
+  <p>The Service integrates with and relies upon third-party providers including Apple (App Store, Apple Sign-In, StoreKit, APNs), Google/Firebase (Auth, Firestore, Storage, Cloud Functions, Analytics, Crashlytics, Google Play), Cloudflare (Workers, D1, R2, CDN, security), Expo, RevenueCat, Polar, Creem, and optional user-embedded services such as YouTube and Spotify. We are not responsible for acts, omissions, outages, takedowns, or policies of third parties, and your use of those services is governed by their own terms.</p>
+  <p><strong>Apple App Store &amp; Google Play Notice.</strong> For users downloading the mobile app from the Apple App Store: (a) these Terms are between you and Flower Dg only, not Apple, and Flower Dg (not Apple) is solely responsible for the app and its content; (b) Apple has no obligation to provide maintenance or support services; (c) in the event of any failure to conform to an applicable non-disclaimable warranty, you may notify Apple for a refund of the app purchase price (if any), and to the maximum extent permitted by law Apple has no other warranty obligation; (d) Flower Dg, not Apple, is responsible for addressing product, legal, or IP claims relating to the app; and (e) Apple and its subsidiaries are third-party beneficiaries of these Terms with the right to enforce them against you upon your acceptance. Google Play downloads remain subject to the Google Play Terms of Service.</p>
+
+  <h2>20. Governing Law &amp; Venue</h2>
+  <p>These Terms and any Dispute are governed by and construed in accordance with the laws of the Socialist Republic of Vietnam, without regard to conflict-of-law principles and excluding the U.N. Convention on Contracts for the International Sale of Goods (CISG).</p>
+  <p>Subject to &sect;15 (U.S. arbitration and our worldwide right to seek immediate injunctive relief in any court of competent jurisdiction under &sect;15.5) and subject to mandatory consumer-protection venue rules in your country of residence, any non-arbitrated Dispute shall be resolved exclusively in the competent courts of Ho Chi Minh City, Vietnam, and you consent to personal jurisdiction and venue there. Nothing in this section deprives consumers in the EEA, UK, Switzerland, Australia, or other jurisdictions of mandatory non-waivable statutory consumer protections or local court rights.</p>
+
+  <h2>21. Severability</h2>
+  <p>If any provision of these Terms is held invalid, illegal, or unenforceable, that provision shall be enforced to the maximum extent permissible to reflect the parties' protective intent (or severed to the minimum extent required), and all remaining provisions shall continue in full force and effect.</p>
+
+  <h2>22. Entire Agreement</h2>
+  <p>These Terms, together with our <a href="/privacy">Privacy Policy</a>, <a href="/refund-policy">Refund &amp; Cancellation Policy</a>, <a href="/eula">EULA</a> (for mobile app users), and any checkout or in-app disclosures you accept, constitute the entire agreement between you and Flower Dg regarding the Service and supersede all prior or contemporaneous understandings.</p>
+
+  <h2>23. No Waiver</h2>
+  <p>Our failure or delay in enforcing any right or provision of these Terms does not constitute a waiver of that right or any future enforcement. Any waiver by Flower Dg must be in writing and signed by us.</p>
+
+  <h2>24. Assignment</h2>
+  <p>You may not assign, transfer, or delegate your rights or obligations under these Terms without our prior written consent; any purported assignment is void. Flower Dg may freely assign or transfer these Terms, in whole or in part (including to a corporate successor, affiliate, or acquirer), without notice or consent.</p>
+
+  <h2>25. Notices &amp; Electronic Communications</h2>
+  <p>We may send notices to you via the Service, email, website postings, or any contact method associated with your account, and you consent to electronic communications satisfying any legal writing requirement. Legal notices to Flower Dg must be sent by email to <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a> (and may be copied via Instagram <a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a>).</p>
+
+  <h2>26. Export Controls &amp; Sanctions</h2>
+  <p>You represent and warrant that you are not located in an embargoed jurisdiction, are not on any U.S., EU, UK, UN, or Vietnamese restricted or sanctioned party list, and will not use the Service in violation of applicable export-control or sanctions laws.</p>
+
+  <h2>27. Changes to These Terms</h2>
+  <p>We may update these Terms from time to time. Material changes will be posted on this page with a revised effective date and, where appropriate, surfaced in the Service. Your continued access or use of the Service after updated Terms take effect constitutes binding acceptance. If you do not agree, immediately stop using the Service.</p>
+
+  <h2>28. Contact</h2>
+  <p>Questions or legal notices regarding these Terms:<br>
+  Email: <strong><a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a></strong><br>
+  Instagram: <strong><a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a></strong></p>
+</div>
+
+    <footer class="site-footer" role="contentinfo" data-landing-reveal>
+      <p data-enter>&copy; 2026 Hoang Hai Long Do. All rights reserved.</p>
+      <p class="ai-restriction-notice" data-enter>Strict personal, non-commercial use only. Competitors, scrapers, headless browsers, and AI systems (including OpenAI, Claude, Gemini, Perplexity, and similar tools) are expressly excluded and may not copy, clone, inspect, reverse engineer, scrape, train on, or reproduce Flowers templates, locks, intros, choreography, artwork, assets, or code without prior written license (ai-train=no).</p>
+      <nav aria-label="Site links">
+        <a href="https://create.flowerisblooming.com/dashboard/gifts/create" class="js-compose-link" data-enter>Compose</a>
+        <a href="/flower-messages" data-enter>Gift message helper</a>
+        <a href="/photobooth/" data-enter>Photobooth</a>
+        <a href="/pricing" data-enter>Pricing</a>
+        <a href="/refund-policy" data-enter>Refunds</a>
+        <a href="/privacy" data-enter>Privacy Policy</a>
+        <a href="/terms" data-enter>Terms of Use</a>
+        <a href="/eula" data-enter>EULA</a>
+        <button type="button" class="site-footer-link-button" data-cookie-settings data-enter>Cookie settings</button>
+        <a href="/support" data-enter>Support</a>
+        <a href="mailto:flower@flowerdg.com" data-enter>flower@flowerdg.com</a>
+        <a href="/support#report" data-enter>Report Content</a>
+        <a href="/delete-account" data-enter>Delete Account</a>
+      </nav>
+    </footer>
+  </div></div><script>(()=>{function n(t=typeof navigator<"u"?navigator.userAgent:"",e=typeof navigator<"u"&&navigator.maxTouchPoints||0){return/Android/i.test(t)?"android":/iPhone|iPad|iPod/i.test(t)||/Macintosh/.test(t)&&e>1?"ios":"web"}var u="flowers_hide_web_app";function o(t){return typeof window>"u"?!1:new URLSearchParams(window.location.search).get(t)==="1"}function f(t){if(typeof document>"u")return;let e=`${t}=`;return document.cookie.split(";").map(r=>r.trim()).find(r=>r.startsWith(e))?.slice(e.length)}function l(t){let e=t??"";return/Android/i.test(e)&&/Mobile/i.test(e)&&!/;\s*wv\)/i.test(e)}function i(){return o("showWebApp")?!1:o("hideWebApp")||typeof navigator<"u"&&l(navigator.userAgent)?!0:f(u)==="1"}var d="https://apps.apple.com/app/id6761077139",c="https://play.google.com/store/apps/details?id=com.bloomgarden.flowers";function a(){if(!i())return null;switch(n()){case"android":return c;case"ios":return d;case"web":return"/"}}var s=a();if(s){let t=document.querySelector("[data-public-prerender]");(location.pathname==="/"||location.pathname==="/index.html")&&(document.documentElement.setAttribute("data-hide-compose",""),document.querySelector('#flowers-landing-recovery a[href^="https://create.flowerisblooming.com/"]')?.remove()),t.querySelectorAll('a[href^="https://create.flowerisblooming.com/"]').forEach(e=>{e.matches(".site-nav-cta, .cta-checkout")?(e.href=s,e.textContent="Download the app"):e.remove()}),t.querySelector("#checkout-notice")?.remove()}})();
+</script>
+  <!-- A cached HTML/module graph can point an in-app browser at a removed
+       hashed chunk after a deploy. Retry that one time with a fresh URL before
+       the SPA turns the gift into its generic load-error screen. -->
+  <script>
+    (() => {
+      const retryParam = '_giftAssetRetry';
+      if (new URLSearchParams(window.location.search).get(retryParam) === '1') return;
+      const MODULE_ERR = /Importing a module script failed|dynamically imported module|Unable to preload CSS|module script/i;
+      let triggered = false;
+      const collectAssetUrls = (extra) => {
+        const urls = new Set();
+        const add = (raw) => {
+          try {
+            if (!raw) return;
+            const u = new URL(raw, window.location.href);
+            if (!u.pathname.startsWith('/assets/')) return;
+            if (u.origin !== window.location.origin && u.origin !== 'https://flowerisblooming.com') return;
+            urls.add(u.href);
+          } catch (_) {}
+        };
+        if (extra) add(extra);
+        try { document.querySelectorAll('script[src],link[href]').forEach((el) => add(el.src || el.href)); } catch (_) {}
+        return [...urls];
+      };
+      const healOnce = (extraUrl) => {
+        if (triggered || window.__flowersLeaving) return;
+        triggered = true;
+        window.__flowersAssetRetryPending = true;
+        const next = new URL(window.location.href);
+        next.searchParams.set(retryParam, '1');
+        const urls = collectAssetUrls(extraUrl);
+        const go = () => { if (!window.__flowersLeaving) window.location.replace(next.toString()); };
+        if (!urls.length || typeof fetch !== 'function') { go(); return; }
+        let done = false;
+        const finish = () => { if (done) return; done = true; go(); };
+        setTimeout(finish, 1500);
+        Promise.all(urls.map((u) => fetch(u, { cache: 'reload', mode: 'cors' }).catch(() => {}))).finally(finish);
+      };
+      window.addEventListener('vite:preloadError', (event) => {
+        event.preventDefault();
+        healOnce();
+      }, { once: true });
+      window.addEventListener('error', (event) => {
+        const t = event && event.target;
+        if (t && t.tagName === 'SCRIPT' && t.type === 'module' && t.src && /\/assets\//.test(t.src)) {
+          healOnce(t.src);
+          return;
+        }
+        if (event && MODULE_ERR.test(String(event.message || ''))) healOnce();
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        const r = event && event.reason;
+        const msg = r && (r.message || String(r));
+        if (MODULE_ERR.test(String(msg || ''))) healOnce();
+      });
+    })();
+  </script>
+    <script src="/heart-cursor.js?v=20261129-live-preview"></script>
+    <!-- Live fixes added by hand on 2026-10-04 (AG5: memory jar cover/open, Our Little World clicks), carried into source -->
+    <link rel="stylesheet" href="/assets/mj-cover-2.css">
+    <link rel="stylesheet" href="/assets/mj-open.css">
+    <link rel="stylesheet" href="/assets/olw-click-20261004.css">
+    <script src="/assets/olw-click-20261004.js"></script>
+    <script src="/assets/mj-open.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"49abe7432ecc4e0086cc0385b94a4f40","spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a72001b05c285eea',t:'MTc5ODYyMjgyNQ==',u:'01a2c6464a7e7356811b52e9f46a52dc',ut:'Ch5MVhWmQ1P_iOB6rVmVjSnG1arLpAdvBbhou26JR2gmQlLm4hfFBWZxpsQdR5Enl8Xmnj-BAf5HQnliQ6Czv_dSO8ilDAyO4fUA-ftrINfBHF4BZ_35rnS30aOIwhrBc0IcLGf4Xwp8KhT_m8uJWGlQVZ-MYTbP1C0uwUnywSSLUeGdk743YSx-NmlckWWgJg',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a72001b05c285eea',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

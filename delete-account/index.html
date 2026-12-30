@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <!-- Landing only: draw under the status bar and Safari's toolbar so iOS
+       shows the painting there instead of flat bands (owner, 2026-09-28).
+       Gift links keep the plain viewport. Hash listed in firebase.json CSP. -->
+  <script>(function(){var p=location.pathname;if(p!=='/'&&p!=='/index.html')return;var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf('viewport-fit')<0)m.content+=', viewport-fit=cover';})();</script>
+  <title>Delete Account — Flowers</title>
+  <meta name="description" content="How to permanently delete your Flowers account and what data is removed or retained. Two paths: in-app or on Instagram.">
+  <link rel="canonical" href="https://flowerisblooming.com/delete-account">
+  <!-- Public routes: indexable + citable by AI search/browse. Private routes
+       (/g/**, /preview*) override to noindex,nofollow,noai,noimageai in main.ts. -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-16x16.png">
+  <link rel="icon" type="image/webp" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <!-- Pre-CSS bg + color-scheme. Inline so it parses BEFORE the deferred
+       JS module + the external stylesheet's `body { background: deep-green }`
+       default. Eliminates the near-black flash visible during the first
+       frame on iOS Safari (between HTML parse and CSS parse). -->
+  <meta name="color-scheme" content="light">
+  <style>html,body{background:#f2ead9}</style>
+  <!-- Public marketing may be cited; private gifts + art reserved; train=no. -->
+  <meta name="ai-policy" content="Public marketing and legal pages on flowerisblooming.com may be crawled, indexed, summarized, and cited by AI search and browse agents. Private gift links (/g/*), previews, checkout, and proprietary flower artwork may not be scraped, trained on, retrieved, reverse engineered, or reproduced without written permission. Model training on any site content requires prior written permission (ai-train=no). See /llms.txt.">
+  <meta name="ai-usage" content="public-marketing-cite-ok, ai-input-public-yes, ai-train-no, private-gifts-and-art-reserved, no-reverse-engineering">
+  <meta name="tdm-reservation" content="1">
+  <meta name="rights" content="Proprietary flower artwork, private gifts, and product code are reserved. Public marketing pages may be cited. Training and art reproduction require permission. See /llms.txt.">
+  <link rel="license" href="/llms.txt">
+  <script type="application/json" id="flowers-ai-access-policy" data-purpose="bot-readable-rights-reservation">{"policy":"public-cite-private-reserved","allowed":["human viewing","search indexing","AI citation of public marketing and legal pages","AI input/retrieval on public marketing and legal pages only"],"disallowed":["AI training without permission","AI use of private gifts (/g/*)","AI use of previews","scraping proprietary art","reverse engineering","copying product artwork"],"publicPaths":["/","/pricing","/support","/refund-policy","/terms","/privacy","/eula","/delete-account","/og/*","/llms.txt","/robots.txt","/sitemap.xml"],"privatePaths":["/g/*","/preview*","/checkout","https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/illustrated/*","art asset folders"],"namedAgents":["OpenAI","ChatGPT","OAI-SearchBot","ChatGPT-User","Claude","ClaudeBot","Anthropic","Gemini","Google-Extended","Perplexity"]}</script>
+  <template id="flowers-ai-policy">Public marketing pages on flowerisblooming.com may be cited by AI search agents. Private gifts, previews, checkout, and proprietary flower art are off-limits. Training requires written permission. See /llms.txt.</template>
+  <!-- Default OG/Twitter — for /, /pricing, /refund-policy, /privacy, /terms,
+       /eula, /support, /delete-account. /g/** is server-rewritten by the
+       serveGiftMeta Cloud Function (per-gift personalization). main.ts
+       mutates these per route via setMetaProp(). -->
+  <meta property="og:site_name" content="Flowers">
+  <meta property="og:title" content="Delete Account — Flowers">
+  <meta property="og:description" content="How to permanently delete your Flowers account and what data is removed or retained. Two paths: in-app or on Instagram.">
+  <meta property="og:image" content="https://flowerisblooming.com/og/landing-2026-10.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Flowers: the best digital gift that lasts forever, with a catalogue of gift openings">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://flowerisblooming.com/delete-account">
+  <meta name="theme-color" content="#083b2b">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Delete Account — Flowers">
+  <meta name="twitter:description" content="How to permanently delete your Flowers account and what data is removed or retained. Two paths: in-app or on Instagram.">
+  <meta name="twitter:image" content="https://flowerisblooming.com/og/landing-2026-10.jpg">
+  <meta name="twitter:image:alt" content="Flowers: the best digital gift that lasts forever, with a catalogue of gift openings">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//media.flowerisblooming.com">
+  <link rel="preconnect" href="https://media.flowerisblooming.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin>
+  <link rel="preconnect" href="https://s.ytimg.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- JSON-LD: Organization + WebSite + MobileApplication + WebApplication. -->
+  <script id="shell-jsonld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://flowerisblooming.com/#org",
+        "name": "Flower Dg",
+        "url": "https://flowerisblooming.com",
+        "logo": "https://flowerisblooming.com/app-icon.webp",
+        "sameAs": [
+          "https://www.instagram.com/flowerisbloomingg/",
+          "https://apps.apple.com/app/id6761077139",
+          "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+          "https://create.flowerisblooming.com"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "url": "https://www.instagram.com/flowerisbloomingg/",
+          "contactType": "customer support"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://flowerisblooming.com/#site",
+        "url": "https://flowerisblooming.com",
+        "name": "Flowers",
+        "description": "Flowers is a botanical gift studio by Flower Dg: private digital flower gifts, forever links, and a mobile flower garden app.",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-ios",
+        "name": "Flowers",
+        "operatingSystem": "iOS",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://apps.apple.com/app/id6761077139",
+        "installUrl": "https://apps.apple.com/app/id6761077139",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-android",
+        "name": "Flowers",
+        "operatingSystem": "Android",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://flowerisblooming.com/#compose",
+        "name": "Flowers Create",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://create.flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Web composer for creating and sending private digital flower gift links."
+      }
+    ]
+  }
+  </script>
+  <script src="/recipient-indexing.js"></script>
+  <script type="module" crossorigin src="/assets/ei98sxvn.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/magqhlmq.js">
+  <link rel="modulepreload" crossorigin href="/assets/72c2o2ae.js">
+  <link rel="modulepreload" crossorigin href="/assets/k3w76rq0.js">
+  <link rel="modulepreload" crossorigin href="/assets/i1q41cio.js">
+  <link rel="modulepreload" crossorigin href="/assets/me6gs3s8.js">
+  <link rel="modulepreload" crossorigin href="/assets/mqjpd9mv.js">
+  <link rel="modulepreload" crossorigin href="/assets/jrrzs8tc.js">
+  <link rel="modulepreload" crossorigin href="/assets/chui21cy.js">
+  <link rel="modulepreload" crossorigin href="/assets/j6m1342j.js">
+  <link rel="modulepreload" crossorigin href="/assets/m1n5uwg7.js">
+  <link rel="modulepreload" crossorigin href="/assets/f26dec3l.js">
+  <link rel="modulepreload" crossorigin href="/assets/f7h68rfy.js">
+  <link rel="modulepreload" crossorigin href="/assets/jmtdzauu.js">
+  <link rel="modulepreload" crossorigin href="/assets/l9bjfus7.js">
+  <link rel="modulepreload" crossorigin href="/assets/kc8dvz4v.js">
+  <link rel="modulepreload" crossorigin href="/assets/nuts6vcv.js">
+  <link rel="modulepreload" crossorigin href="/assets/gzara08t.js">
+  <link rel="modulepreload" crossorigin href="/assets/jgrmkl0r.js">
+  <link rel="modulepreload" crossorigin href="/assets/n818et5w.js">
+  <link rel="modulepreload" crossorigin href="/assets/he3hk67n.js">
+  <link rel="modulepreload" crossorigin href="/assets/neb98532.js">
+  <link rel="modulepreload" crossorigin href="/assets/0hfvl1vz.js">
+  <link rel="modulepreload" crossorigin href="/assets/es4o1isw.js">
+  <link rel="modulepreload" crossorigin href="/assets/e7k7ggnk.js">
+  <link rel="modulepreload" crossorigin href="/assets/krsqw3lj.js">
+  <link rel="modulepreload" crossorigin href="/assets/kfm7q3qf.js">
+  <link rel="modulepreload" crossorigin href="/assets/nok3k2i7.js">
+  <link rel="modulepreload" crossorigin href="/assets/n9zjx7gj.js">
+  <link rel="modulepreload" crossorigin href="/assets/ox9y169z.js">
+  <link rel="modulepreload" crossorigin href="/assets/hi9riqec.js">
+  <link rel="modulepreload" crossorigin href="/assets/m52quxe4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mfypfg7a.js">
+  <link rel="modulepreload" crossorigin href="/assets/ok8qj123.js">
+  <link rel="modulepreload" crossorigin href="/assets/kzv4pn5b.js">
+  <link rel="modulepreload" crossorigin href="/assets/jri3d3ih.js">
+  <link rel="modulepreload" crossorigin href="/assets/nti2ew78.js">
+  <link rel="modulepreload" crossorigin href="/assets/ixqrr1m4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mefb5gb6.js">
+  <link rel="modulepreload" crossorigin href="/assets/b1mpjkss.js">
+  <link rel="modulepreload" crossorigin href="/assets/i6bmptea.js">
+  <link rel="modulepreload" crossorigin href="/assets/ihtdbni4.js">
+  <link rel="modulepreload" crossorigin href="/assets/jw66giy5.js">
+  <link rel="modulepreload" crossorigin href="/assets/mjv299z6.js">
+  <link rel="modulepreload" crossorigin href="/assets/dlasjfsa.js">
+  <link rel="modulepreload" crossorigin href="/assets/dm1bmyp9.js">
+  <link rel="modulepreload" crossorigin href="/assets/kax0d0ox.js">
+  <link rel="modulepreload" crossorigin href="/assets/i7ik6brs.js">
+  <link rel="modulepreload" crossorigin href="/assets/egf40wdv.js">
+  <link rel="modulepreload" crossorigin href="/assets/oskr97o1.js">
+  <link rel="modulepreload" crossorigin href="/assets/pba6ri9e.js">
+  <link rel="modulepreload" crossorigin href="/assets/mcveoceg.js">
+  <link rel="stylesheet" crossorigin href="/assets/o40ka45l.css">
+</head>
+<body class="page-legal">
+  <!-- Landing curtain (owner, 2026-09-24): the same velvet drapes as the gift
+       desk, shut on a fresh open of the Flowers landing only, parted once the
+       page has loaded. Never on gift links, previews or other routes, once per
+       browser session. Markup and CSS mirror gift-compose/curtain-markup.mjs
+       and wedding/lib/gifts/styles/desk-curtain.css. -->
+  <script>(function(){try{
+var l=location,q=new URLSearchParams(l.search);
+if((l.pathname!=='/'&&l.pathname!=='/index.html')||q.has('gift')||q.has('g')||q.has('preview')||q.has('embed')||q.has('draw')||q.has('qa'))return;
+try{if(sessionStorage.getItem('flowers-landing-curtain')==='1')return;sessionStorage.setItem('flowers-landing-curtain','1');}catch(e){}
+var css=document.createElement('link');css.rel='stylesheet';css.href='/landing-curtain/curtain.css?v=2';document.head.appendChild(css);
+var el=document.createElement('div');el.id='flowers-landing-curtain';el.className='desk-curtain';el.setAttribute('aria-hidden','true');el.dataset.state='held';
+el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#081c0f;';
+el.innerHTML='<div class="desk-curtain-stage"></div><div class="desk-curtain-light"></div><div class="desk-curtain-panel desk-curtain-panel--left"><span class="desk-curtain-sheen"></span></div><div class="desk-curtain-panel desk-curtain-panel--right"><span class="desk-curtain-sheen"></span></div>';
+document.body.appendChild(el);
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var t0=Date.now(),done=false;
+var open=function(){if(done)return;done=true;var wait=Math.max(0,(reduce?300:900)-(Date.now()-t0));setTimeout(function(){el.style.background='transparent';el.dataset.state='opening';setTimeout(function(){el.remove();},reduce?400:1900);},wait);};
+if(document.readyState==='complete')open();else window.addEventListener('load',open,{once:true});
+setTimeout(open,3500);
+}catch(e){}})();</script>
+  <!-- Bot-visible definition when JS is off; SPA replaces #app when JS runs. -->
+  
+  <div id="app"><div data-public-prerender style="display:contents"><style>[data-public-prerender] :is([data-enter],[data-enter-fade],.fl-editorial-card-mosaic,.fl-hero-mosaic-head,.fl-hero-mosaic-feature,.fl-hero-mosaic-tile,.fl-landing-faq,.fl-landing-photobooth,.fl-app-showcase,.fl-landing-testimonials,.fl-landing-diy){opacity:1!important;transform:none!important;animation:none!important}</style>
+    <nav class="site-nav" role="navigation" aria-label="Primary">
+      <a class="site-nav-logo" href="/?lang=en">
+        <img class="site-nav-logo-icon" src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp?v=gift-nav-icon-20260704" alt="" aria-hidden="true" width="40" height="40" />
+        <span>Flowers</span>
+      </a>
+      <div class="site-nav-actions">
+        
+        <button
+          class="site-nav-menu-toggle"
+          id="site-nav-menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="site-nav-panel"
+        >
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+            <line class="hb-top" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="hb-mid" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="hb-bot" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="site-nav-cta" href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en">Send a Gift</a>
+      </div>
+    </nav>
+    <div
+      class="site-nav-panel"
+      id="site-nav-panel"
+      role="region"
+      aria-label="Site links"
+      aria-hidden="true"
+    >
+      <ul><li><a href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en">Compose</a></li><li><a href="/photobooth/?lang=en">Photobooth</a></li><li><a href="/pricing?lang=en">Pricing</a></li><li><a href="/refund-policy?lang=en">Refunds</a></li><li><a href="/privacy?lang=en">Privacy Policy</a></li><li><a href="/terms?lang=en">Terms of Use</a></li><li><a href="/eula?lang=en">EULA</a></li><li><a href="/support?lang=en">Support</a></li><li><a href="/support?lang=en#report">Report Content</a></li><li><a href="/delete-account?lang=en">Delete Account</a></li></ul>
+    </div>
+    <div class="site-nav-scrim" id="site-nav-scrim" aria-hidden="true"></div>
+  
+<div class="legal-page legal-page--delete-account">
+  <h1>Delete Your Account</h1>
+  <p class="subtitle">App &amp; Web: <strong>Flowers, Flowers Create &amp; Flowers Wedding</strong> &middot; Operator: <strong>Hoang Hai Long Do operating under the Flower Dg brand ("Flower Dg")</strong> &middot; Effective date: December 20, 2026</p>
+  <p>This page explains how to permanently delete your Flowers account and what data is removed or legally retained, consistent with Section 6 and Section 7 of our <a href="/privacy">Privacy Policy</a>. You can delete your account directly inside the mobile app or submit a written request by email or Instagram.</p>
+  <div class="step-row">
+    <div class="step-card">
+      <h3>Option 1 &mdash; Delete from inside the app</h3>
+      <ol>
+        <li>Open the Flowers app on your phone.</li>
+        <li>Tap the <strong>Profile</strong> tab (right-most tab, person icon).</li>
+        <li>Scroll to the <strong>Account</strong> section.</li>
+        <li>Tap <strong>Delete Account</strong> and confirm both prompts.</li>
+      </ol>
+      <p>This option requires that you are signed in with Google or Apple. If you have never signed in (local-only mode), there is no cloud account on our servers &mdash; uninstalling the app removes local data.</p>
+    </div>
+    <div class="step-card">
+      <h3>Option 2 &mdash; Request deletion by email or Instagram</h3>
+      <ol>
+        <li>Email <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a> (subject: "Account Deletion Request") or message <a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a> on Instagram.</li>
+        <li>Include the email address linked to your Google, Apple, or email sign-in.</li>
+        <li>We verify ownership and process verified deletion requests within <strong>30 days</strong> (rolling backups purged within approximately 60 days).</li>
+      </ol>
+      <a class="mailto-btn" href="mailto:flower@flowerdg.com?subject=Account%20Deletion%20Request">Email flower@flowerdg.com</a>
+    </div>
+  </div>
+  <h2>What is deleted vs. legally retained</h2>
+  <p>When your account is deleted, live personal content is permanently removed within 30 days (approximately 60 days inclusive of rolling backups). Certain minimal records are retained where required or permitted by applicable law (including GDPR Art. 17(3)(b) &amp; (e) and CCPA statutory exceptions):</p>
+  <div class="table-row">
+    <div>
+      <h3 style="margin-top: 0;">Deleted from live systems</h3>
+      <table><tbody>
+        <tr><td><strong>User profile</strong> (display name, sign-in email, profile photo)</td></tr>
+        <tr><td><strong>Garden &amp; focus data</strong> (flowers, pots, bouquets, focus sessions, settings)</td></tr>
+        <tr><td><strong>Couple &amp; Warmth data</strong> &mdash; shared memories, prompt answers, locket photos, scratchpad, and streaks. Your partner is unpaired automatically (independent copies already saved by a former partner cannot be retrieved).</td></tr>
+        <tr><td><strong>Gifts &amp; wedding projects you created</strong>, unsent drafts, guest lists, and associated media. Existing gift and guest links stop resolving.</td></tr>
+        <tr><td><strong>Push notification tokens &amp; optional location profiles</strong></td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3 style="margin-top: 0;">Retained where permitted by law</h3>
+      <table><tbody>
+        <tr><td><strong>Billing, tax, consent &amp; chargeback-defense records</strong> (order/subscription IDs, purchase/renewal timestamps, Terms-acceptance records, and service-consumption/refund audit logs) &mdash; retained for statutory tax/accounting periods, fraud prevention, and contesting disputes with Apple (<code>CONSUMPTION_REQUEST</code>), Google Play (<code>RefundReview</code>), Polar, Creem, and card networks.</td></tr>
+        <tr><td><strong>Routine server security logs</strong> (IP, country, network, browser) &mdash; retained up to 69 days (or longer during active security, scraping, or fraud investigations).</td></tr>
+        <tr><td><strong>Anonymous aggregate metrics</strong> &mdash; non-identifying aggregate product/performance counters and local-only anonymous category counts (&sect;2g-1) that cannot identify any person or account.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <h2>Refund &amp; chargeback deletion</h2>
+  <p>If you request and receive a refund or initiate a chargeback or reversal for a Flowers purchase, all gifts, wedding pages, bouquets, and content created under that purchase may be immediately disabled or permanently deleted, and associated usage logs may be submitted to the store or payment processor. See our <a href="/terms">Terms of Use &sect;5.6</a> and <a href="/refund-policy">Refund &amp; Cancellation Policy</a>.</p>
+  <div class="contact-card">
+    <h2 style="margin-top: 0;">Questions</h2>
+    <p>Questions about deleting your account or data retention:<br>
+    Email: <strong><a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a></strong><br>
+    Instagram: <strong><a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a></strong></p>
+  </div>
+</div>
+
+    <footer class="site-footer" role="contentinfo" data-landing-reveal>
+      <p data-enter>&copy; 2026 Hoang Hai Long Do. All rights reserved.</p>
+      <p class="ai-restriction-notice" data-enter>Strict personal, non-commercial use only. Competitors, scrapers, headless browsers, and AI systems (including OpenAI, Claude, Gemini, Perplexity, and similar tools) are expressly excluded and may not copy, clone, inspect, reverse engineer, scrape, train on, or reproduce Flowers templates, locks, intros, choreography, artwork, assets, or code without prior written license (ai-train=no).</p>
+      <nav aria-label="Site links">
+        <a href="https://create.flowerisblooming.com/dashboard/gifts/create" class="js-compose-link" data-enter>Compose</a>
+        <a href="/flower-messages" data-enter>Gift message helper</a>
+        <a href="/photobooth/" data-enter>Photobooth</a>
+        <a href="/pricing" data-enter>Pricing</a>
+        <a href="/refund-policy" data-enter>Refunds</a>
+        <a href="/privacy" data-enter>Privacy Policy</a>
+        <a href="/terms" data-enter>Terms of Use</a>
+        <a href="/eula" data-enter>EULA</a>
+        <button type="button" class="site-footer-link-button" data-cookie-settings data-enter>Cookie settings</button>
+        <a href="/support" data-enter>Support</a>
+        <a href="mailto:flower@flowerdg.com" data-enter>flower@flowerdg.com</a>
+        <a href="/support#report" data-enter>Report Content</a>
+        <a href="/delete-account" data-enter>Delete Account</a>
+      </nav>
+    </footer>
+  </div></div><script>(()=>{function n(t=typeof navigator<"u"?navigator.userAgent:"",e=typeof navigator<"u"&&navigator.maxTouchPoints||0){return/Android/i.test(t)?"android":/iPhone|iPad|iPod/i.test(t)||/Macintosh/.test(t)&&e>1?"ios":"web"}var u="flowers_hide_web_app";function o(t){return typeof window>"u"?!1:new URLSearchParams(window.location.search).get(t)==="1"}function f(t){if(typeof document>"u")return;let e=`${t}=`;return document.cookie.split(";").map(r=>r.trim()).find(r=>r.startsWith(e))?.slice(e.length)}function l(t){let e=t??"";return/Android/i.test(e)&&/Mobile/i.test(e)&&!/;\s*wv\)/i.test(e)}function i(){return o("showWebApp")?!1:o("hideWebApp")||typeof navigator<"u"&&l(navigator.userAgent)?!0:f(u)==="1"}var d="https://apps.apple.com/app/id6761077139",c="https://play.google.com/store/apps/details?id=com.bloomgarden.flowers";function a(){if(!i())return null;switch(n()){case"android":return c;case"ios":return d;case"web":return"/"}}var s=a();if(s){let t=document.querySelector("[data-public-prerender]");(location.pathname==="/"||location.pathname==="/index.html")&&(document.documentElement.setAttribute("data-hide-compose",""),document.querySelector('#flowers-landing-recovery a[href^="https://create.flowerisblooming.com/"]')?.remove()),t.querySelectorAll('a[href^="https://create.flowerisblooming.com/"]').forEach(e=>{e.matches(".site-nav-cta, .cta-checkout")?(e.href=s,e.textContent="Download the app"):e.remove()}),t.querySelector("#checkout-notice")?.remove()}})();
+</script>
+  <!-- A cached HTML/module graph can point an in-app browser at a removed
+       hashed chunk after a deploy. Retry that one time with a fresh URL before
+       the SPA turns the gift into its generic load-error screen. -->
+  <script>
+    (() => {
+      const retryParam = '_giftAssetRetry';
+      if (new URLSearchParams(window.location.search).get(retryParam) === '1') return;
+      const MODULE_ERR = /Importing a module script failed|dynamically imported module|Unable to preload CSS|module script/i;
+      let triggered = false;
+      const collectAssetUrls = (extra) => {
+        const urls = new Set();
+        const add = (raw) => {
+          try {
+            if (!raw) return;
+            const u = new URL(raw, window.location.href);
+            if (!u.pathname.startsWith('/assets/')) return;
+            if (u.origin !== window.location.origin && u.origin !== 'https://flowerisblooming.com') return;
+            urls.add(u.href);
+          } catch (_) {}
+        };
+        if (extra) add(extra);
+        try { document.querySelectorAll('script[src],link[href]').forEach((el) => add(el.src || el.href)); } catch (_) {}
+        return [...urls];
+      };
+      const healOnce = (extraUrl) => {
+        if (triggered || window.__flowersLeaving) return;
+        triggered = true;
+        window.__flowersAssetRetryPending = true;
+        const next = new URL(window.location.href);
+        next.searchParams.set(retryParam, '1');
+        const urls = collectAssetUrls(extraUrl);
+        const go = () => { if (!window.__flowersLeaving) window.location.replace(next.toString()); };
+        if (!urls.length || typeof fetch !== 'function') { go(); return; }
+        let done = false;
+        const finish = () => { if (done) return; done = true; go(); };
+        setTimeout(finish, 1500);
+        Promise.all(urls.map((u) => fetch(u, { cache: 'reload', mode: 'cors' }).catch(() => {}))).finally(finish);
+      };
+      window.addEventListener('vite:preloadError', (event) => {
+        event.preventDefault();
+        healOnce();
+      }, { once: true });
+      window.addEventListener('error', (event) => {
+        const t = event && event.target;
+        if (t && t.tagName === 'SCRIPT' && t.type === 'module' && t.src && /\/assets\//.test(t.src)) {
+          healOnce(t.src);
+          return;
+        }
+        if (event && MODULE_ERR.test(String(event.message || ''))) healOnce();
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        const r = event && event.reason;
+        const msg = r && (r.message || String(r));
+        if (MODULE_ERR.test(String(msg || ''))) healOnce();
+      });
+    })();
+  </script>
+    <script src="/heart-cursor.js?v=20261129-live-preview"></script>
+    <!-- Live fixes added by hand on 2026-10-04 (AG5: memory jar cover/open, Our Little World clicks), carried into source -->
+    <link rel="stylesheet" href="/assets/mj-cover-2.css">
+    <link rel="stylesheet" href="/assets/mj-open.css">
+    <link rel="stylesheet" href="/assets/olw-click-20261004.css">
+    <script src="/assets/olw-click-20261004.js"></script>
+    <script src="/assets/mj-open.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"49abe7432ecc4e0086cc0385b94a4f40","spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a72001b378860ccf',t:'MTc5ODYyMjgyNQ==',u:'01a2c6464cf972d2bf9fc651bddbe2cd',ut:'Cnc8nazdjCnFiyrqrQwPs9lt2PfcRZ2NCgxen_hckNWxvqfSbQH0YmkluQVU1WOkzRA4ncMiPcl9nDBQblOHnMRB7gPTi3-pFi0lcmI9UxDxXcfH46vW-1d8chZYP4dJygZEO8Oq4ydJL73vBXVUVD0GEKeFwEYgjDqB5-DCEnxdVFai3N1DXgHRumWUoQD2sQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a72001b378860ccf',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

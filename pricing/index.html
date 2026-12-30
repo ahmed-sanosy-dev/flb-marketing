@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <!-- Landing only: draw under the status bar and Safari's toolbar so iOS
+       shows the painting there instead of flat bands (owner, 2026-09-28).
+       Gift links keep the plain viewport. Hash listed in firebase.json CSP. -->
+  <script>(function(){var p=location.pathname;if(p!=='/'&&p!=='/index.html')return;var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf('viewport-fit')<0)m.content+=', viewport-fit=cover';})();</script>
+  <title>Pricing — Flowers Gift</title>
+  <meta name="description" content="Flowers web checkout unlocks private flower gift links and QR codes that live forever.">
+  <link rel="canonical" href="https://flowerisblooming.com/pricing">
+  <!-- Public routes: indexable + citable by AI search/browse. Private routes
+       (/g/**, /preview*) override to noindex,nofollow,noai,noimageai in main.ts. -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-16x16.png">
+  <link rel="icon" type="image/webp" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <!-- Pre-CSS bg + color-scheme. Inline so it parses BEFORE the deferred
+       JS module + the external stylesheet's `body { background: deep-green }`
+       default. Eliminates the near-black flash visible during the first
+       frame on iOS Safari (between HTML parse and CSS parse). -->
+  <meta name="color-scheme" content="light">
+  <style>html,body{background:#f2ead9}</style>
+  <!-- Public marketing may be cited; private gifts + art reserved; train=no. -->
+  <meta name="ai-policy" content="Public marketing and legal pages on flowerisblooming.com may be crawled, indexed, summarized, and cited by AI search and browse agents. Private gift links (/g/*), previews, checkout, and proprietary flower artwork may not be scraped, trained on, retrieved, reverse engineered, or reproduced without written permission. Model training on any site content requires prior written permission (ai-train=no). See /llms.txt.">
+  <meta name="ai-usage" content="public-marketing-cite-ok, ai-input-public-yes, ai-train-no, private-gifts-and-art-reserved, no-reverse-engineering">
+  <meta name="tdm-reservation" content="1">
+  <meta name="rights" content="Proprietary flower artwork, private gifts, and product code are reserved. Public marketing pages may be cited. Training and art reproduction require permission. See /llms.txt.">
+  <link rel="license" href="/llms.txt">
+  <script type="application/json" id="flowers-ai-access-policy" data-purpose="bot-readable-rights-reservation">{"policy":"public-cite-private-reserved","allowed":["human viewing","search indexing","AI citation of public marketing and legal pages","AI input/retrieval on public marketing and legal pages only"],"disallowed":["AI training without permission","AI use of private gifts (/g/*)","AI use of previews","scraping proprietary art","reverse engineering","copying product artwork"],"publicPaths":["/","/pricing","/support","/refund-policy","/terms","/privacy","/eula","/delete-account","/og/*","/llms.txt","/robots.txt","/sitemap.xml"],"privatePaths":["/g/*","/preview*","/checkout","https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/illustrated/*","art asset folders"],"namedAgents":["OpenAI","ChatGPT","OAI-SearchBot","ChatGPT-User","Claude","ClaudeBot","Anthropic","Gemini","Google-Extended","Perplexity"]}</script>
+  <template id="flowers-ai-policy">Public marketing pages on flowerisblooming.com may be cited by AI search agents. Private gifts, previews, checkout, and proprietary flower art are off-limits. Training requires written permission. See /llms.txt.</template>
+  <!-- Default OG/Twitter — for /, /pricing, /refund-policy, /privacy, /terms,
+       /eula, /support, /delete-account. /g/** is server-rewritten by the
+       serveGiftMeta Cloud Function (per-gift personalization). main.ts
+       mutates these per route via setMetaProp(). -->
+  <meta property="og:site_name" content="Flowers">
+  <meta property="og:title" content="Pricing — Flowers Gift">
+  <meta property="og:description" content="Flowers web checkout unlocks private flower gift links and QR codes that live forever.">
+  <meta property="og:image" content="https://flowerisblooming.com/og/landing-2026-10.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Flowers: the best digital gift that lasts forever, with a catalogue of gift openings">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://flowerisblooming.com/pricing">
+  <meta name="theme-color" content="#083b2b">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pricing — Flowers Gift">
+  <meta name="twitter:description" content="Flowers web checkout unlocks private flower gift links and QR codes that live forever.">
+  <meta name="twitter:image" content="https://flowerisblooming.com/og/landing-2026-10.jpg">
+  <meta name="twitter:image:alt" content="Flowers: the best digital gift that lasts forever, with a catalogue of gift openings">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//media.flowerisblooming.com">
+  <link rel="preconnect" href="https://media.flowerisblooming.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin>
+  <link rel="preconnect" href="https://s.ytimg.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- JSON-LD: Organization + WebSite + MobileApplication + WebApplication. -->
+  <script id="shell-jsonld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://flowerisblooming.com/#org",
+        "name": "Flower Dg",
+        "url": "https://flowerisblooming.com",
+        "logo": "https://flowerisblooming.com/app-icon.webp",
+        "sameAs": [
+          "https://www.instagram.com/flowerisbloomingg/",
+          "https://apps.apple.com/app/id6761077139",
+          "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+          "https://create.flowerisblooming.com"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "url": "https://www.instagram.com/flowerisbloomingg/",
+          "contactType": "customer support"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://flowerisblooming.com/#site",
+        "url": "https://flowerisblooming.com",
+        "name": "Flowers",
+        "description": "Flowers is a botanical gift studio by Flower Dg: private digital flower gifts, forever links, and a mobile flower garden app.",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-ios",
+        "name": "Flowers",
+        "operatingSystem": "iOS",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://apps.apple.com/app/id6761077139",
+        "installUrl": "https://apps.apple.com/app/id6761077139",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-android",
+        "name": "Flowers",
+        "operatingSystem": "Android",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://flowerisblooming.com/#compose",
+        "name": "Flowers Create",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://create.flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Web composer for creating and sending private digital flower gift links."
+      }
+    ]
+  }
+  </script>
+  <script src="/recipient-indexing.js"></script>
+  <script type="module" crossorigin src="/assets/ei98sxvn.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/magqhlmq.js">
+  <link rel="modulepreload" crossorigin href="/assets/72c2o2ae.js">
+  <link rel="modulepreload" crossorigin href="/assets/k3w76rq0.js">
+  <link rel="modulepreload" crossorigin href="/assets/i1q41cio.js">
+  <link rel="modulepreload" crossorigin href="/assets/me6gs3s8.js">
+  <link rel="modulepreload" crossorigin href="/assets/mqjpd9mv.js">
+  <link rel="modulepreload" crossorigin href="/assets/jrrzs8tc.js">
+  <link rel="modulepreload" crossorigin href="/assets/chui21cy.js">
+  <link rel="modulepreload" crossorigin href="/assets/j6m1342j.js">
+  <link rel="modulepreload" crossorigin href="/assets/m1n5uwg7.js">
+  <link rel="modulepreload" crossorigin href="/assets/f26dec3l.js">
+  <link rel="modulepreload" crossorigin href="/assets/f7h68rfy.js">
+  <link rel="modulepreload" crossorigin href="/assets/jmtdzauu.js">
+  <link rel="modulepreload" crossorigin href="/assets/l9bjfus7.js">
+  <link rel="modulepreload" crossorigin href="/assets/kc8dvz4v.js">
+  <link rel="modulepreload" crossorigin href="/assets/nuts6vcv.js">
+  <link rel="modulepreload" crossorigin href="/assets/gzara08t.js">
+  <link rel="modulepreload" crossorigin href="/assets/jgrmkl0r.js">
+  <link rel="modulepreload" crossorigin href="/assets/n818et5w.js">
+  <link rel="modulepreload" crossorigin href="/assets/he3hk67n.js">
+  <link rel="modulepreload" crossorigin href="/assets/neb98532.js">
+  <link rel="modulepreload" crossorigin href="/assets/0hfvl1vz.js">
+  <link rel="modulepreload" crossorigin href="/assets/es4o1isw.js">
+  <link rel="modulepreload" crossorigin href="/assets/e7k7ggnk.js">
+  <link rel="modulepreload" crossorigin href="/assets/krsqw3lj.js">
+  <link rel="modulepreload" crossorigin href="/assets/kfm7q3qf.js">
+  <link rel="modulepreload" crossorigin href="/assets/nok3k2i7.js">
+  <link rel="modulepreload" crossorigin href="/assets/n9zjx7gj.js">
+  <link rel="modulepreload" crossorigin href="/assets/ox9y169z.js">
+  <link rel="modulepreload" crossorigin href="/assets/hi9riqec.js">
+  <link rel="modulepreload" crossorigin href="/assets/m52quxe4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mfypfg7a.js">
+  <link rel="modulepreload" crossorigin href="/assets/ok8qj123.js">
+  <link rel="modulepreload" crossorigin href="/assets/kzv4pn5b.js">
+  <link rel="modulepreload" crossorigin href="/assets/jri3d3ih.js">
+  <link rel="modulepreload" crossorigin href="/assets/nti2ew78.js">
+  <link rel="modulepreload" crossorigin href="/assets/ixqrr1m4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mefb5gb6.js">
+  <link rel="modulepreload" crossorigin href="/assets/b1mpjkss.js">
+  <link rel="modulepreload" crossorigin href="/assets/i6bmptea.js">
+  <link rel="modulepreload" crossorigin href="/assets/ihtdbni4.js">
+  <link rel="modulepreload" crossorigin href="/assets/jw66giy5.js">
+  <link rel="modulepreload" crossorigin href="/assets/mjv299z6.js">
+  <link rel="modulepreload" crossorigin href="/assets/dlasjfsa.js">
+  <link rel="modulepreload" crossorigin href="/assets/dm1bmyp9.js">
+  <link rel="modulepreload" crossorigin href="/assets/kax0d0ox.js">
+  <link rel="modulepreload" crossorigin href="/assets/i7ik6brs.js">
+  <link rel="modulepreload" crossorigin href="/assets/egf40wdv.js">
+  <link rel="modulepreload" crossorigin href="/assets/oskr97o1.js">
+  <link rel="modulepreload" crossorigin href="/assets/pba6ri9e.js">
+  <link rel="modulepreload" crossorigin href="/assets/mcveoceg.js">
+  <link rel="stylesheet" crossorigin href="/assets/o40ka45l.css">
+</head>
+<body class="page-legal">
+  <!-- Landing curtain (owner, 2026-09-24): the same velvet drapes as the gift
+       desk, shut on a fresh open of the Flowers landing only, parted once the
+       page has loaded. Never on gift links, previews or other routes, once per
+       browser session. Markup and CSS mirror gift-compose/curtain-markup.mjs
+       and wedding/lib/gifts/styles/desk-curtain.css. -->
+  <script>(function(){try{
+var l=location,q=new URLSearchParams(l.search);
+if((l.pathname!=='/'&&l.pathname!=='/index.html')||q.has('gift')||q.has('g')||q.has('preview')||q.has('embed')||q.has('draw')||q.has('qa'))return;
+try{if(sessionStorage.getItem('flowers-landing-curtain')==='1')return;sessionStorage.setItem('flowers-landing-curtain','1');}catch(e){}
+var css=document.createElement('link');css.rel='stylesheet';css.href='/landing-curtain/curtain.css?v=2';document.head.appendChild(css);
+var el=document.createElement('div');el.id='flowers-landing-curtain';el.className='desk-curtain';el.setAttribute('aria-hidden','true');el.dataset.state='held';
+el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#081c0f;';
+el.innerHTML='<div class="desk-curtain-stage"></div><div class="desk-curtain-light"></div><div class="desk-curtain-panel desk-curtain-panel--left"><span class="desk-curtain-sheen"></span></div><div class="desk-curtain-panel desk-curtain-panel--right"><span class="desk-curtain-sheen"></span></div>';
+document.body.appendChild(el);
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var t0=Date.now(),done=false;
+var open=function(){if(done)return;done=true;var wait=Math.max(0,(reduce?300:900)-(Date.now()-t0));setTimeout(function(){el.style.background='transparent';el.dataset.state='opening';setTimeout(function(){el.remove();},reduce?400:1900);},wait);};
+if(document.readyState==='complete')open();else window.addEventListener('load',open,{once:true});
+setTimeout(open,3500);
+}catch(e){}})();</script>
+  <!-- Bot-visible definition when JS is off; SPA replaces #app when JS runs. -->
+  
+  <div id="app"><div data-public-prerender style="display:contents"><style>[data-public-prerender] :is([data-enter],[data-enter-fade],.fl-editorial-card-mosaic,.fl-hero-mosaic-head,.fl-hero-mosaic-feature,.fl-hero-mosaic-tile,.fl-landing-faq,.fl-landing-photobooth,.fl-app-showcase,.fl-landing-testimonials,.fl-landing-diy){opacity:1!important;transform:none!important;animation:none!important}</style>
+    <nav class="site-nav" role="navigation" aria-label="Primary">
+      <a class="site-nav-logo" href="/?lang=en">
+        <img class="site-nav-logo-icon" src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp?v=gift-nav-icon-20260704" alt="" aria-hidden="true" width="40" height="40" />
+        <span>Flowers</span>
+      </a>
+      <div class="site-nav-actions">
+        
+    <label class="site-nav-language" title="Language">
+      <span class="site-nav-language-text">Language</span>
+      <span class="site-nav-language-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M3.8 12h16.4M12 3.5c2.2 2.2 3.2 5 3.2 8.5s-1 6.3-3.2 8.5M12 3.5C9.8 5.7 8.8 8.5 8.8 12s1 6.3 3.2 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="site-nav-language-code" aria-hidden="true">EN</span>
+      <select class="site-nav-language-select" id="site-nav-language-select" aria-label="Language">
+        <option value="en" selected>English (U.S.)</option><option value="ar">العربية</option><option value="zh-Hant">繁體中文</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt-BR">Português (Brasil)</option><option value="pt-PT">Português (Portugal)</option><option value="es-MX">Español (México)</option><option value="es-ES">Español (España)</option><option value="th">ไทย</option><option value="tr">Türkçe</option><option value="bn">বাংলা</option><option value="ca">Català</option><option value="zh">简体中文</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="da">Dansk</option><option value="nl">Nederlands</option><option value="en-AU">English (Australia)</option><option value="en-CA">English (Canada)</option><option value="en-GB">English (U.K.)</option><option value="fi">Suomi</option><option value="fr">Français</option><option value="fr-CA">Français (Canada)</option><option value="de">Deutsch</option><option value="el">Ελληνικά</option><option value="gu">ગુજરાતી</option><option value="he">עברית</option><option value="hi">हिन्दी</option><option value="hu">Magyar</option><option value="it">Italiano</option><option value="kn">ಕನ್ನಡ</option><option value="ms">Bahasa Malaysia</option><option value="fil">Filipino</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="no">Norsk</option><option value="or">ଓଡ଼ିଆ</option><option value="pl">Polski</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ro">Română</option><option value="ru">Русский</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="sv">Svenska</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="uk">Українська</option><option value="ur">اردو</option><option value="vi">Tiếng Việt</option>
+      </select>
+      <span class="site-nav-language-chevron" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+          <path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </label>
+  
+        <button
+          class="site-nav-menu-toggle"
+          id="site-nav-menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="site-nav-panel"
+        >
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+            <line class="hb-top" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="hb-mid" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="hb-bot" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="site-nav-cta" href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en">Send a Gift</a>
+      </div>
+    </nav>
+    <div
+      class="site-nav-panel"
+      id="site-nav-panel"
+      role="region"
+      aria-label="Site links"
+      aria-hidden="true"
+    >
+      <ul><li><a href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en">Compose</a></li><li><a href="/photobooth/?lang=en">Photobooth</a></li><li><a href="/pricing?lang=en">Pricing</a></li><li><a href="/refund-policy?lang=en">Refunds</a></li><li><a href="/privacy?lang=en">Privacy Policy</a></li><li><a href="/terms?lang=en">Terms of Use</a></li><li><a href="/eula?lang=en">EULA</a></li><li><a href="/support?lang=en">Support</a></li><li><a href="/support?lang=en#report">Report Content</a></li><li><a href="/delete-account?lang=en">Delete Account</a></li></ul>
+    </div>
+    <div class="site-nav-scrim" id="site-nav-scrim" aria-hidden="true"></div>
+  
+<div class="legal-page legal-page--marketing legal-page--pricing pricing-paywall">
+  <div class="pricing-paywall-chrome">
+    <button type="button" class="pricing-save-btn" id="pricing-save-btn" aria-pressed="false">Save</button>
+    <button type="button" class="pricing-close-btn" id="pricing-close-btn" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <section class="pricing-hero" aria-labelledby="pricing-title">
+    <div class="pricing-hero-visual" aria-hidden="true">
+      <div class="pricing-scene">
+        <img class="pricing-scene-flower flower-a" src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/heads-sm/pink_rose.webp" alt="" width="90" height="90" />
+        <img class="pricing-scene-flower flower-b" src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/heads-sm/blue_iris.webp" alt="" width="74" height="74" />
+        <img class="pricing-scene-flower flower-c" src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/heads-sm/pink_ranunculus.webp" alt="" width="82" height="82" />
+      </div>
+      <div class="pricing-peony-showcase"></div>
+      <div class="pricing-hero-gradient"></div>
+    </div>
+
+    <div class="pricing-hero-copy">
+      <div class="eyebrow">Flowers Gift · Sender pass</div>
+      <h1 id="pricing-title">Choose Blooming. <em>Every gift unlocked.</em></h1>
+      <p class="subtitle">Choose weekly, monthly, yearly, or lifetime Blooming access, then keep composing private flower gifts whose links live forever.</p>
+      <div class="pricing-trust-row" aria-label="Subscription details">
+        <span>All presets</span>
+        <span>Private links</span>
+        <span>Cancel anytime</span>
+      </div>
+      <p class="date">Last updated: 11 June 2026</p>
+    </div>
+  </section>
+
+  <section class="pricing-sheet">
+    <section class="price-card" aria-labelledby="tier-name">
+      <div class="price-card-ribbon">Web gift composer</div>
+      <div class="price-card-head">
+        <div>
+          <div class="tier-name" id="tier-name">Gift Creator Pass</div>
+          <div class="tier-sub">Premium access for the web gift composer.</div>
+        </div>
+        <div class="cpd" role="note">Four Blooming options</div>
+      </div>
+
+      <div class="price-row">
+        <div class="price price--daily">From $7.99/wk</div>
+      </div>
+
+      <div class="pricing-plan-strip" role="radiogroup" aria-label="Blooming plan options">
+        
+    <button
+      type="button"
+      class="pricing-plan-card"
+      data-plan="weekly"
+      role="radio"
+      aria-checked="false"
+    >
+      <span class="pricing-plan-card-label">Weekly</span>
+      <strong class="pricing-plan-card-price">$7.99 <small>/ wk</small></strong>
+    </button>
+  
+        
+    <button
+      type="button"
+      class="pricing-plan-card is-selected"
+      data-plan="monthly"
+      role="radio"
+      aria-checked="true"
+    >
+      <span class="pricing-plan-card-label">Monthly</span>
+      <strong class="pricing-plan-card-price">$15.99 <small>/ mo</small></strong>
+    </button>
+  
+        
+    <button
+      type="button"
+      class="pricing-plan-card"
+      data-plan="yearly"
+      role="radio"
+      aria-checked="false"
+    >
+      <span class="pricing-plan-card-label">Yearly</span>
+      <strong class="pricing-plan-card-price">$39.99 <small>/ yr</small></strong>
+    </button>
+  
+        
+    <button
+      type="button"
+      class="pricing-plan-card"
+      data-plan="lifetime"
+      role="radio"
+      aria-checked="false"
+    >
+      <span class="pricing-plan-card-label">Lifetime</span>
+      <strong class="pricing-plan-card-price">$100 <small>one-time</small></strong>
+    </button>
+  
+      </div>
+
+      <a class="cta-checkout" id="checkout-btn" href="https://create.flowerisblooming.com/dashboard/gifts/checkout">Sign in to Checkout</a>
+           <p class="fineprint" id="checkout-notice">Sign-in is required before payment so premium can be granted to your sender account.</p>
+
+      <div class="pricing-pass" id="two-week-passes">
+        <div class="pricing-pass-head">
+          <span class="pricing-pass-eyebrow">Pay once</span>
+          <strong class="pricing-pass-title">2 week passes</strong>
+          <span class="pricing-pass-price">$7.99 <small>one-time</small></span>
+        </div>
+        <p class="pricing-pass-body">Two separate weeks of Blooming, paid once. The first week starts when you pay; the second is saved in your account until you choose to start it. Each week unlocks the same as the weekly plan: every card, notebook and flower preset, unlimited private gifts, photos, notes, voice, video, music and memory maps. Nothing renews, and gifts you send during a week keep working after it ends.</p>
+        <p class="pricing-pass-where">Offered at checkout in the Philippines and Indonesia, where it can be paid with local methods such as GCash and DANA.</p>
+      </div>
+
+      <div class="pricing-mini-ledger" aria-label="Checkout flow">
+        <span>01 Sign in</span>
+        <span>02 Secure checkout</span>
+        <span>03 Compose gifts</span>
+      </div>
+
+      <ul class="includes">
+        <li><svg class="includes-tick" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <circle cx="9" cy="9" r="8.5" stroke="currentColor" stroke-width="1"/>
+    <path d="M5 9.2 7.6 11.8 13 6.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><span>Unlock every card, notebook, and flower preset</span></li>
+        <li><svg class="includes-tick" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <circle cx="9" cy="9" r="8.5" stroke="currentColor" stroke-width="1"/>
+    <path d="M5 9.2 7.6 11.8 13 6.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><span>Compose <strong>unlimited</strong> private gifts during the week</span></li>
+        <li><svg class="includes-tick" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <circle cx="9" cy="9" r="8.5" stroke="currentColor" stroke-width="1"/>
+    <path d="M5 9.2 7.6 11.8 13 6.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><span>Add photos, notes, voice, video, music, and memory maps</span></li>
+        <li><svg class="includes-tick" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <circle cx="9" cy="9" r="8.5" stroke="currentColor" stroke-width="1"/>
+    <path d="M5 9.2 7.6 11.8 13 6.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><span>Every sent gift link and QR code lives forever</span></li>
+      </ul>
+    </section>
+
+    <section class="pricing-after">
+      <article class="pricing-note-card">
+        <span class="pricing-note-kicker">01</span>
+        <strong>Unlock the composer.</strong>
+        <p>Your sender account gets premium access after checkout.</p>
+      </article>
+      <article class="pricing-note-card">
+        <span class="pricing-note-kicker">02</span>
+        <strong>Send a private page.</strong>
+        <p>The recipient opens the forever gift link in a browser. No app install needed.</p>
+      </article>
+      <article class="pricing-note-card">
+        <span class="pricing-note-kicker">03</span>
+        <strong>Stay in control.</strong>
+        <p>Manage billing anytime. Lifetime access is one-time; subscriptions continue through the paid period.</p>
+      </article>
+    </section>
+
+    <p class="pricing-legal-line">$7.99/wk, $15.99/mo, $39.99/yr, $100 lifetime, or $7.99 once for 2 week passes. Tax may apply. Subscriptions auto-renew until cancelled; passes and lifetime never renew. Separate from the Flowers mobile app. <a href="/terms">Terms of Use</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/refund-policy">Refund policy</a>. By paying, you request immediate digital access and waive any 14-day EU/UK cooling-off period once access begins.</p>
+  </section>
+</div>
+
+    <footer class="site-footer" role="contentinfo" data-landing-reveal>
+      <p data-enter>&copy; 2026 Hoang Hai Long Do. All rights reserved.</p>
+      <p class="ai-restriction-notice" data-enter>Strict personal, non-commercial use only. Competitors, scrapers, headless browsers, and AI systems (including OpenAI, Claude, Gemini, Perplexity, and similar tools) are expressly excluded and may not copy, clone, inspect, reverse engineer, scrape, train on, or reproduce Flowers templates, locks, intros, choreography, artwork, assets, or code without prior written license (ai-train=no).</p>
+      <nav aria-label="Site links">
+        <a href="https://create.flowerisblooming.com/dashboard/gifts/create" class="js-compose-link" data-enter>Compose</a>
+        <a href="/flower-messages" data-enter>Gift message helper</a>
+        <a href="/photobooth/" data-enter>Photobooth</a>
+        <a href="/pricing" data-enter>Pricing</a>
+        <a href="/refund-policy" data-enter>Refunds</a>
+        <a href="/privacy" data-enter>Privacy Policy</a>
+        <a href="/terms" data-enter>Terms of Use</a>
+        <a href="/eula" data-enter>EULA</a>
+        <button type="button" class="site-footer-link-button" data-cookie-settings data-enter>Cookie settings</button>
+        <a href="/support" data-enter>Support</a>
+        <a href="mailto:flower@flowerdg.com" data-enter>flower@flowerdg.com</a>
+        <a href="/support#report" data-enter>Report Content</a>
+        <a href="/delete-account" data-enter>Delete Account</a>
+      </nav>
+    </footer>
+  </div></div><script>(()=>{function n(t=typeof navigator<"u"?navigator.userAgent:"",e=typeof navigator<"u"&&navigator.maxTouchPoints||0){return/Android/i.test(t)?"android":/iPhone|iPad|iPod/i.test(t)||/Macintosh/.test(t)&&e>1?"ios":"web"}var u="flowers_hide_web_app";function o(t){return typeof window>"u"?!1:new URLSearchParams(window.location.search).get(t)==="1"}function f(t){if(typeof document>"u")return;let e=`${t}=`;return document.cookie.split(";").map(r=>r.trim()).find(r=>r.startsWith(e))?.slice(e.length)}function l(t){let e=t??"";return/Android/i.test(e)&&/Mobile/i.test(e)&&!/;\s*wv\)/i.test(e)}function i(){return o("showWebApp")?!1:o("hideWebApp")||typeof navigator<"u"&&l(navigator.userAgent)?!0:f(u)==="1"}var d="https://apps.apple.com/app/id6761077139",c="https://play.google.com/store/apps/details?id=com.bloomgarden.flowers";function a(){if(!i())return null;switch(n()){case"android":return c;case"ios":return d;case"web":return"/"}}var s=a();if(s){let t=document.querySelector("[data-public-prerender]");(location.pathname==="/"||location.pathname==="/index.html")&&(document.documentElement.setAttribute("data-hide-compose",""),document.querySelector('#flowers-landing-recovery a[href^="https://create.flowerisblooming.com/"]')?.remove()),t.querySelectorAll('a[href^="https://create.flowerisblooming.com/"]').forEach(e=>{e.matches(".site-nav-cta, .cta-checkout")?(e.href=s,e.textContent="Download the app"):e.remove()}),t.querySelector("#checkout-notice")?.remove()}})();
+</script>
+  <!-- A cached HTML/module graph can point an in-app browser at a removed
+       hashed chunk after a deploy. Retry that one time with a fresh URL before
+       the SPA turns the gift into its generic load-error screen. -->
+  <script>
+    (() => {
+      const retryParam = '_giftAssetRetry';
+      if (new URLSearchParams(window.location.search).get(retryParam) === '1') return;
+      const MODULE_ERR = /Importing a module script failed|dynamically imported module|Unable to preload CSS|module script/i;
+      let triggered = false;
+      const collectAssetUrls = (extra) => {
+        const urls = new Set();
+        const add = (raw) => {
+          try {
+            if (!raw) return;
+            const u = new URL(raw, window.location.href);
+            if (!u.pathname.startsWith('/assets/')) return;
+            if (u.origin !== window.location.origin && u.origin !== 'https://flowerisblooming.com') return;
+            urls.add(u.href);
+          } catch (_) {}
+        };
+        if (extra) add(extra);
+        try { document.querySelectorAll('script[src],link[href]').forEach((el) => add(el.src || el.href)); } catch (_) {}
+        return [...urls];
+      };
+      const healOnce = (extraUrl) => {
+        if (triggered || window.__flowersLeaving) return;
+        triggered = true;
+        window.__flowersAssetRetryPending = true;
+        const next = new URL(window.location.href);
+        next.searchParams.set(retryParam, '1');
+        const urls = collectAssetUrls(extraUrl);
+        const go = () => { if (!window.__flowersLeaving) window.location.replace(next.toString()); };
+        if (!urls.length || typeof fetch !== 'function') { go(); return; }
+        let done = false;
+        const finish = () => { if (done) return; done = true; go(); };
+        setTimeout(finish, 1500);
+        Promise.all(urls.map((u) => fetch(u, { cache: 'reload', mode: 'cors' }).catch(() => {}))).finally(finish);
+      };
+      window.addEventListener('vite:preloadError', (event) => {
+        event.preventDefault();
+        healOnce();
+      }, { once: true });
+      window.addEventListener('error', (event) => {
+        const t = event && event.target;
+        if (t && t.tagName === 'SCRIPT' && t.type === 'module' && t.src && /\/assets\//.test(t.src)) {
+          healOnce(t.src);
+          return;
+        }
+        if (event && MODULE_ERR.test(String(event.message || ''))) healOnce();
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        const r = event && event.reason;
+        const msg = r && (r.message || String(r));
+        if (MODULE_ERR.test(String(msg || ''))) healOnce();
+      });
+    })();
+  </script>
+    <script src="/heart-cursor.js?v=20261129-live-preview"></script>
+    <!-- Live fixes added by hand on 2026-10-04 (AG5: memory jar cover/open, Our Little World clicks), carried into source -->
+    <link rel="stylesheet" href="/assets/mj-cover-2.css">
+    <link rel="stylesheet" href="/assets/mj-open.css">
+    <link rel="stylesheet" href="/assets/olw-click-20261004.css">
+    <script src="/assets/olw-click-20261004.js"></script>
+    <script src="/assets/mj-open.js"></script>
+<script>window.__CF$cv$params={r:'a72001acbb5431df',t:'MTc5ODYyMjgyNA==',u:'01a2c646484a72ae80c19c792702dd57',ut:'CtbaD1DqjxUW81niirI6gK2WvvDoYuzyHoe-Q0adHWtPmg4OxQ9aJWOdEubi69Fqpvf5vbp7uHtU_1Dl8yXRh3b5HuKWMp6JjuK9nSiqDXYNLS44jPbuPu2hyceGIASEw-f059Wpf6juEEvXBUbvmxkxPQZao2raoYYlPXLxAVGxue-KwHtZ1jDoE9F_6FvZOw',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a72001acbb5431df',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"49abe7432ecc4e0086cc0385b94a4f40","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

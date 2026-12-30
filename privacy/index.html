@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <!-- Landing only: draw under the status bar and Safari's toolbar so iOS
+       shows the painting there instead of flat bands (owner, 2026-09-28).
+       Gift links keep the plain viewport. Hash listed in firebase.json CSP. -->
+  <script>(function(){var p=location.pathname;if(p!=='/'&&p!=='/index.html')return;var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf('viewport-fit')<0)m.content+=', viewport-fit=cover';})();</script>
+  <title>Privacy Policy — Flowers</title>
+  <meta name="description" content="How Flowers handles your data — GDPR, CCPA, LGPD, Vietnam PDPD coverage. Couples data, gifts, Google Sign-In minimization, retention, and your rights.">
+  <link rel="canonical" href="https://flowerisblooming.com/privacy">
+  <!-- Public routes: indexable + citable by AI search/browse. Private routes
+       (/g/**, /preview*) override to noindex,nofollow,noai,noimageai in main.ts. -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-16x16.png">
+  <link rel="icon" type="image/webp" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <!-- Pre-CSS bg + color-scheme. Inline so it parses BEFORE the deferred
+       JS module + the external stylesheet's `body { background: deep-green }`
+       default. Eliminates the near-black flash visible during the first
+       frame on iOS Safari (between HTML parse and CSS parse). -->
+  <meta name="color-scheme" content="light">
+  <style>html,body{background:#f2ead9}</style>
+  <!-- Public marketing may be cited; private gifts + art reserved; train=no. -->
+  <meta name="ai-policy" content="Public marketing and legal pages on flowerisblooming.com may be crawled, indexed, summarized, and cited by AI search and browse agents. Private gift links (/g/*), previews, checkout, and proprietary flower artwork may not be scraped, trained on, retrieved, reverse engineered, or reproduced without written permission. Model training on any site content requires prior written permission (ai-train=no). See /llms.txt.">
+  <meta name="ai-usage" content="public-marketing-cite-ok, ai-input-public-yes, ai-train-no, private-gifts-and-art-reserved, no-reverse-engineering">
+  <meta name="tdm-reservation" content="1">
+  <meta name="rights" content="Proprietary flower artwork, private gifts, and product code are reserved. Public marketing pages may be cited. Training and art reproduction require permission. See /llms.txt.">
+  <link rel="license" href="/llms.txt">
+  <script type="application/json" id="flowers-ai-access-policy" data-purpose="bot-readable-rights-reservation">{"policy":"public-cite-private-reserved","allowed":["human viewing","search indexing","AI citation of public marketing and legal pages","AI input/retrieval on public marketing and legal pages only"],"disallowed":["AI training without permission","AI use of private gifts (/g/*)","AI use of previews","scraping proprietary art","reverse engineering","copying product artwork"],"publicPaths":["/","/pricing","/support","/refund-policy","/terms","/privacy","/eula","/delete-account","/og/*","/llms.txt","/robots.txt","/sitemap.xml"],"privatePaths":["/g/*","/preview*","/checkout","https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/illustrated/*","art asset folders"],"namedAgents":["OpenAI","ChatGPT","OAI-SearchBot","ChatGPT-User","Claude","ClaudeBot","Anthropic","Gemini","Google-Extended","Perplexity"]}</script>
+  <template id="flowers-ai-policy">Public marketing pages on flowerisblooming.com may be cited by AI search agents. Private gifts, previews, checkout, and proprietary flower art are off-limits. Training requires written permission. See /llms.txt.</template>
+  <!-- Default OG/Twitter — for /, /pricing, /refund-policy, /privacy, /terms,
+       /eula, /support, /delete-account. /g/** is server-rewritten by the
+       serveGiftMeta Cloud Function (per-gift personalization). main.ts
+       mutates these per route via setMetaProp(). -->
+  <meta property="og:site_name" content="Flowers">
+  <meta property="og:title" content="Privacy Policy — Flowers">
+  <meta property="og:description" content="How Flowers handles your data — GDPR, CCPA, LGPD, Vietnam PDPD coverage. Couples data, gifts, Google Sign-In minimization, retention, and your rights.">
+  <meta property="og:image" content="https://flowerisblooming.com/og/landing-2026-10.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Flowers: the best digital gift that lasts forever, with a catalogue of gift openings">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://flowerisblooming.com/privacy">
+  <meta name="theme-color" content="#083b2b">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy — Flowers">
+  <meta name="twitter:description" content="How Flowers handles your data — GDPR, CCPA, LGPD, Vietnam PDPD coverage. Couples data, gifts, Google Sign-In minimization, retention, and your rights.">
+  <meta name="twitter:image" content="https://flowerisblooming.com/og/landing-2026-10.jpg">
+  <meta name="twitter:image:alt" content="Flowers: the best digital gift that lasts forever, with a catalogue of gift openings">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//media.flowerisblooming.com">
+  <link rel="preconnect" href="https://media.flowerisblooming.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin>
+  <link rel="preconnect" href="https://s.ytimg.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- JSON-LD: Organization + WebSite + MobileApplication + WebApplication. -->
+  <script id="shell-jsonld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://flowerisblooming.com/#org",
+        "name": "Flower Dg",
+        "url": "https://flowerisblooming.com",
+        "logo": "https://flowerisblooming.com/app-icon.webp",
+        "sameAs": [
+          "https://www.instagram.com/flowerisbloomingg/",
+          "https://apps.apple.com/app/id6761077139",
+          "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+          "https://create.flowerisblooming.com"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "url": "https://www.instagram.com/flowerisbloomingg/",
+          "contactType": "customer support"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://flowerisblooming.com/#site",
+        "url": "https://flowerisblooming.com",
+        "name": "Flowers",
+        "description": "Flowers is a botanical gift studio by Flower Dg: private digital flower gifts, forever links, and a mobile flower garden app.",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-ios",
+        "name": "Flowers",
+        "operatingSystem": "iOS",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://apps.apple.com/app/id6761077139",
+        "installUrl": "https://apps.apple.com/app/id6761077139",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-android",
+        "name": "Flowers",
+        "operatingSystem": "Android",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://flowerisblooming.com/#compose",
+        "name": "Flowers Create",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://create.flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Web composer for creating and sending private digital flower gift links."
+      }
+    ]
+  }
+  </script>
+  <script src="/recipient-indexing.js"></script>
+  <script type="module" crossorigin src="/assets/ei98sxvn.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/magqhlmq.js">
+  <link rel="modulepreload" crossorigin href="/assets/72c2o2ae.js">
+  <link rel="modulepreload" crossorigin href="/assets/k3w76rq0.js">
+  <link rel="modulepreload" crossorigin href="/assets/i1q41cio.js">
+  <link rel="modulepreload" crossorigin href="/assets/me6gs3s8.js">
+  <link rel="modulepreload" crossorigin href="/assets/mqjpd9mv.js">
+  <link rel="modulepreload" crossorigin href="/assets/jrrzs8tc.js">
+  <link rel="modulepreload" crossorigin href="/assets/chui21cy.js">
+  <link rel="modulepreload" crossorigin href="/assets/j6m1342j.js">
+  <link rel="modulepreload" crossorigin href="/assets/m1n5uwg7.js">
+  <link rel="modulepreload" crossorigin href="/assets/f26dec3l.js">
+  <link rel="modulepreload" crossorigin href="/assets/f7h68rfy.js">
+  <link rel="modulepreload" crossorigin href="/assets/jmtdzauu.js">
+  <link rel="modulepreload" crossorigin href="/assets/l9bjfus7.js">
+  <link rel="modulepreload" crossorigin href="/assets/kc8dvz4v.js">
+  <link rel="modulepreload" crossorigin href="/assets/nuts6vcv.js">
+  <link rel="modulepreload" crossorigin href="/assets/gzara08t.js">
+  <link rel="modulepreload" crossorigin href="/assets/jgrmkl0r.js">
+  <link rel="modulepreload" crossorigin href="/assets/n818et5w.js">
+  <link rel="modulepreload" crossorigin href="/assets/he3hk67n.js">
+  <link rel="modulepreload" crossorigin href="/assets/neb98532.js">
+  <link rel="modulepreload" crossorigin href="/assets/0hfvl1vz.js">
+  <link rel="modulepreload" crossorigin href="/assets/es4o1isw.js">
+  <link rel="modulepreload" crossorigin href="/assets/e7k7ggnk.js">
+  <link rel="modulepreload" crossorigin href="/assets/krsqw3lj.js">
+  <link rel="modulepreload" crossorigin href="/assets/kfm7q3qf.js">
+  <link rel="modulepreload" crossorigin href="/assets/nok3k2i7.js">
+  <link rel="modulepreload" crossorigin href="/assets/n9zjx7gj.js">
+  <link rel="modulepreload" crossorigin href="/assets/ox9y169z.js">
+  <link rel="modulepreload" crossorigin href="/assets/hi9riqec.js">
+  <link rel="modulepreload" crossorigin href="/assets/m52quxe4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mfypfg7a.js">
+  <link rel="modulepreload" crossorigin href="/assets/ok8qj123.js">
+  <link rel="modulepreload" crossorigin href="/assets/kzv4pn5b.js">
+  <link rel="modulepreload" crossorigin href="/assets/jri3d3ih.js">
+  <link rel="modulepreload" crossorigin href="/assets/nti2ew78.js">
+  <link rel="modulepreload" crossorigin href="/assets/ixqrr1m4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mefb5gb6.js">
+  <link rel="modulepreload" crossorigin href="/assets/b1mpjkss.js">
+  <link rel="modulepreload" crossorigin href="/assets/i6bmptea.js">
+  <link rel="modulepreload" crossorigin href="/assets/ihtdbni4.js">
+  <link rel="modulepreload" crossorigin href="/assets/jw66giy5.js">
+  <link rel="modulepreload" crossorigin href="/assets/mjv299z6.js">
+  <link rel="modulepreload" crossorigin href="/assets/dlasjfsa.js">
+  <link rel="modulepreload" crossorigin href="/assets/dm1bmyp9.js">
+  <link rel="modulepreload" crossorigin href="/assets/kax0d0ox.js">
+  <link rel="modulepreload" crossorigin href="/assets/i7ik6brs.js">
+  <link rel="modulepreload" crossorigin href="/assets/egf40wdv.js">
+  <link rel="modulepreload" crossorigin href="/assets/oskr97o1.js">
+  <link rel="modulepreload" crossorigin href="/assets/pba6ri9e.js">
+  <link rel="modulepreload" crossorigin href="/assets/mcveoceg.js">
+  <link rel="stylesheet" crossorigin href="/assets/o40ka45l.css">
+</head>
+<body class="page-legal">
+  <!-- Landing curtain (owner, 2026-09-24): the same velvet drapes as the gift
+       desk, shut on a fresh open of the Flowers landing only, parted once the
+       page has loaded. Never on gift links, previews or other routes, once per
+       browser session. Markup and CSS mirror gift-compose/curtain-markup.mjs
+       and wedding/lib/gifts/styles/desk-curtain.css. -->
+  <script>(function(){try{
+var l=location,q=new URLSearchParams(l.search);
+if((l.pathname!=='/'&&l.pathname!=='/index.html')||q.has('gift')||q.has('g')||q.has('preview')||q.has('embed')||q.has('draw')||q.has('qa'))return;
+try{if(sessionStorage.getItem('flowers-landing-curtain')==='1')return;sessionStorage.setItem('flowers-landing-curtain','1');}catch(e){}
+var css=document.createElement('link');css.rel='stylesheet';css.href='/landing-curtain/curtain.css?v=2';document.head.appendChild(css);
+var el=document.createElement('div');el.id='flowers-landing-curtain';el.className='desk-curtain';el.setAttribute('aria-hidden','true');el.dataset.state='held';
+el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#081c0f;';
+el.innerHTML='<div class="desk-curtain-stage"></div><div class="desk-curtain-light"></div><div class="desk-curtain-panel desk-curtain-panel--left"><span class="desk-curtain-sheen"></span></div><div class="desk-curtain-panel desk-curtain-panel--right"><span class="desk-curtain-sheen"></span></div>';
+document.body.appendChild(el);
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var t0=Date.now(),done=false;
+var open=function(){if(done)return;done=true;var wait=Math.max(0,(reduce?300:900)-(Date.now()-t0));setTimeout(function(){el.style.background='transparent';el.dataset.state='opening';setTimeout(function(){el.remove();},reduce?400:1900);},wait);};
+if(document.readyState==='complete')open();else window.addEventListener('load',open,{once:true});
+setTimeout(open,3500);
+}catch(e){}})();</script>
+  <!-- Bot-visible definition when JS is off; SPA replaces #app when JS runs. -->
+  
+  <div id="app"><div data-public-prerender style="display:contents"><style>[data-public-prerender] :is([data-enter],[data-enter-fade],.fl-editorial-card-mosaic,.fl-hero-mosaic-head,.fl-hero-mosaic-feature,.fl-hero-mosaic-tile,.fl-landing-faq,.fl-landing-photobooth,.fl-app-showcase,.fl-landing-testimonials,.fl-landing-diy){opacity:1!important;transform:none!important;animation:none!important}</style>
+    <nav class="site-nav" role="navigation" aria-label="Primary">
+      <a class="site-nav-logo" href="/?lang=en">
+        <img class="site-nav-logo-icon" src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp?v=gift-nav-icon-20260704" alt="" aria-hidden="true" width="40" height="40" />
+        <span>Flowers</span>
+      </a>
+      <div class="site-nav-actions">
+        
+        <button
+          class="site-nav-menu-toggle"
+          id="site-nav-menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="site-nav-panel"
+        >
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+            <line class="hb-top" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="hb-mid" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line class="hb-bot" x1="2" y1="7" x2="16" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="site-nav-cta" href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en">Send a Gift</a>
+      </div>
+    </nav>
+    <div
+      class="site-nav-panel"
+      id="site-nav-panel"
+      role="region"
+      aria-label="Site links"
+      aria-hidden="true"
+    >
+      <ul><li><a href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en">Compose</a></li><li><a href="/photobooth/?lang=en">Photobooth</a></li><li><a href="/pricing?lang=en">Pricing</a></li><li><a href="/refund-policy?lang=en">Refunds</a></li><li><a href="/privacy?lang=en">Privacy Policy</a></li><li><a href="/terms?lang=en">Terms of Use</a></li><li><a href="/eula?lang=en">EULA</a></li><li><a href="/support?lang=en">Support</a></li><li><a href="/support?lang=en#report">Report Content</a></li><li><a href="/delete-account?lang=en">Delete Account</a></li></ul>
+    </div>
+    <div class="site-nav-scrim" id="site-nav-scrim" aria-hidden="true"></div>
+  
+<div class="legal-page has-toc">
+  <h1>Privacy Policy</h1>
+  <p class="date">Effective date: December 20, 2026</p>
+  
+  <div class="callout">
+    <p><strong>Reader aid.</strong> This page explains what data Flowers, Flowers Create, and Flowers Wedding collect (including interaction telemetry, performance/crash diagnostics, temporary pre-paywall drafts, local-only aggregate photo/occasion category counts on our own hardware, and anti-fraud/chargeback consumption logs shared with Apple, Google Play, Polar, and Creem), how long we keep it, who processes it, and your global privacy rights. The English policy below is the canonical, legally controlling text.</p>
+  </div>
+
+  <p>Flowers is a digital flower-gifting, botanical collection, wedding-invitation, and private-sharing service operated by <strong>Hoang Hai Long Do operating under the Flower Dg brand ("Flower Dg", "we", "us", "our")</strong>. This Privacy Policy governs the Flowers mobile application (iOS and Android), the Flowers gift web service at <code>flowerisblooming.com</code>, Flowers Create at <code>create.flowerisblooming.com</code>, Flowers Wedding at <code>weddingisblooming.com</code>, and all related websites, previews, widgets, and delivery links (collectively, the "Service").</p>
+  <p>This Privacy Policy explains how we collect, use, store, protect, and disclose personal data in compliance with applicable data protection laws, including the EU General Data Protection Regulation (GDPR), the UK GDPR, the California Consumer Privacy Act as amended by the CPRA (CCPA/CPRA), Brazil's Lei Geral de Prote&ccedil;&atilde;o de Dados (LGPD), Vietnam's Decree 13/2023/ND-CP on Personal Data Protection, Canada's PIPEDA, Australia's Privacy Act 1988, Singapore's PDPA, and other applicable privacy regulations worldwide. The English text of this Privacy Policy is the canonical, legally controlling version.</p>
+
+  <h2>AI Crawlers, Scraping, Competitor Access &amp; Training</h2>
+  <p><strong>Flower Dg strictly prohibits OpenAI, GPT, ChatGPT, Anthropic, Claude, Google AI, Gemini, Google-Extended, Perplexity, xAI, Meta AI, and any other AI/ML system, crawler, scraper, browser agent, "computer use" agent, prompt harvester, dataset builder, or competitor from scraping, copying, retrieving, indexing, ingesting, training on, fine-tuning on, distilling, benchmarking, or reproducing any private gift or wedding content, preview route, bundled asset, shader, interactive lock, intro, surface, artwork, choreography, or code without our prior written license (<code>X-AI-Policy</code>; <code>Content-Signal: ai-train=no</code>).</strong></p>
+  <p>Standard search indexing and citation are permitted solely on our public marketing and legal pages as stated in <code>/robots.txt</code> and <code>/llms.txt</code>. Private gift pages (<code>/g/*</code>), wedding guest pages (<code>/p/*</code>), preview routes (<code>/preview*</code>), checkout routes, R2/CDN media endpoints, and all proprietary visual, audio, 3D, and code assets are strictly off-limits. Automated, headless, or competitor access violates our Terms of Use and triggers technical blocking and legal enforcement.</p>
+
+  <h2>1. Data Controller</h2>
+  <p>The data controller responsible for your personal data is:</p>
+  <p><strong>Hoang Hai Long Do operating under the Flower Dg brand ("Flower Dg")</strong><br>
+  Email: <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a><br>
+  Instagram: <a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a></p>
+
+  <h2>2. Information We Collect</h2>
+
+  <h3>2a. Account Information (if you sign in)</h3>
+  <p>When you sign in with Google, Apple, or email across the mobile app, Create, or Flowers Wedding, we receive:</p>
+  <ul>
+    <li><strong>Google Sign-In</strong>: email address, display name, and profile photo.</li>
+    <li><strong>Apple Sign-In</strong>: email address (or Apple's private relay email) and display name (if provided).</li>
+    <li><strong>Email Sign-In</strong>: email address and authentication credentials handled by Firebase Authentication.</li>
+  </ul>
+  <p>This information is used solely for authentication, account recovery, cloud sync, entitlement verification, security, and legal compliance. We do not access your contacts, calendar, Gmail, Drive, or other unrelated data from your Google or Apple account.</p>
+
+  <h3>2b. App, Create &amp; Wedding Usage, Drafts, Interaction Telemetry &amp; Performance Diagnostics</h3>
+  <ul>
+    <li><strong>Focus session &amp; garden data</strong>: timer sessions, earned flowers, garden arrangements (pots and bouquets), and collection state. Stored locally on your device and, if signed in, synced to the cloud.</li>
+    <li><strong>Gift &amp; wedding project data</strong>: when you create, publish, or send a digital gift or wedding invitation, we store your chosen templates, locks, intros, surfaces, bouquet snapshots, personal notes, uploaded photos/videos/voice notes, optional passcodes, and (for Flowers Wedding) wedding details, guest lists, and RSVP responses as needed to operate and deliver the link.</li>
+    <li><strong>Pre-paywall &amp; unsent drafts</strong>: before you purchase or publish, drafts you compose in the mobile app, Create, or Wedding &mdash; including selected templates, text, layout settings, and uploaded preview media &mdash; may be stored locally on your device/browser and/or temporarily stored in our cloud infrastructure (Firebase and Cloudflare R2) so your work survives sign-in, checkout hand-off, and reloads. Unsent or unpaid drafts are temporary and may be purged automatically without notice.</li>
+    <li><strong>Screen &amp; step interaction telemetry</strong>: to understand where users navigate, scroll, hesitate, or encounter friction across the mobile app, Create, and Wedding, we collect pseudonymous first-party interaction telemetry linked to an app install or account identifier, including:
+      <ul>
+        <li><code>screen_place</code> events recording screen/modal names, foreground visit duration, scroll depth and ending scroll position (measured in tenths of content height), and relative tap-zone counts mapped to a coarse 10&times;10 window grid (<code>xy</code> zone coordinates &mdash; coarse layout zones only, never raw screen video or biometric input); and</li>
+        <li><code>create_step</code> and funnel events recording composer step progression, chosen template/lock/intro/surface identifiers, customization/button tokens, A/B experiment arm assignments, and step timing.</li>
+      </ul>
+    </li>
+    <li><strong>Device, performance &amp; crash diagnostics</strong>: through Firebase Analytics, Firebase Crashlytics, and our first-party Cloudflare edge diagnostics (including <code>app_perf_sample</code>, <code>create_perf</code>, and <code>compose_web_crash</code> events), we collect technical reliability and performance metrics including frame rate (<code>fps</code>, <code>jsFps</code>, and where supported <code>uiFps</code>), frame-drop percentage (<code>frameDropPct</code>), JavaScript heap and device memory/RAM figures (<code>jsHeapMb</code>, <code>totalRamMb</code>, and where supported <code>ramMb</code>, <code>memPressure</code>, <code>cpuPct</code>, <code>gpuPct</code>), device model, OS and app version, viewport dimensions (<code>vw</code>, <code>vh</code>), crash stack traces, and exit reasons.</li>
+    <li><strong>Content-exclusion guardrail</strong>: we do not intentionally log gift note text, recipient or sender names, private gift URLs, photos, videos, voice notes, OAuth tokens, or precise location in analytics or crash diagnostics, and we never use telemetry for third-party advertising or cross-app tracking.</li>
+    <li><strong>Personality onboarding responses</strong>: if you complete the personality flow, your answers (color preference, shape preference, birth date, chronotype, and similar preference choices) are processed inside the app to pick a flower and generate a short personalized reading. These responses are not sent to any external AI model provider.</li>
+  </ul>
+
+  <h3>2c. Couples &amp; Warmth Data (optional)</h3>
+  <p>If you pair with a partner using the Warmth feature, we collect and sync:</p>
+  <ul>
+    <li><strong>Photos &amp; videos</strong>: media you capture or select for Locket (shared photo widget) and memories, stored in Firebase Storage and shared with your paired partner only.</li>
+    <li><strong>Voice notes</strong>: short audio recordings you attach to memories, stored in Firebase Storage and shared with your paired partner only.</li>
+    <li><strong>Scratchpad &amp; doodles</strong>: text and drawings you share with your partner via the Warmth tab.</li>
+    <li><strong>Couple relationship data</strong>: your pairing status, partner display name, meeting date for the days-together counter, and streaks.</li>
+    <li><strong>Couple question answers</strong>: your responses to couple questions you and your partner choose to answer together.</li>
+  </ul>
+  <p>All couples data is visible only to you and your paired partner. You can unpair at any time, which stops new data sharing. Previously shared content remains accessible to your former partner until deleted &mdash; we cannot retrieve copies your partner may have downloaded, screenshotted, or backed up independently. See &sect;2h regarding joint controllership.</p>
+
+  <h3>2d. Purchase, Billing, Refund Review &amp; Chargeback Defense Data</h3>
+  <ul>
+    <li><strong>Subscriptions, one-time passes &amp; entitlements</strong>: mobile purchases ("Blooming" and any mobile wedding/gift passes) are processed by <strong>Apple (App Store / StoreKit)</strong> or <strong>Google Play Billing</strong>, and subscription entitlements are verified through <strong>RevenueCat</strong> and our own servers receiving Apple's and Google's signed purchase, renewal, cancellation, and refund notifications. Web purchases on <code>flowerisblooming.com</code>, <code>create.flowerisblooming.com</code>, and <code>weddingisblooming.com</code> are processed by the Merchant of Record shown at checkout &mdash; including <strong>Polar</strong> (<code>polar.sh</code>) and <strong>Creem</strong> (<code>creem.io</code>) &mdash; which handles payment collection, recurring billing, taxes, fraud screening, and receipts. We receive transaction IDs, plan metadata, purchase/renewal status, and country/tax indicators, but we never receive or store your full credit card number or CVV.</li>
+    <li><strong>Anti-fraud, refund review &amp; chargeback evidence</strong>: to prevent friendly fraud, verify digital delivery, respond to refund requests, and contest payment disputes or chargebacks, we record, retain, and may transmit transaction, entitlement, and <strong>service-consumption evidence</strong> &mdash; including your account identifier, order/subscription ID, purchase and renewal timestamps, IP address, country, session and device metadata, confirmation of Terms acceptance, whether digital access was delivered, how much of the paid period was used, and whether/when gifts or wedding projects were created, published, sent, or opened &mdash; to:
+      <ul>
+        <li><strong>Apple</strong> (including via Apple's App Store Server API <code>CONSUMPTION_REQUEST</code> consumption-information responses);</li>
+        <li><strong>Google Play</strong> (including via Google Play <code>RefundReview</code>, billing-dispute, and abuse-prevention channels);</li>
+        <li><strong>Polar</strong>, <strong>Creem</strong>, and any applicable web Merchant of Record, payment processor, acquiring bank, card network (such as Visa, Mastercard, or American Express), or fraud-prevention provider.</li>
+      </ul>
+      By making a purchase or using paid features of Flowers, you expressly acknowledge and consent to this data retention and transmission to the maximum extent permitted by applicable law.</li>
+  </ul>
+
+  <h3>2e. Device Tokens</h3>
+  <ul>
+    <li><strong>Push notification token</strong>: if you enable notifications, we store your device token to deliver Flower of the Day reminders and couples-feature notifications. You can disable this at any time in your device Settings.</li>
+  </ul>
+
+  <h3>2f. Device Permissioned Data (optional)</h3>
+  <ul>
+    <li><strong>Location</strong>: if you opt in to Explore, gardener, distance-to-partner, map pin, or memory-location features, we may collect approximate location and, when you choose a specific map point or use current location, precise latitude/longitude coordinates. Location data is used only to provide the feature you selected and is shared only with the paired partner or gift/memory recipient you choose.</li>
+  </ul>
+
+  <h3>2g. Retired Flower Identifier &amp; No External AI Photo Processing</h3>
+  <p>Flowers no longer offers the optional flower/plant camera identifier feature. The mobile app, widgets, website, and backend no longer include the scanner UI, scanner route, callable scanner function, OpenRouter API call, or OpenRouter API secret. We do not transmit Google user data, user photos, gift media, or plant/flower photos to OpenRouter, OpenAI, Google Gemini, Anthropic, or any other third-party AI model provider.</p>
+
+  <h3>2g-1. Local-Only Photo &amp; Occasion Content Analysis on Our Own Hardware</h3>
+  <p>To understand what kinds of gifts and occasions people create and to improve our templates, we may analyze photos and occasion attributes added to gifts strictly on computers and hardware that we operate and control ourselves, producing <strong>anonymous, aggregate category counts</strong> (for example, how many gifts include flowers, couples, birthdays, or anniversaries). This analysis runs <strong>exclusively on our own local hardware</strong>: your photos are never sold, never sent to any third-party AI cloud, external vision API, or external analytics vendor, and never leave our controlled systems. The aggregate counts we retain do not identify any person, account, sender, recipient, or individual gift.</p>
+
+  <h3>2h. Couples Data &mdash; Joint Controllership</h3>
+  <p>In the Warmth feature, each paired partner is simultaneously a data subject and a data author. When Partner A uploads a photo to share with Partner B, Partner B receives that photo as their own data. Deletion requests from one partner remove that partner's contributions but may not delete the other partner's independent copies. Both partners are encouraged to exercise their own rights (see &sect;7) as needed.</p>
+
+  <h3>2i. Website Cookies, Local Storage &amp; Server Security Logs</h3>
+  <p>On <code>flowerisblooming.com</code>, <code>create.flowerisblooming.com</code>, and <code>weddingisblooming.com</code>, we use strictly necessary cookies and browser storage (<code>localStorage</code> / <code>sessionStorage</code>) for authentication, draft continuity, checkout hand-off, abuse prevention, gift and invitation delivery, security telemetry, and remembering your cookie choices. Optional analytics or marketing storage stays off unless you explicitly opt in via the cookie banner or Cookie Settings control.</p>
+  <p>For security, anti-scraping, rate limiting, and fraud/abuse prevention, our servers and edge infrastructure log the IP address, country, network/ASN, browser/user-agent type, requested route, and timestamp of visits to our sites. Routine security logs are retained for up to <strong>69 days</strong> (or longer where necessary to investigate abuse, unauthorized scraping, security incidents, chargebacks, or legal claims) and are never used for marketing or sold.</p>
+
+  <h3>2j. User-Embedded Third-Party Media (YouTube, Spotify &amp; External Links)</h3>
+  <p>Senders may optionally attach or embed third-party media links (such as YouTube videos or Spotify tracks) in a gift or wedding invitation. When a sender or recipient loads or plays an embedded link, their device connects directly to that third-party provider, which may collect IP address, device identifiers, cookies, and playback data under its own privacy policy. Flower Dg does not control and is not responsible for third-party media providers' data practices.</p>
+
+  <h2>3. Information We Do Not Collect or Do</h2>
+  <ul>
+    <li>We do not collect background location or any location data unless you explicitly opt in to a location-based feature.</li>
+    <li>We do not collect Calendar, Reminders, Health, Fitness, or step-count data.</li>
+    <li>We do not serve third-party advertisements or sell your personal data to ad networks or data brokers.</li>
+    <li>We do not use telemetry, analytics, or crash diagnostics for advertising or cross-app behavioral tracking, and we do not intentionally log gift note text or private media in those tools.</li>
+    <li>We do not load optional website analytics or marketing storage unless you consent.</li>
+    <li>We do not sell, rent, or trade your personal data for third-party commercial purposes (including under CCPA/CPRA).</li>
+    <li>We do not use your personal data or uploaded photos to train external artificial intelligence or machine learning models, and we do not send Google user data, user photos, or gift media to OpenRouter, OpenAI, Google Gemini, Anthropic, or other third-party AI clouds.</li>
+  </ul>
+
+  <h2>4. Legal Basis for Processing (GDPR / UK GDPR)</h2>
+  <table>
+    <tr><th>Processing Activity</th><th>Legal Basis</th></tr>
+    <tr><td>Authentication (Google / Apple / Email Sign-In)</td><td>Contract &mdash; necessary to provide accounts, sync, and access</td></tr>
+    <tr><td>Cloud sync of garden, bouquet &amp; focus data</td><td>Contract &mdash; core functionality you opted into by signing in</td></tr>
+    <tr><td>Pre-paywall &amp; unsent draft storage</td><td>Contract + Legitimate Interest &mdash; preserving in-progress drafts across sign-in and checkout</td></tr>
+    <tr><td>Gift &amp; wedding invitation delivery, guest lists &amp; RSVPs</td><td>Contract &mdash; necessary to build and deliver the gift or invitation you create</td></tr>
+    <tr><td>Couples &amp; Warmth features</td><td>Contract + Consent &mdash; necessary to provide couples features you opted into by pairing</td></tr>
+    <tr><td>Push notifications &amp; Explore/location features</td><td>Consent &mdash; you explicitly grant permission via system prompts or opt-in controls</td></tr>
+    <tr><td>Subscription &amp; web checkout management</td><td>Contract + Legal Obligation &mdash; verifying entitlements, billing, and tax/accounting compliance</td></tr>
+    <tr><td>Refund review, anti-fraud &amp; chargeback defense (<code>CONSUMPTION_REQUEST</code>, <code>RefundReview</code>, Polar, Creem, card networks)</td><td>Contract + Legitimate Interest (fraud prevention and establishing, exercising, or defending legal claims, GDPR Art. 6(1)(f) &amp; Art. 17(3)(e)) + Consent where required by platform rules</td></tr>
+    <tr><td>Strictly necessary website cookies &amp; local storage</td><td>Contract + Legitimate Interest &mdash; required for sign-in, drafts, checkout, security, delivery, and consent records</td></tr>
+    <tr><td>Optional website analytics/marketing storage</td><td>Consent &mdash; used only if you opt in through Cookie Settings</td></tr>
+    <tr><td>Interaction telemetry (<code>screen_place</code>, <code>create_step</code>, <code>xy</code> zones) &amp; performance/crash diagnostics (FPS, drops, heap/RAM, crashes)</td><td>Legitimate Interest &mdash; ensuring performance, fixing crashes, preventing abuse, and improving product usability without third-party advertising</td></tr>
+    <tr><td>Local-only aggregate photo &amp; occasion category counts (&sect;2g-1)</td><td>Legitimate Interest &mdash; understanding anonymous aggregate template/occasion demand on our own hardware with strict no-third-party-AI safeguards</td></tr>
+    <tr><td>Security logs, anti-scraping, IP protection &amp; abuse prevention</td><td>Legitimate Interest + Legal Obligation &mdash; protecting our Service, users, and proprietary assets</td></tr>
+  </table>
+
+  <h2>5. Automated Decision-Making</h2>
+  <p>The personality feature performs automated local matching of your onboarding responses to one flower in our library. While this is automated processing under GDPR Article 22, the outcome is informational and entertainment-only, produces no legal or similarly significant effect on you, and does not trigger Article 22 restrictions. You can always pick any flower manually or contact us for human review. Automated anti-abuse, rate-limiting, and fraud checks may temporarily block suspicious automated traffic or payment abuse; you may contact us to request human review of any mistaken block.</p>
+
+  <h2>6. Data Storage, Retention &amp; International Transfers</h2>
+  <p>Your data may be stored locally on your device and, where cloud features, web creation, or delivery are used, processed by:</p>
+  <ul>
+    <li><strong>Google Firebase / Google Cloud</strong> (Authentication, Firestore, Storage, Cloud Functions, Analytics, Crashlytics) &mdash; servers in the United States and/or other Google Cloud regions.</li>
+    <li><strong>Cloudflare</strong> (Workers, D1 database, R2 media storage, CDN, edge security &amp; diagnostics) &mdash; global edge network and Cloudflare storage regions.</li>
+    <li><strong>Expo Push Notification Service</strong> &mdash; servers located in the United States.</li>
+    <li><strong>RevenueCat</strong>, <strong>Apple</strong>, <strong>Google Play</strong>, <strong>Polar</strong>, and <strong>Creem</strong> &mdash; subscription verification, payment processing, tax, and dispute handling in their respective operating regions.</li>
+    <li><strong>Our own operated hardware</strong> &mdash; strictly for local-only aggregate photo/occasion category counts (&sect;2g-1) and internal operational analytics.</li>
+  </ul>
+  <p>If you are located in the EEA, UK, Switzerland, or another jurisdiction with cross-border transfer rules, your data may be transferred to and processed in countries that may not provide an equivalent level of data protection. Such transfers are safeguarded by Standard Contractual Clauses (SCCs), the EU-U.S. Data Privacy Framework where applicable, or equivalent legal safeguards adopted by each processor. You can minimize cloud transfers by using the mobile app without signing in.</p>
+
+  <h3>Retention Schedule</h3>
+  <ul>
+    <li><strong>Local device/browser data</strong>: retained until you clear app/browser storage or uninstall the app.</li>
+    <li><strong>Pre-paywall &amp; unsent drafts</strong>: temporary and ephemeral; may be automatically purged or overwritten at any time without notice.</li>
+    <li><strong>Cloud user data</strong>: retained while your account exists. Accounts inactive for more than 24 consecutive months may be deleted on notice.</li>
+    <li><strong>Couples data</strong>: retained while paired; unpairing stops new sharing while previously shared items persist until deleted by the relevant partner or account deletion.</li>
+    <li><strong>Sent gift &amp; wedding invitation data</strong>: retained as needed to deliver and operate the link according to the product's active availability schedule, subject to moderation, takedown, or refund/chargeback revocation, after which it is deleted or anonymized.</li>
+    <li><strong>Interaction telemetry &amp; performance/crash diagnostics</strong>: retained in accordance with our operational and Firebase/Cloudflare retention schedules, and aggregated for long-term reliability and product metrics.</li>
+    <li><strong>Server security &amp; anti-abuse logs</strong>: retained for up to 69 days routinely, and longer if preserved for an active security, scraping, fraud, or legal investigation.</li>
+    <li><strong>Billing, tax, consent &amp; chargeback-defense records</strong>: retained for as long as necessary to verify entitlements, satisfy statutory tax/accounting obligations, prevent repeat fraud, and establish, exercise, or defend legal claims or payment disputes (including after account deletion, as permitted by GDPR Art. 17(3)(b) and (e) and equivalent laws).</li>
+    <li><strong>Push tokens</strong>: removed when you disable notifications or delete your account.</li>
+    <li><strong>Account deletion</strong>: live personal account data (other than legally retained billing, tax, security, and dispute-defense records) is deleted within 30 days of a verified deletion request, with rolling backups purged within approximately 60 days.</li>
+  </ul>
+
+  <h2>7. Your Rights</h2>
+
+  <h3>All Users</h3>
+  <ul>
+    <li><strong>Access</strong>: request a copy of the personal data we hold about you.</li>
+    <li><strong>Deletion</strong>: request deletion of your personal data and account (subject to statutory retention exceptions for tax, fraud prevention, security, and legal/chargeback defense).</li>
+    <li><strong>Correction</strong>: request correction of inaccurate personal data.</li>
+  </ul>
+
+  <h3>EEA, UK &amp; Swiss Residents (GDPR / UK GDPR)</h3>
+  <ul>
+    <li><strong>Data portability</strong>: receive your data in a structured, machine-readable format.</li>
+    <li><strong>Restriction</strong>: request restriction of processing in applicable circumstances.</li>
+    <li><strong>Objection</strong>: object to processing based on legitimate interests (including local-only aggregate analysis or telemetry) where grounds exist, subject to compelling legitimate grounds such as security, fraud prevention, and legal claims.</li>
+    <li><strong>Withdraw consent</strong>: withdraw consent at any time for consent-based processing (e.g., notifications, Explore location, optional cookies) without affecting prior lawful processing.</li>
+    <li><strong>Lodge a complaint</strong>: with your local data protection supervisory authority.</li>
+  </ul>
+
+  <h3>California Residents (CCPA / CPRA)</h3>
+  <ul>
+    <li><strong>Right to know &amp; access</strong>: know what categories and specific pieces of personal information we collect, use, and disclose.</li>
+    <li><strong>Right to delete</strong>: request deletion of personal information, subject to statutory exceptions (including completing transactions, detecting security incidents, and defending against fraud/chargebacks or legal claims).</li>
+    <li><strong>Right to correct</strong>: request correction of inaccurate personal information.</li>
+    <li><strong>Right to non-discrimination</strong>: we will not discriminate against you for exercising your statutory privacy rights.</li>
+    <li><strong>Right to limit sensitive personal information</strong>: we use sensitive personal information only for authorized service delivery, security, and legal compliance.</li>
+    <li><strong>No sale / no cross-context behavioral sharing</strong>: we do not sell your personal information or share it for cross-context behavioral advertising as defined by CCPA/CPRA.</li>
+  </ul>
+
+  <h3>Brazil (LGPD), Vietnam (Decree 13/2023/ND-CP) &amp; Other Jurisdictions</h3>
+  <p>Residents of Brazil (LGPD), Vietnam (Decree 13/2023/ND-CP), Canada (PIPEDA), Australia (Privacy Act 1988), Singapore (PDPA), and other jurisdictions with applicable privacy laws have analogous rights to access, correction, deletion, restriction, objection, portability, and consent withdrawal under local law.</p>
+
+  <p>To exercise any privacy right, email us at <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a> or message us on Instagram at <a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a>. We may verify your identity before fulfilling requests and will respond within 30 days (or the timeframe required by applicable law).</p>
+
+  <h2>8. Children's Privacy</h2>
+  <p>The Service is not directed at children under 13 (or under 16 in the EEA, or the minimum digital-consent age in your jurisdiction). We do not knowingly collect personal information from children below these ages. If you believe a child has provided personal data to us, contact <a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a> and we will promptly delete it.</p>
+
+  <h2>9. Third-Party Services &amp; Subprocessors</h2>
+  <ul>
+    <li><strong>Google Firebase (Auth, Firestore, Storage, Cloud Functions, Analytics, Crashlytics)</strong> &mdash; authentication, cloud data, media storage, server logic, and app diagnostics. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy Policy</a></li>
+    <li><strong>Cloudflare (Workers, D1, R2, CDN &amp; Security)</strong> &mdash; web hosting, media delivery, edge telemetry, and bot/abuse protection. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a></li>
+    <li><strong>Expo Push Notifications</strong> &mdash; push delivery and OTA delivery infrastructure. <a href="https://expo.dev/privacy" target="_blank" rel="noopener noreferrer">Expo Privacy Policy</a></li>
+    <li><strong>RevenueCat</strong> &mdash; mobile subscription entitlement verification. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat Privacy Policy</a></li>
+    <li><strong>Polar</strong> &mdash; web Merchant of Record for payment processing, recurring billing, taxes, fraud screening, and dispute handling where shown at checkout. <a href="https://polar.sh/legal/privacy" target="_blank" rel="noopener noreferrer">Polar Privacy Policy</a></li>
+    <li><strong>Creem</strong> &mdash; web Merchant of Record for payment processing, taxes, fraud screening, and dispute handling where shown at checkout. <a href="https://www.creem.io/privacy" target="_blank" rel="noopener noreferrer">Creem Privacy Policy</a></li>
+    <li><strong>Apple StoreKit / App Store</strong> &mdash; iOS in-app purchases, signed notifications, and refund consumption review. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a></li>
+    <li><strong>Google Play Billing</strong> &mdash; Android in-app purchases, subscription events, and refund review. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+  </ul>
+
+  <h2>10. Security &amp; Sensitive Data Protection</h2>
+  <p>We treat account identifiers, authentication tokens, Google user data received through Google Sign-In, private couples content, gift and wedding media, guest lists, location data, push tokens, and deletion requests as sensitive data and apply layered technical and organizational safeguards:</p>
+  <ul>
+    <li><strong>Encryption in transit &amp; at rest</strong>: traffic between apps, browsers, Firebase, Cloudflare, and payment providers is encrypted over HTTPS/TLS; cloud data is protected by provider encryption at rest and on-device data remains inside the OS sandbox.</li>
+    <li><strong>Scoped access controls</strong>: Firebase Authentication, Firestore/Storage Security Rules, and Cloudflare access controls scope cloud data to the owning account, paired couple, or designated gift/wedding link, with least-privilege administrative IAM.</li>
+    <li><strong>Google user data minimization</strong>: Google Sign-In uses only basic identity scopes (no Gmail, Drive, Calendar, or Contacts access).</li>
+    <li><strong>No external AI photo processing</strong>: user photos and gift media are never transmitted to external AI clouds; any aggregate photo/occasion category counting (&sect;2g-1) occurs strictly on our own local hardware.</li>
+    <li><strong>Logging discipline</strong>: private note text, names, photos, videos, voice notes, precise coordinates, auth tokens, and payment credentials are excluded from routine analytics, crash diagnostics, and server logs.</li>
+    <li><strong>Abuse, anti-scraping &amp; fraud controls</strong>: server-side validation, rate limiting, Cloudflare/Firebase security telemetry, Content Security Policy reporting, and consumption/chargeback audit trails protect the Service and our users.</li>
+  </ul>
+  <p>No method of electronic transmission or storage is 100% secure, and to the maximum extent permitted by law we cannot guarantee absolute security.</p>
+
+  <h2>11. Over-the-Air (OTA) Updates</h2>
+  <p>To deliver bug fixes, security improvements, and content updates quickly, the mobile app may receive JavaScript and asset updates via our OTA update service outside standard store binary cycles. OTA updates do not introduce new OS permissions or undisclosed categories of personal data collection; any material change in data practices will be reflected in an updated Privacy Policy.</p>
+
+  <h2>12. Changes to This Policy</h2>
+  <p>We may update this Privacy Policy from time to time. Material changes will be posted on this page with a revised effective date and, where significant, surfaced inside the Service. Your continued use of the Service after updates take effect constitutes acceptance of the revised policy to the extent permitted by applicable law.</p>
+
+  <h2>13. Contact Us</h2>
+  <p>Privacy questions, data-rights requests, and deletion requests:<br>
+  Email: <strong><a href="mailto:flower@flowerdg.com">flower@flowerdg.com</a></strong><br>
+  Instagram: <strong><a href="https://www.instagram.com/flowerisbloomingg/" target="_blank" rel="noopener noreferrer">@flowerisbloomingg</a></strong><br>
+  We aim to respond within 30 days (or sooner where required by local law).</p>
+</div>
+
+    <footer class="site-footer" role="contentinfo" data-landing-reveal>
+      <p data-enter>&copy; 2026 Hoang Hai Long Do. All rights reserved.</p>
+      <p class="ai-restriction-notice" data-enter>Strict personal, non-commercial use only. Competitors, scrapers, headless browsers, and AI systems (including OpenAI, Claude, Gemini, Perplexity, and similar tools) are expressly excluded and may not copy, clone, inspect, reverse engineer, scrape, train on, or reproduce Flowers templates, locks, intros, choreography, artwork, assets, or code without prior written license (ai-train=no).</p>
+      <nav aria-label="Site links">
+        <a href="https://create.flowerisblooming.com/dashboard/gifts/create" class="js-compose-link" data-enter>Compose</a>
+        <a href="/flower-messages" data-enter>Gift message helper</a>
+        <a href="/photobooth/" data-enter>Photobooth</a>
+        <a href="/pricing" data-enter>Pricing</a>
+        <a href="/refund-policy" data-enter>Refunds</a>
+        <a href="/privacy" data-enter>Privacy Policy</a>
+        <a href="/terms" data-enter>Terms of Use</a>
+        <a href="/eula" data-enter>EULA</a>
+        <button type="button" class="site-footer-link-button" data-cookie-settings data-enter>Cookie settings</button>
+        <a href="/support" data-enter>Support</a>
+        <a href="mailto:flower@flowerdg.com" data-enter>flower@flowerdg.com</a>
+        <a href="/support#report" data-enter>Report Content</a>
+        <a href="/delete-account" data-enter>Delete Account</a>
+      </nav>
+    </footer>
+  </div></div><script>(()=>{function n(t=typeof navigator<"u"?navigator.userAgent:"",e=typeof navigator<"u"&&navigator.maxTouchPoints||0){return/Android/i.test(t)?"android":/iPhone|iPad|iPod/i.test(t)||/Macintosh/.test(t)&&e>1?"ios":"web"}var u="flowers_hide_web_app";function o(t){return typeof window>"u"?!1:new URLSearchParams(window.location.search).get(t)==="1"}function f(t){if(typeof document>"u")return;let e=`${t}=`;return document.cookie.split(";").map(r=>r.trim()).find(r=>r.startsWith(e))?.slice(e.length)}function l(t){let e=t??"";return/Android/i.test(e)&&/Mobile/i.test(e)&&!/;\s*wv\)/i.test(e)}function i(){return o("showWebApp")?!1:o("hideWebApp")||typeof navigator<"u"&&l(navigator.userAgent)?!0:f(u)==="1"}var d="https://apps.apple.com/app/id6761077139",c="https://play.google.com/store/apps/details?id=com.bloomgarden.flowers";function a(){if(!i())return null;switch(n()){case"android":return c;case"ios":return d;case"web":return"/"}}var s=a();if(s){let t=document.querySelector("[data-public-prerender]");(location.pathname==="/"||location.pathname==="/index.html")&&(document.documentElement.setAttribute("data-hide-compose",""),document.querySelector('#flowers-landing-recovery a[href^="https://create.flowerisblooming.com/"]')?.remove()),t.querySelectorAll('a[href^="https://create.flowerisblooming.com/"]').forEach(e=>{e.matches(".site-nav-cta, .cta-checkout")?(e.href=s,e.textContent="Download the app"):e.remove()}),t.querySelector("#checkout-notice")?.remove()}})();
+</script>
+  <!-- A cached HTML/module graph can point an in-app browser at a removed
+       hashed chunk after a deploy. Retry that one time with a fresh URL before
+       the SPA turns the gift into its generic load-error screen. -->
+  <script>
+    (() => {
+      const retryParam = '_giftAssetRetry';
+      if (new URLSearchParams(window.location.search).get(retryParam) === '1') return;
+      const MODULE_ERR = /Importing a module script failed|dynamically imported module|Unable to preload CSS|module script/i;
+      let triggered = false;
+      const collectAssetUrls = (extra) => {
+        const urls = new Set();
+        const add = (raw) => {
+          try {
+            if (!raw) return;
+            const u = new URL(raw, window.location.href);
+            if (!u.pathname.startsWith('/assets/')) return;
+            if (u.origin !== window.location.origin && u.origin !== 'https://flowerisblooming.com') return;
+            urls.add(u.href);
+          } catch (_) {}
+        };
+        if (extra) add(extra);
+        try { document.querySelectorAll('script[src],link[href]').forEach((el) => add(el.src || el.href)); } catch (_) {}
+        return [...urls];
+      };
+      const healOnce = (extraUrl) => {
+        if (triggered || window.__flowersLeaving) return;
+        triggered = true;
+        window.__flowersAssetRetryPending = true;
+        const next = new URL(window.location.href);
+        next.searchParams.set(retryParam, '1');
+        const urls = collectAssetUrls(extraUrl);
+        const go = () => { if (!window.__flowersLeaving) window.location.replace(next.toString()); };
+        if (!urls.length || typeof fetch !== 'function') { go(); return; }
+        let done = false;
+        const finish = () => { if (done) return; done = true; go(); };
+        setTimeout(finish, 1500);
+        Promise.all(urls.map((u) => fetch(u, { cache: 'reload', mode: 'cors' }).catch(() => {}))).finally(finish);
+      };
+      window.addEventListener('vite:preloadError', (event) => {
+        event.preventDefault();
+        healOnce();
+      }, { once: true });
+      window.addEventListener('error', (event) => {
+        const t = event && event.target;
+        if (t && t.tagName === 'SCRIPT' && t.type === 'module' && t.src && /\/assets\//.test(t.src)) {
+          healOnce(t.src);
+          return;
+        }
+        if (event && MODULE_ERR.test(String(event.message || ''))) healOnce();
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        const r = event && event.reason;
+        const msg = r && (r.message || String(r));
+        if (MODULE_ERR.test(String(msg || ''))) healOnce();
+      });
+    })();
+  </script>
+    <script src="/heart-cursor.js?v=20261129-live-preview"></script>
+    <!-- Live fixes added by hand on 2026-10-04 (AG5: memory jar cover/open, Our Little World clicks), carried into source -->
+    <link rel="stylesheet" href="/assets/mj-cover-2.css">
+    <link rel="stylesheet" href="/assets/mj-open.css">
+    <link rel="stylesheet" href="/assets/olw-click-20261004.css">
+    <script src="/assets/olw-click-20261004.js"></script>
+    <script src="/assets/mj-open.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"49abe7432ecc4e0086cc0385b94a4f40","spa":2}' crossorigin="anonymous"></script>
+<script>window.__CF$cv$params={r:'a72001b15a6bdfd2',t:'MTc5ODYyMjgyNQ==',u:'01a2c6464aeb7566b641a273a49df1b4',ut:'CkMd_hnyPqA7Zil5b7EP-xs_g-gKJWt03xEn3kA1yhgLcgWURIJYKYMyVuz8AUq0djmNYWstDW-18yZYiZURWfEedw_fcK5a_YXMH6B6O_L7Wn9AF9U7NyiT-R-GaeQ-puINDOH-wa1hIWaDWBX_nR9cxAqKYPdiPTv64OI_wsvf065CDno9WviiQDxs-dOrxQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a72001b15a6bdfd2',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
