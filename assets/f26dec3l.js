@@ -1,0 +1,1 @@
+function e(e=3e3){return new Promise(t=>{if(typeof document>`u`){t();return}let n=Date.now(),r=()=>{let i;try{var a;i=(a=document.fonts)==null?void 0:a.status}catch{i=void 0}if(!i||i===`loaded`||Date.now()-n>=e){t();return}setTimeout(r,50)};setTimeout(r,0)})}export{e as t};

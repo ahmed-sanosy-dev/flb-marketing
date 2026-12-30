@@ -1,0 +1,1 @@
+function e(e){if(typeof e!=`string`)return;let t=e.trim();if(!t||t.length>4840)return;let n=t.split(`|`);if(!(n.length>40)){for(let e of n)if(!/^[0-9a-z]+$/.test(e)||e.length%4!=0||e.length<8)return;for(let e of n)for(let t=0;t<e.length;t+=2)if(parseInt(e.slice(t,t+2),36)>999)return;return t}}export{e as t};

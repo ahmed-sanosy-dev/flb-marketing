@@ -1,0 +1,1 @@
+var e=8999,t=1e4;function n(e){let t=e.style.position,n=e.style.zIndex;return e.style.position=`relative`,e.style.zIndex=`8000`,()=>{e.style.position=t,e.style.zIndex=n}}function r(e){e.style.zIndex=`8500`}function i(e){e.style.zIndex=String(t)}function a(e){e.style.zIndex=`8000`}export{i as a,r as i,t as n,n as o,a as r,e as t};

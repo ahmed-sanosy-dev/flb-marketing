@@ -1,0 +1,1 @@
+import{a as e}from"./ixi22smu.js";function t(t,n,r,{leaveOut:i=[]}={}){let a=i.map(e=>[e,e.material]);for(let[e]of a)e.material=null;try{for(let r of e(n))try{t.initTexture(r)}catch{}t.compile(n,r)}catch{}finally{for(let[e,t]of a)e.material=t}}export{t};

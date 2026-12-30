@@ -1,0 +1,9 @@
+.mj-map-photo { cursor: pointer; }
+.mj-modal-body { touch-action: manipulation; }
+.mj-modal-body .gift-map-canvas,
+.mj-modal-body .gift-map-pin,
+.mj-modal-body .gift-extra-embed,
+.mj-modal-body .gift-extra-platform-shell,
+.mj-modal-body .gvp-play {
+  touch-action: manipulation;
+}

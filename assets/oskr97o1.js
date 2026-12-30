@@ -1,0 +1,1 @@
+var e=null,t=Promise.resolve();function n(){e||(t=new Promise(t=>{e=t}))}function r(){let t=e;e=null,t==null||t()}function i(){return e!==null}function a(){return t}export{r as i,i as n,a as r,n as t};

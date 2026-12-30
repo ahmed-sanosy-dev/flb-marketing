@@ -1,0 +1,2 @@
+var e=/^\d{1,2}:\d{1,3}$/;function t(e){return typeof e==`string`?[...e.replace(/\r\n?/g,`
+`).trim()].slice(0,600).join(``).trim():``}function n(n){if(!n||typeof n!=`object`||Array.isArray(n))return{};let r={};for(let[i,a]of Object.entries(n)){if(Object.keys(r).length>=40)break;if(!e.test(i))continue;let n=t(a);n&&(r[i]=n)}return r}function r(e){return Object.keys(n(e)).length>0}export{r as n,n as t};

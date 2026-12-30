@@ -1,0 +1,1 @@
+var e=null,t=!1,n=new Set;function r(r,i={}){return e=r,t=i.photos===!0,n.forEach(e=>{try{e()}catch{}}),()=>{e===r&&(e=null,t=!1)}}var i=r;function a(t){return n.add(t),e&&t(),()=>{n.delete(t)}}function o(n,r={photos:!1}){if(r.photos&&!t)return!1;try{return e?e(n,r):!1}catch{return!1}}export{i,a as n,r,o as t};

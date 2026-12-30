@@ -1,0 +1,1 @@
+var e=Object.freeze({id:`butterfly-fall`,label:`Butterfly Bloom`,ariaLabel:`Butterfly Bloom animation intro`,loadingBg:`#F2EAD9`,headPaths:Object.freeze(Array.from({length:51},(e,t)=>`https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/butterfly-fall/butterflies/butterfly-${String(t+1).padStart(2,`0`)}.png`))});export{e as t};

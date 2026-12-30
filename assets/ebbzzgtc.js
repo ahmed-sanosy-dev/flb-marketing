@@ -1,0 +1,1 @@
+function e(e){if(e.includes(`end=`))try{let t=new URL(e).searchParams;if(!t.has(`start`)||!t.get(`end`))return;let n=Number(t.get(`start`)),r=Number(t.get(`end`));if(Number.isSafeInteger(n)&&n>=0&&n<=86400&&Number.isFinite(r)&&r>=n+.5)return{start:n,end:r}}catch{}}export{e as t};

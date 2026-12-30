@@ -1,0 +1,1 @@
+import{Tn as e}from"./ei98sxvn.js";function t(e){return(e==null?void 0:e.cardSoundOff)===!0}function n(n,r=`own`){return t(n)?` ${e}="${r===`own`?`own`:``}"`:``}export{n,t};

@@ -1,0 +1,1 @@
+var e=Object.freeze({id:`watercolor-bloomfall`,label:`Watercolor Bloomfall`,ariaLabel:`Watercolor Bloomfall animation intro`,loadingBg:`#F2EAD9`,headPaths:Object.freeze(Array.from({length:56},(e,t)=>`https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/presets/watercolor-bloomfall/heads/flower-${String(t+1).padStart(2,`0`)}.webp`))});export{e as t};

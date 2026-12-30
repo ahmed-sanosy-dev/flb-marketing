@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <!-- Landing only: draw under the status bar and Safari's toolbar so iOS
+       shows the painting there instead of flat bands (owner, 2026-09-28).
+       Gift links keep the plain viewport. Hash listed in firebase.json CSP. -->
+  <script>(function(){var p=location.pathname;if(p!=='/'&&p!=='/index.html')return;var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf('viewport-fit')<0)m.content+=', viewport-fit=cover';})();</script>
+  <title>Forever Flower Gift Links | Flowers</title>
+  <meta name="description" content="Create private flower gift links and QR codes that live forever. Send from the browser and let recipients open without installing an app.">
+  <link rel="canonical" href="https://flowerisblooming.com/">
+  <!-- Public routes: indexable + citable by AI search/browse. Private routes
+       (/g/**, /preview*) override to noindex,nofollow,noai,noimageai in main.ts. -->
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/favicon-16x16.png">
+  <link rel="icon" type="image/webp" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <!-- Pre-CSS bg + color-scheme. Inline so it parses BEFORE the deferred
+       JS module + the external stylesheet's `body { background: deep-green }`
+       default. Eliminates the near-black flash visible during the first
+       frame on iOS Safari (between HTML parse and CSS parse). -->
+  <meta name="color-scheme" content="light">
+  <style>html,body{background:#f2ead9}</style>
+  <!-- Public marketing may be cited; private gifts + art reserved; train=no. -->
+  <meta name="ai-policy" content="Public marketing and legal pages on flowerisblooming.com may be crawled, indexed, summarized, and cited by AI search and browse agents. Private gift links (/g/*), previews, checkout, and proprietary flower artwork may not be scraped, trained on, retrieved, reverse engineered, or reproduced without written permission. Model training on any site content requires prior written permission (ai-train=no). See /llms.txt.">
+  <meta name="ai-usage" content="public-marketing-cite-ok, ai-input-public-yes, ai-train-no, private-gifts-and-art-reserved, no-reverse-engineering">
+  <meta name="tdm-reservation" content="1">
+  <meta name="rights" content="Proprietary flower artwork, private gifts, and product code are reserved. Public marketing pages may be cited. Training and art reproduction require permission. See /llms.txt.">
+  <link rel="license" href="/llms.txt">
+  <script type="application/json" id="flowers-ai-access-policy" data-purpose="bot-readable-rights-reservation">{"policy":"public-cite-private-reserved","allowed":["human viewing","search indexing","AI citation of public marketing and legal pages","AI input/retrieval on public marketing and legal pages only"],"disallowed":["AI training without permission","AI use of private gifts (/g/*)","AI use of previews","scraping proprietary art","reverse engineering","copying product artwork"],"publicPaths":["/","/pricing","/support","/refund-policy","/terms","/privacy","/eula","/delete-account","/og/*","/llms.txt","/robots.txt","/sitemap.xml"],"privatePaths":["/g/*","/preview*","/checkout","https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/illustrated/*","art asset folders"],"namedAgents":["OpenAI","ChatGPT","OAI-SearchBot","ChatGPT-User","Claude","ClaudeBot","Anthropic","Gemini","Google-Extended","Perplexity"]}</script>
+  <template id="flowers-ai-policy">Public marketing pages on flowerisblooming.com may be cited by AI search agents. Private gifts, previews, checkout, and proprietary flower art are off-limits. Training requires written permission. See /llms.txt.</template>
+  <!-- Default OG/Twitter — for /, /pricing, /refund-policy, /privacy, /terms,
+       /eula, /support, /delete-account. /g/** is server-rewritten by the
+       serveGiftMeta Cloud Function (per-gift personalization). main.ts
+       mutates these per route via setMetaProp(). -->
+  <meta property="og:site_name" content="Flowers">
+  <meta property="og:title" content="Send someone flowers">
+  <meta property="og:description" content="They tap a link, and their gift opens.">
+  <meta property="og:image" content="https://flowerisblooming.com/og/landing-2026-12.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="A gift that lasts forever: three Flowers gifts in front of a painted garden">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://flowerisblooming.com/">
+  <meta name="theme-color" content="#083b2b">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Send someone flowers">
+  <meta name="twitter:description" content="They tap a link, and their gift opens.">
+  <meta name="twitter:image" content="https://flowerisblooming.com/og/landing-2026-12.jpg">
+  <meta name="twitter:image:alt" content="A gift that lasts forever: three Flowers gifts in front of a painted garden">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//media.flowerisblooming.com">
+  <link rel="preconnect" href="https://media.flowerisblooming.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin>
+  <link rel="preconnect" href="https://s.ytimg.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- JSON-LD: Organization + WebSite + MobileApplication + WebApplication. -->
+  <script id="shell-jsonld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://flowerisblooming.com/#org",
+        "name": "Flower Dg",
+        "url": "https://flowerisblooming.com",
+        "logo": "https://flowerisblooming.com/app-icon.webp",
+        "sameAs": [
+          "https://www.instagram.com/flowerisbloomingg/",
+          "https://apps.apple.com/app/id6761077139",
+          "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+          "https://create.flowerisblooming.com"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "url": "https://www.instagram.com/flowerisbloomingg/",
+          "contactType": "customer support"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://flowerisblooming.com/#site",
+        "url": "https://flowerisblooming.com",
+        "name": "Flowers",
+        "description": "Flowers is a botanical gift studio by Flower Dg: private digital flower gifts, forever links, and a mobile flower garden app.",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-ios",
+        "name": "Flowers",
+        "operatingSystem": "iOS",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://apps.apple.com/app/id6761077139",
+        "installUrl": "https://apps.apple.com/app/id6761077139",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://flowerisblooming.com/#app-android",
+        "name": "Flowers",
+        "operatingSystem": "Android",
+        "applicationCategory": "LifestyleApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.bloomgarden.flowers",
+        "url": "https://flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Collect hand-illustrated flowers, arrange bouquets, share with a paired contact, and send digital flower gifts."
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://flowerisblooming.com/#compose",
+        "name": "Flowers Create",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://create.flowerisblooming.com",
+        "publisher": { "@id": "https://flowerisblooming.com/#org" },
+        "description": "Web composer for creating and sending private digital flower gift links."
+      }
+    ]
+  }
+  </script>
+  <script src="/recipient-indexing.js"></script><meta name="flowers-landing-recovery" content="1"><meta name="flowers-locales" content="en,ar,zh-Hant,id,ja,ko,pt-BR,pt-PT,es-MX,es-ES,th,tr,bn,ca,zh,hr,cs,da,nl,en-AU,en-CA,en-GB,fi,fr,fr-CA,de,el,gu,he,hi,hu,it,kn,ms,fil,ml,mr,no,or,pl,pa,ro,ru,sk,sl,sv,ta,te,uk,ur,vi"><style>html[data-hide-compose] :is(.js-compose-link,a[href*="compose.flowerisblooming.com"],a[href*="create.flowerisblooming.com"],a[href="#faq"],#faq){display:none!important}html[data-public-locale-pending] [data-public-prerender]{visibility:hidden}html[data-public-locale-pending] body::before{content:"Flowers";position:fixed;inset:0;display:grid;place-items:center;background:#f5efdf;color:#193d2d}</style><script>// Desk redirect experiment `desk_redirect_v1` (owner 2026-09-25): desktop and
+// iPad visitors of the landing are split at the moment they choose the
+// WEB option ("Make it on the web", the `.js-compose-link` anchors): the desk
+// arm goes to the creation desk on create.flowerisblooming.com, the control
+// arm to the ordinary web composer. The share was 60/40 until 2026-09-27, then
+// 50/50, and from the afternoon of 2026-09-27 every eligible visitor goes to
+// the desk (owner: send all web customers there); a remembered control arm is
+// moved to the desk too. Nobody is redirected or held on arrival;
+// the landing always paints at once. Phones and bots are never enrolled.
+// Inlined into <head> of the prerendered `/` only
+// (gift/scripts/prerender-public.mjs); never loaded on gift links.
+//
+// Kill switch: the experiment is live only while the R2 object
+// `flowers-preview-media/flags/desk_redirect_v1.gif` exists (served as
+// https://media.flowerisblooming.com/flags/desk_redirect_v1.gif). Put the
+// object to turn it on, delete it to turn it off: no deploy. The page probes
+// it in the background as an image (no CORS, allowed by img-src), so it fails
+// CLOSED: missing, unreachable, blocked, or not answered by the time of the
+// click means the web option opens the composer untouched and nobody is
+// enrolled. `ENABLED` below is the deploy-time master switch on top of it.
+//
+// The anchors are routed by rewriting their href just in time (hover, focus,
+// context menu, click), never by preventDefault, so middle-click, ctrl/cmd
+// click and "open in new tab" all go where a plain click would. Enrolment
+// (the cookie) happens on a click or middle-click only.
+//
+// The shared cookie format is `utils/deskExperiment.ts`; keep them in step.
+(function (root) {
+  'use strict';
+  var EXP = 'desk_redirect_v1';
+  var DESK_SHARE = 1;
+  var ENABLED = true;
+  var FLAG_URL = 'https://media.flowerisblooming.com/flags/desk_redirect_v1.gif';
+  var FLAG_TTL_MS = 10 * 60 * 1000;
+  var DESK_HOST = 'create.flowerisblooming.com';
+  var DESK_PATH = '/dashboard/gifts';
+  var LOCAL_DESK_PORT = '4770';
+  var COOKIE = 'flowers_exp';
+  var ARM_KEY = 'flowers_exp_arm_v1';
+  var FLAG_KEY = 'flowers_exp_flag_v1';
+  var WEB_LINK = 'a.js-compose-link';
+  var ROUTE_EVENTS = ['pointerover', 'focusin', 'contextmenu', 'click', 'auxclick'];
+  var CARRY = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'msclkid', 'fbclid', 'lang'];
+  var BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|python|curl|wget|phantom|puppeteer|playwright|selenium|httpclient|okhttp|axios|node-fetch|go-http|java\/|scrapy|bytespider|yandex|baidu|ahrefs|semrush/i;
+
+  /** 'desktop' | 'tablet' (iPad only) | 'phone' | 'other' | 'bot' */
+  function deviceClass(nav) {
+    var ua = String((nav && nav.userAgent) || '');
+    if (!ua || BOT.test(ua) || (nav && nav.webdriver === true)) return 'bot';
+    if (/iPad/.test(ua)) return 'tablet';
+    // iPadOS 13+ Safari asks for the desktop site with a Mac UA; only touch tells it apart.
+    if (/Macintosh/.test(ua) && Number((nav && nav.maxTouchPoints) || 0) > 1) return 'tablet';
+    if (/iPhone|iPod|Android|Mobile|Windows Phone|IEMobile|BlackBerry|Opera Mini|Silk|Kindle/i.test(ua)) {
+      return /iPhone|iPod|Mobile|Windows Phone|IEMobile|BlackBerry|Opera Mini/i.test(ua) ? 'phone' : 'other';
+    }
+    if (/Windows NT|Macintosh|X11|Linux x86_64|CrOS/.test(ua)) return 'desktop';
+    return 'other';
+  }
+
+  /**
+   * The desk's own screen gate (wedding/public/dashboard-device-gate.js):
+   * landscape, at least 960 CSS px wide and 600 tall, or it shows "turn your
+   * tablet sideways" / "open on a larger screen". Visitors it would turn away
+   * are left out of the test in BOTH arms, before assignment, so the arms stay
+   * comparable; a portrait iPad joins on a later landscape visit.
+   */
+  function deskFits(viewport) {
+    var w = Number(viewport && viewport.width) || 0;
+    var h = Number(viewport && viewport.height) || 0;
+    return Math.min(w, h) >= 600 && w > h && w >= 960;
+  }
+
+  function armFor(unit) {
+    return unit < DESK_SHARE ? 'desk' : 'control';
+  }
+
+  function randomUnit(cryptoObj) {
+    try {
+      var buf = new Uint32Array(1);
+      cryptoObj.getRandomValues(buf);
+      return buf[0] / 4294967296;
+    } catch (e) {
+      return Math.random();
+    }
+  }
+
+  function eligibleRoute(loc) {
+    var path = loc.pathname;
+    if (path !== '/' && path !== '/index.html') return false;
+    var q = new URLSearchParams(loc.search);
+    return !['gift', 'g', 'preview', 'embed', 'draw', 'qa', 'mode'].some(function (key) { return q.has(key); });
+  }
+
+  function readCookie(doc, name) {
+    var prefix = name + '=';
+    var parts = String(doc.cookie || '').split(';');
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i].trim();
+      if (part.indexOf(prefix) === 0) return decodeURIComponent(part.slice(prefix.length));
+    }
+    return null;
+  }
+
+  function parseState(raw) {
+    var bits = String(raw || '').split('.');
+    if (bits[0] !== EXP || (bits[1] !== 'desk' && bits[1] !== 'control')) return null;
+    if (bits[2] !== 'desktop' && bits[2] !== 'tablet-landscape') return null;
+    var mask = parseInt(bits[3] || '0', 10);
+    return { arm: bits[1], device: bits[2], mask: isFinite(mask) && mask >= 0 && mask < 1024 ? mask : 0 };
+  }
+
+  function storedArm(storage) {
+    try {
+      var raw = String(storage.getItem(ARM_KEY) || '').split('.');
+      if (raw[0] === EXP && (raw[1] === 'desk' || raw[1] === 'control')) return raw[1];
+    } catch (e) { /* storage blocked */ }
+    return null;
+  }
+
+  function cookieDomain(host) {
+    return host === 'flowerisblooming.com' || /\.flowerisblooming\.com$/.test(host) ? '; Domain=.flowerisblooming.com' : '';
+  }
+
+  /** The desk entry for the desk arm, carrying the landing's campaign params plus exp and arm. */
+  function deskUrl(loc, arm) {
+    var local = loc.hostname === 'localhost' || loc.hostname === '127.0.0.1';
+    // Local runs keep the page's own hostname so the cookie is shared across ports.
+    var url = new URL(DESK_PATH, local ? 'http://' + loc.hostname + ':' + LOCAL_DESK_PORT : 'https://' + DESK_HOST);
+    var q = new URLSearchParams(loc.search);
+    CARRY.forEach(function (key) {
+      var value = q.get(key);
+      if (value) url.searchParams.set(key, value.slice(0, 200));
+    });
+    url.searchParams.set('exp', EXP);
+    url.searchParams.set('arm', arm);
+    return url.toString();
+  }
+
+  /** The ordinary composer link, tagged with exp and arm so the composer can attribute it. */
+  function tagUrl(href, base, arm) {
+    var url = new URL(href, base);
+    url.searchParams.set('exp', EXP);
+    url.searchParams.set('arm', arm);
+    return url.toString();
+  }
+
+  function cameFromDesk(doc) {
+    try { return new URL(doc.referrer).hostname === DESK_HOST; } catch (e) { return false; }
+  }
+
+  function readCachedFlag(storage, now) {
+    try {
+      var v = JSON.parse(storage.getItem(FLAG_KEY) || 'null');
+      if (v && typeof v.on === 'boolean' && v.at <= now && now - v.at < FLAG_TTL_MS) return v.on;
+    } catch (e) { /* no cache */ }
+    return null;
+  }
+
+  function fetchFlag(env, done) {
+    var probe = env.probe;
+    if (typeof probe !== 'function') { done(false); return; }
+    // A new URL each minute bounds how long a deleted flag can linger in caches.
+    probe(FLAG_URL + '?m=' + Math.floor(env.now() / 60000), function (on) {
+      try { env.localStorage.setItem(FLAG_KEY, JSON.stringify({ on: on === true, at: env.now() })); } catch (e) { /* no cache */ }
+      done(on === true);
+    });
+  }
+
+  /**
+   * Run the experiment for one page load. `env` carries every global so the
+   * tests can drive it; in the page it is built from `window`. Nothing here
+   * blocks rendering: it decides eligibility, draws (or reads) the arm, starts
+   * the flag probe and listens for the web option. Returns a controller with
+   * `status` 'off' | 'ineligible' | 'armed'.
+   */
+  function boot(env) {
+    if (!ENABLED) return { status: 'off' };
+    var loc = env.location;
+    if (!eligibleRoute(loc)) return { status: 'ineligible' };
+    var detected = deviceClass(env.navigator);
+    if (detected !== 'desktop' && detected !== 'tablet') return { status: 'ineligible' };
+    // Only windows the desk accepts (always landscape) are enrolled, so an
+    // enrolled iPad is recorded as 'tablet-landscape': the readout can say
+    // exactly who was eligible. Portrait iPads stay unassigned.
+    var device = detected === 'tablet' ? 'tablet-landscape' : detected;
+    var doc = env.document;
+    var enrolled = parseState(readCookie(doc, COOKIE));
+    // Not yet in the test and the desk would refuse this window: stay out.
+    if (!enrolled && !deskFits(env.viewport)) return { status: 'ineligible' };
+
+    // The flag answers in the background; until it does (or when it is off)
+    // the web option is left exactly as the landing rendered it.
+    var flag = readCachedFlag(env.localStorage, env.now());
+    if (flag === null) {
+      fetchFlag(env, function (on) {
+        flag = on;
+        if (on) sweep();
+      });
+    }
+
+    var arm = (enrolled && enrolled.arm) || storedArm(env.localStorage);
+    // With the whole share on the desk, a control arm from the split is redrawn.
+    if (DESK_SHARE >= 1 && arm !== 'desk') arm = null;
+    if (!arm) {
+      arm = armFor(env.random());
+      try { env.localStorage.setItem(ARM_KEY, EXP + '.' + arm); } catch (e) { /* the cookie carries it once enrolled */ }
+    }
+    // A desk visitor who came back from the desk (or asked for the landing)
+    // is not sent to the desk again from here.
+    var skip = new URLSearchParams(loc.search).has('landing') || cameFromDesk(doc);
+
+    function enroll() {
+      if (enrolled && enrolled.arm === arm) return;
+      var secure = loc.protocol === 'https:' ? '; Secure' : '';
+      doc.cookie = COOKIE + '=' + EXP + '.' + arm + '.' + device + '.0; Max-Age=31536000; Path=/; SameSite=Lax' + secure + cookieDomain(loc.hostname);
+      enrolled = { arm: arm, device: device, mask: 0 };
+      try { env.dispatch('flowers:deskexp'); } catch (e) { /* listeners optional */ }
+    }
+
+    /** Where the web option goes right now, and whether following it enrols. */
+    function decide(href) {
+      if (flag !== true) return { href: href, enrol: false };
+      var fits = deskFits(env.viewport);
+      if (!enrolled && !fits) return { href: href, enrol: false };
+      if (arm === 'desk') {
+        // An enrolled desk visitor whose window the desk would refuse keeps the arm
+        // but is not sent to it.
+        if (skip || !fits) return { href: href, enrol: false };
+        return { href: deskUrl(loc, arm), enrol: true };
+      }
+      return { href: tagUrl(href, loc.href, arm), enrol: true };
+    }
+
+    /** Point one anchor at its destination; `commit` (a real click) also enrols. */
+    function route(anchor, commit) {
+      var current = anchor.getAttribute('href');
+      if (current == null) return null;
+      // The landing may re-render or reset the href; only reuse the remembered
+      // original while the anchor still carries the href this boot gave it.
+      var base = anchor.__deskExpRouted != null && current === anchor.__deskExpRouted ? anchor.__deskExpBase : current;
+      var d = decide(base);
+      anchor.__deskExpBase = base;
+      anchor.__deskExpRouted = d.href;
+      if (d.href !== current) anchor.setAttribute('href', d.href);
+      if (commit && d.enrol) enroll();
+      return d;
+    }
+
+    function sweep() {
+      try {
+        var links = doc.querySelectorAll(WEB_LINK);
+        for (var i = 0; i < links.length; i++) route(links[i], false);
+      } catch (e) { /* the listeners still route each anchor when used */ }
+    }
+
+    function onEvent(event) {
+      var target = event && event.target;
+      var anchor = target && typeof target.closest === 'function' ? target.closest(WEB_LINK) : null;
+      if (!anchor) return;
+      var follows = event.type === 'click' || (event.type === 'auxclick' && event.button === 1);
+      route(anchor, follows);
+    }
+    // Capture phase on the document: runs before the landing's own click
+    // listener on the anchor, so the enrolment (and its exposure) precedes the
+    // landing_cta step that listener reports.
+    if (typeof env.listen === 'function') {
+      for (var i = 0; i < ROUTE_EVENTS.length; i++) env.listen(ROUTE_EVENTS[i], onEvent);
+    }
+
+    return {
+      status: 'armed',
+      arm: arm,
+      device: device,
+      flag: function () { return flag; },
+      enrolled: function () { return enrolled; },
+      decide: decide,
+      route: route,
+    };
+  }
+
+  var api = {
+    EXP: EXP,
+    DESK_SHARE: DESK_SHARE,
+    WEB_LINK: WEB_LINK,
+    deviceClass: deviceClass,
+    deskFits: deskFits,
+    armFor: armFor,
+    eligibleRoute: eligibleRoute,
+    parseState: parseState,
+    deskUrl: deskUrl,
+    tagUrl: tagUrl,
+    boot: boot,
+  };
+  root.FlowersDeskExp = api;
+
+  if (root.__FLOWERS_DESK_EXP_NO_BOOT || typeof document === 'undefined') return;
+  try {
+    api.last = boot({
+      location: location,
+      navigator: navigator,
+      document: document,
+      localStorage: (function () { try { return localStorage; } catch (e) { return { getItem: function () { return null; }, setItem: function () {} }; } })(),
+      probe: function (url, cb) {
+        var img = new Image();
+        img.onload = function () { cb(true); };
+        img.onerror = function () { cb(false); };
+        img.src = url;
+      },
+      random: function () { return randomUnit(root.crypto); },
+      now: Date.now,
+      dispatch: function (name) { root.dispatchEvent(new CustomEvent(name)); },
+      listen: function (type, fn) { document.addEventListener(type, fn, true); },
+      viewport: { get width() { return root.innerWidth; }, get height() { return root.innerHeight; } },
+    });
+  } catch (e) { /* The landing always renders if the experiment breaks. */ }
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script src="/public-landing-boot.js"></script>
+  <script type="module" crossorigin src="/assets/ei98sxvn.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/magqhlmq.js">
+  <link rel="modulepreload" crossorigin href="/assets/72c2o2ae.js">
+  <link rel="modulepreload" crossorigin href="/assets/k3w76rq0.js">
+  <link rel="modulepreload" crossorigin href="/assets/i1q41cio.js">
+  <link rel="modulepreload" crossorigin href="/assets/me6gs3s8.js">
+  <link rel="modulepreload" crossorigin href="/assets/mqjpd9mv.js">
+  <link rel="modulepreload" crossorigin href="/assets/jrrzs8tc.js">
+  <link rel="modulepreload" crossorigin href="/assets/chui21cy.js">
+  <link rel="modulepreload" crossorigin href="/assets/j6m1342j.js">
+  <link rel="modulepreload" crossorigin href="/assets/m1n5uwg7.js">
+  <link rel="modulepreload" crossorigin href="/assets/f26dec3l.js">
+  <link rel="modulepreload" crossorigin href="/assets/f7h68rfy.js">
+  <link rel="modulepreload" crossorigin href="/assets/jmtdzauu.js">
+  <link rel="modulepreload" crossorigin href="/assets/l9bjfus7.js">
+  <link rel="modulepreload" crossorigin href="/assets/kc8dvz4v.js">
+  <link rel="modulepreload" crossorigin href="/assets/nuts6vcv.js">
+  <link rel="modulepreload" crossorigin href="/assets/gzara08t.js">
+  <link rel="modulepreload" crossorigin href="/assets/jgrmkl0r.js">
+  <link rel="modulepreload" crossorigin href="/assets/n818et5w.js">
+  <link rel="modulepreload" crossorigin href="/assets/he3hk67n.js">
+  <link rel="modulepreload" crossorigin href="/assets/neb98532.js">
+  <link rel="modulepreload" crossorigin href="/assets/0hfvl1vz.js">
+  <link rel="modulepreload" crossorigin href="/assets/es4o1isw.js">
+  <link rel="modulepreload" crossorigin href="/assets/e7k7ggnk.js">
+  <link rel="modulepreload" crossorigin href="/assets/krsqw3lj.js">
+  <link rel="modulepreload" crossorigin href="/assets/kfm7q3qf.js">
+  <link rel="modulepreload" crossorigin href="/assets/nok3k2i7.js">
+  <link rel="modulepreload" crossorigin href="/assets/n9zjx7gj.js">
+  <link rel="modulepreload" crossorigin href="/assets/ox9y169z.js">
+  <link rel="modulepreload" crossorigin href="/assets/hi9riqec.js">
+  <link rel="modulepreload" crossorigin href="/assets/m52quxe4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mfypfg7a.js">
+  <link rel="modulepreload" crossorigin href="/assets/ok8qj123.js">
+  <link rel="modulepreload" crossorigin href="/assets/kzv4pn5b.js">
+  <link rel="modulepreload" crossorigin href="/assets/jri3d3ih.js">
+  <link rel="modulepreload" crossorigin href="/assets/nti2ew78.js">
+  <link rel="modulepreload" crossorigin href="/assets/ixqrr1m4.js">
+  <link rel="modulepreload" crossorigin href="/assets/mefb5gb6.js">
+  <link rel="modulepreload" crossorigin href="/assets/b1mpjkss.js">
+  <link rel="modulepreload" crossorigin href="/assets/i6bmptea.js">
+  <link rel="modulepreload" crossorigin href="/assets/ihtdbni4.js">
+  <link rel="modulepreload" crossorigin href="/assets/jw66giy5.js">
+  <link rel="modulepreload" crossorigin href="/assets/mjv299z6.js">
+  <link rel="modulepreload" crossorigin href="/assets/dlasjfsa.js">
+  <link rel="modulepreload" crossorigin href="/assets/dm1bmyp9.js">
+  <link rel="modulepreload" crossorigin href="/assets/kax0d0ox.js">
+  <link rel="modulepreload" crossorigin href="/assets/i7ik6brs.js">
+  <link rel="modulepreload" crossorigin href="/assets/egf40wdv.js">
+  <link rel="modulepreload" crossorigin href="/assets/oskr97o1.js">
+  <link rel="modulepreload" crossorigin href="/assets/pba6ri9e.js">
+  <link rel="modulepreload" crossorigin href="/assets/mcveoceg.js">
+  <link rel="preload" as="style" crossorigin href="/assets/o40ka45l.css">
+</head>
+<body class="page-landing is-entered">
+  <!-- Landing curtain (owner, 2026-09-24): the same velvet drapes as the gift
+       desk, shut on a fresh open of the Flowers landing only, parted once the
+       page has loaded. Never on gift links, previews or other routes, once per
+       browser session. Markup and CSS mirror gift-compose/curtain-markup.mjs
+       and wedding/lib/gifts/styles/desk-curtain.css. -->
+  <script>(function(){try{
+var l=location,q=new URLSearchParams(l.search);
+if((l.pathname!=='/'&&l.pathname!=='/index.html')||q.has('gift')||q.has('g')||q.has('preview')||q.has('embed')||q.has('draw')||q.has('qa'))return;
+try{if(sessionStorage.getItem('flowers-landing-curtain')==='1')return;sessionStorage.setItem('flowers-landing-curtain','1');}catch(e){}
+var css=document.createElement('link');css.rel='stylesheet';css.href='/landing-curtain/curtain.css?v=2';document.head.appendChild(css);
+var el=document.createElement('div');el.id='flowers-landing-curtain';el.className='desk-curtain';el.setAttribute('aria-hidden','true');el.dataset.state='held';
+el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#081c0f;';
+el.innerHTML='<div class="desk-curtain-stage"></div><div class="desk-curtain-light"></div><div class="desk-curtain-panel desk-curtain-panel--left"><span class="desk-curtain-sheen"></span></div><div class="desk-curtain-panel desk-curtain-panel--right"><span class="desk-curtain-sheen"></span></div>';
+document.body.appendChild(el);
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var t0=Date.now(),done=false;
+var open=function(){if(done)return;done=true;var wait=Math.max(0,(reduce?300:900)-(Date.now()-t0));setTimeout(function(){el.style.background='transparent';el.dataset.state='opening';setTimeout(function(){el.remove();},reduce?400:1900);},wait);};
+if(document.readyState==='complete')open();else window.addEventListener('load',open,{once:true});
+setTimeout(open,3500);
+}catch(e){}})();</script>
+  <!-- Bot-visible definition when JS is off; SPA replaces #app when JS runs. -->
+  
+  <div id="app"><div data-public-prerender style="display:contents"><style>[data-public-prerender] :is([data-enter],[data-enter-fade],.fl-editorial-card-mosaic,.fl-hero-mosaic-head,.fl-hero-mosaic-feature,.fl-hero-mosaic-tile,.fl-landing-faq,.fl-landing-photobooth,.fl-app-showcase,.fl-landing-testimonials,.fl-landing-diy){opacity:1!important;transform:none!important;animation:none!important}</style>
+    <a class="fl-skip-link" href="#flowers-landing-main">Skip to content</a>
+
+    <nav class="fl-nav fl-nav-editorial" aria-label="Primary">
+      <a class="fl-brand" href="/" aria-label="Flowers home" data-enter>
+        <img src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp?v=gift-nav-icon-20260704" alt="" width="42" height="42" />
+        <span class="fl-brand-copy"><strong>Flowers.</strong><small>Digital gifts</small></span>
+      </a>
+      <div class="fl-nav-links" aria-label="Sections" data-enter>
+        <a href="#testimonials" data-section-link="testimonials">Testimonials</a>
+        <a href="#voice-keepsake" data-section-link="voice-keepsake">Voice note</a>
+        <a href="#photobooth" data-section-link="photobooth">Photobooth</a>
+        <a href="#faq" data-section-link="faq">FAQ</a>
+        <a href="#mobile-app" data-section-link="mobile-app">iOS app</a>
+      </div>
+      <div class="fl-nav-actions" aria-label="Product links" data-enter>
+        
+    <label class="fl-language" title="Language">
+      <span class="fl-language-label">Language</span>
+      <span class="fl-language-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M3.8 12h16.4M12 3.5c2.2 2.2 3.2 5 3.2 8.5s-1 6.3-3.2 8.5M12 3.5C9.8 5.7 8.8 8.5 8.8 12s1 6.3 3.2 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="fl-language-code" aria-hidden="true">EN</span>
+      <select class="fl-language-select" id="fl-language-select" aria-label="Language">
+        <option value="en" selected>English (U.S.)</option><option value="ar">العربية</option><option value="zh-Hant">繁體中文</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt-BR">Português (Brasil)</option><option value="pt-PT">Português (Portugal)</option><option value="es-MX">Español (México)</option><option value="es-ES">Español (España)</option><option value="th">ไทย</option><option value="tr">Türkçe</option><option value="bn">বাংলা</option><option value="ca">Català</option><option value="zh">简体中文</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="da">Dansk</option><option value="nl">Nederlands</option><option value="en-AU">English (Australia)</option><option value="en-CA">English (Canada)</option><option value="en-GB">English (U.K.)</option><option value="fi">Suomi</option><option value="fr">Français</option><option value="fr-CA">Français (Canada)</option><option value="de">Deutsch</option><option value="el">Ελληνικά</option><option value="gu">ગુજરાતી</option><option value="he">עברית</option><option value="hi">हिन्दी</option><option value="hu">Magyar</option><option value="it">Italiano</option><option value="kn">ಕನ್ನಡ</option><option value="ms">Bahasa Malaysia</option><option value="fil">Filipino</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="no">Norsk</option><option value="or">ଓଡ଼ିଆ</option><option value="pl">Polski</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ro">Română</option><option value="ru">Русский</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="sv">Svenska</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="uk">Українська</option><option value="ur">اردو</option><option value="vi">Tiếng Việt</option>
+      </select>
+      <span class="fl-language-chevron" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+          <path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </label>
+  
+        <a class="fl-nav-action fl-nav-action-ios" href="https://apps.apple.com/app/id6761077139" aria-label="iOS app"><span class="fl-nav-action-long">iOS app</span><span class="fl-nav-action-short" aria-hidden="true">iOS</span></a>
+        <a class="fl-nav-action fl-nav-action-android" href="https://play.google.com/store/apps/details?id=com.bloomgarden.flowers" aria-label="Android app"><span class="fl-nav-action-long">Android app</span><span class="fl-nav-action-short" aria-hidden="true">Android</span></a>
+        <a class="fl-nav-action fl-nav-action-web js-compose-link" href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en" aria-label="Web"><span class="fl-nav-action-long">Web</span><span class="fl-nav-action-short" aria-hidden="true">Web</span></a>
+      </div>
+    </nav>
+
+    <main class="fl-page fl-page-editorial" id="flowers-landing-main" tabindex="-1">
+      <section class="fl-editorial-hero" aria-labelledby="flowers-landing-title">
+        <div class="fl-login-bg" aria-hidden="true"></div>
+        
+        <div class="fl-scene fl-scene-hero" aria-hidden="true">
+          <div class="fl-scene-band"></div>
+          <img class="fl-scene-cloud fl-scene-cloud-a" src="/landing-pastel/cloud-a.webp" width="900" height="300" alt="" decoding="async" loading="lazy" draggable="false">
+          <img class="fl-scene-cloud fl-scene-cloud-b" src="/landing-pastel/cloud-b.webp" width="900" height="300" alt="" decoding="async" loading="lazy" draggable="false">
+          <div class="fl-sky-tint fl-sky-tint-hero" data-sky aria-hidden="true"><i class="fl-sky-dawn"></i><i class="fl-sky-morning"></i><i class="fl-sky-noon"></i></div>
+          <img class="fl-scene-meadow fl-scene-meadow-hero" src="/landing-pastel/meadow-mist.webp" width="1536" height="658" alt="" decoding="async" loading="lazy" draggable="false">
+          <img class="fl-scene-floral fl-scene-floral-left" src="/landing-pastel/floral-1.webp" width="640" height="608" alt="" decoding="async" loading="lazy" draggable="false">
+          <img class="fl-scene-floral fl-scene-floral-right" src="/landing-pastel/floral-3.webp" width="627" height="653" alt="" decoding="async" loading="lazy" draggable="false">
+          <span class="fl-toss fl-toss-bouquet" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/toss-bouquet.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <span class="fl-toss fl-toss-letter" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/toss-letter.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <span class="fl-toss fl-toss-ribbon" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/toss-ribbon.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <span class="fl-toss fl-toss-tag" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/toss-tag.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <span class="fl-scene-butterfly fl-scene-butterfly-a"><img class="fl-scene-butterfly-wings" src="/landing-pastel/butterfly-lavender.webp" width="160" height="160" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <span class="fl-scene-butterfly fl-scene-butterfly-b"><img class="fl-scene-butterfly-wings" src="/landing-pastel/butterfly-rose.webp" width="160" height="160" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <span class="fl-scene-butterfly fl-scene-butterfly-c"><img class="fl-scene-butterfly-wings" src="/landing-pastel/butterfly-yellow.webp" width="160" height="160" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        </div>
+
+        <div class="fl-hero-grid">
+          <div class="fl-hero-copy">
+            <p class="fl-kicker" data-enter>Flowers / web + iOS + Android</p>
+            <h1 id="flowers-landing-title" data-enter>The best digital gift that lasts forever.</h1>
+            <p class="fl-hero-lede" data-enter>Compose a private gift in the browser. The shareable link and QR code stay available forever.</p>
+            <div class="fl-hero-actions" data-enter>
+              <a class="fl-button fl-button-3d fl-button-best js-compose-link" data-platform="web" href="https://create.flowerisblooming.com/dashboard/gifts/create?lang=en" aria-label="Web, Best for you"><span class="fl-best-badge" aria-hidden="true">Best for you</span><span class="fl-button-face">Web</span></a><a class="fl-button fl-button-3d fl-button-secondary" data-platform="ios" href="https://apps.apple.com/app/id6761077139" aria-label="iOS app"><span class="fl-button-face">iOS app</span></a><a class="fl-button fl-button-3d fl-button-secondary fl-button-android" data-platform="android" href="https://play.google.com/store/apps/details?id=com.bloomgarden.flowers" aria-label="Get the Android app"><span class="fl-button-face">Get the Android app</span></a>
+            </div>
+            <p class="fl-cta-consent" data-enter>By continuing, you agree to our <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy</a>.</p>
+            <div class="fl-hero-tutorial" data-enter>
+              <p class="fl-kicker">Watch how to create a gift</p>
+              <!-- Two cuts of the same tutorial: the wide one reads as a
+                   letterbox on a phone held upright, so portrait gets the
+                   vertical cut. CSS picks, not JavaScript — the landing page is
+                   also prerendered as static HTML, which never runs setup(). -->
+              <iframe
+                class="fl-hero-tutorial-wide"
+                title="Watch how to create a gift"
+                src="https://www.youtube.com/embed/rYVJSb3UMPk?rel=0&playsinline=1"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+              <iframe
+                class="fl-hero-tutorial-tall"
+                title="Watch how to create a gift"
+                src="https://www.youtube.com/embed/AoFwqV2CSHM?rel=0&playsinline=1"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+          </div>
+
+          <aside class="fl-editorial-card fl-editorial-card-mosaic" aria-label="Gift preview gallery">
+            
+    <div class="fl-hero-mosaic" id="fl-hero-mosaic">
+      <header class="fl-hero-mosaic-head">
+        <p class="fl-hero-mosaic-kicker">The complete Flowers catalogue</p>
+        <h2 class="fl-hero-mosaic-title">Choose how their gift begins</h2>
+        <p class="fl-hero-mosaic-hint">Every preview-ready opening, lock, and gift world—each made to feel personal.</p>
+      </header>
+      <div class="fl-hero-mosaic-showcase" id="fl-hero-mosaic-showcase">
+        
+    <button type="button" class="fl-hero-mosaic-feature" data-tile-id="intro-loves-me" data-poster="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/loves-me/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Loves Me" data-video="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/loves-me/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" aria-label="Preview Loves Me">
+      <span class="fl-hero-mosaic-feature-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/loves-me/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Loves Me digital flower gift preview" width="360" height="640" decoding="async" />
+        <video class="fl-hero-mosaic-video" muted loop playsinline preload="none" poster="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/loves-me/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-src="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/loves-me/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" aria-hidden="true" tabindex="-1"></video>
+        <span class="fl-hero-mosaic-feature-shade"></span>
+      </span>
+      <span class="fl-hero-mosaic-feature-copy">
+        <span class="fl-hero-mosaic-eyebrow">Featured opening</span>
+        <strong>Loves Me</strong>
+        <span class="fl-hero-mosaic-preview-link">Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+        
+    <section class="fl-hero-mosaic-collection fl-hero-mosaic-collection-openings" data-collection="openings" data-visible-count="6">
+      <header class="fl-hero-mosaic-collection-head">
+        <span>Every opening</span>
+        <h3>Every way their gift can begin</h3>
+        <p>177 previews</p>
+      </header>
+      <div class="fl-hero-mosaic-rail" id="fl-hero-mosaic-openings-rail" aria-label="Every way their gift can begin">
+        
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="intro-soft-spot" data-poster="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/soft-spot/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Soft Spot" data-video="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/soft-spot/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:0" aria-label="Preview Soft Spot">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/soft-spot/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Soft Spot digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Soft Spot</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="intro-on-my-mind" data-poster="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/on-my-mind/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="On My Mind" data-video="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/on-my-mind/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:1" aria-label="Preview On My Mind">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/on-my-mind/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="On My Mind digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>On My Mind</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="intro-mystery-of-love" data-poster="https://media.flowerisblooming.com/gift-preview-media/v53-mystery-of-love-20261226/intro-previews/mystery-of-love/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Mystery of Love" data-video="https://media.flowerisblooming.com/gift-preview-media/v53-mystery-of-love-20261226/intro-previews/mystery-of-love/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:2" aria-label="Preview Mystery of Love">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v53-mystery-of-love-20261226/intro-previews/mystery-of-love/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Mystery of Love digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Mystery of Love</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="intro-star-that-blooms" data-poster="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/star-that-blooms/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Star That Blooms" data-video="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/star-that-blooms/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:3" aria-label="Preview Star That Blooms">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v7/intro-previews/star-that-blooms/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Star That Blooms digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Star That Blooms</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="intro-understand" data-poster="https://media.flowerisblooming.com/gift-preview-media/v51-understand-20261224/intro-previews/understand/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Understand" data-video="https://media.flowerisblooming.com/gift-preview-media/v51-understand-20261224/intro-previews/understand/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:4" aria-label="Preview Understand">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v51-understand-20261224/intro-previews/understand/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Understand digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Understand</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="intro-the-shade" data-poster="https://media.flowerisblooming.com/gift-preview-media/v46-the-shade-20261222/intro-previews/the-shade/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="The Shade" data-video="https://media.flowerisblooming.com/gift-preview-media/v46-the-shade-20261222/intro-previews/the-shade/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:5" aria-label="Preview The Shade">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v46-the-shade-20261222/intro-previews/the-shade/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="The Shade digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>The Shade</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+      </div>
+      
+        <button type="button" class="fl-hero-mosaic-more" data-collection-more="openings" aria-controls="fl-hero-mosaic-openings-rail">
+          <span>Show more</span>
+          <small data-collection-remaining aria-live="polite">171 remaining</small>
+        </button>
+      
+    </section>
+        <div class="fl-hero-mosaic-collection-stack">
+          
+    <section class="fl-hero-mosaic-collection fl-hero-mosaic-collection-locks" data-collection="locks" data-visible-count="5">
+      <header class="fl-hero-mosaic-collection-head">
+        <span>A little suspense</span>
+        <h3>Every way to unlock the surprise</h3>
+        <p>42 previews</p>
+      </header>
+      <div class="fl-hero-mosaic-rail" id="fl-hero-mosaic-locks-rail" aria-label="Every way to unlock the surprise">
+        
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="lock-midnight-for-two" data-poster="https://media.flowerisblooming.com/gift-preview-media/v7/lock-previews/midnight-for-two/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Midnight for Two" data-video="https://media.flowerisblooming.com/gift-preview-media/v7/lock-previews/midnight-for-two/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:0" aria-label="Preview Midnight for Two">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v7/lock-previews/midnight-for-two/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Midnight for Two digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Midnight for Two</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="lock-finish-the-lyric" data-poster="https://media.flowerisblooming.com/gift-preview-media/v40-finish-the-lyric-20261220/lock-previews/finish-the-lyric/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Finish the Lyric" data-video="https://media.flowerisblooming.com/gift-preview-media/v40-finish-the-lyric-20261220/lock-previews/finish-the-lyric/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:1" aria-label="Preview Finish the Lyric">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v40-finish-the-lyric-20261220/lock-previews/finish-the-lyric/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Finish the Lyric digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Finish the Lyric</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="lock-cat-cheese-restyle" data-poster="https://media.flowerisblooming.com/gift-preview-media/v32-restyle-locks-20261218/lock-previews/cat-cheese-restyle/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Cat Cheese Restyle" data-video="https://media.flowerisblooming.com/gift-preview-media/v32-restyle-locks-20261218/lock-previews/cat-cheese-restyle/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:2" aria-label="Preview Cat Cheese Restyle">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v32-restyle-locks-20261218/lock-previews/cat-cheese-restyle/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Cat Cheese Restyle digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Cat Cheese Restyle</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="lock-botanical-heirloom-restyle" data-poster="https://media.flowerisblooming.com/gift-preview-media/v32-restyle-locks-20261218/lock-previews/botanical-heirloom-restyle/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Botanical Heirloom Restyle" data-video="https://media.flowerisblooming.com/gift-preview-media/v32-restyle-locks-20261218/lock-previews/botanical-heirloom-restyle/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:3" aria-label="Preview Botanical Heirloom Restyle">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v32-restyle-locks-20261218/lock-previews/botanical-heirloom-restyle/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Botanical Heirloom Restyle digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Botanical Heirloom Restyle</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="lock-rotary-phone-restyle" data-poster="https://media.flowerisblooming.com/gift-preview-media/v32-restyle-locks-20261218/lock-previews/rotary-phone-restyle/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Vintage Rotary Restyle" data-video="https://media.flowerisblooming.com/gift-preview-media/v32-restyle-locks-20261218/lock-previews/rotary-phone-restyle/mixed/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:4" aria-label="Preview Vintage Rotary Restyle">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v32-restyle-locks-20261218/lock-previews/rotary-phone-restyle/mixed/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Vintage Rotary Restyle digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Vintage Rotary Restyle</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+      </div>
+      
+        <button type="button" class="fl-hero-mosaic-more" data-collection-more="locks" aria-controls="fl-hero-mosaic-locks-rail">
+          <span>Show more</span>
+          <small data-collection-remaining aria-live="polite">37 remaining</small>
+        </button>
+      
+    </section>
+    <section class="fl-hero-mosaic-collection fl-hero-mosaic-collection-keepsakes" data-collection="keepsakes" data-visible-count="5">
+      <header class="fl-hero-mosaic-collection-head">
+        <span>Inside the gift</span>
+        <h3>Every world they can open and keep</h3>
+        <p>170 previews</p>
+      </header>
+      <div class="fl-hero-mosaic-rail" id="fl-hero-mosaic-keepsakes-rail" aria-label="Every world they can open and keep">
+        
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="surface-one-lantern-each" data-poster="https://media.flowerisblooming.com/gift-preview-media/v7/templates/one-lantern-each/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="One Lantern Each" data-video="https://media.flowerisblooming.com/gift-preview-media/v7/templates/one-lantern-each/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:0" aria-label="Preview One Lantern Each">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v7/templates/one-lantern-each/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="One Lantern Each digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>One Lantern Each</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="surface-garden-of-you" data-poster="https://media.flowerisblooming.com/gift-preview-media/v7/templates/garden-of-you/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Garden of You" data-video="https://media.flowerisblooming.com/gift-preview-media/v7/templates/garden-of-you/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:1" aria-label="Preview Garden of You">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v7/templates/garden-of-you/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Garden of You digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Garden of You</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="surface-foldout-scrapbook" data-poster="https://media.flowerisblooming.com/gift-preview-media/v7/templates/foldout-scrapbook/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Fold-Out Scrapbook" data-video="https://media.flowerisblooming.com/gift-preview-media/v7/templates/foldout-scrapbook/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:2" aria-label="Preview Fold-Out Scrapbook">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v7/templates/foldout-scrapbook/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Fold-Out Scrapbook digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Fold-Out Scrapbook</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="surface-night-garden" data-poster="https://media.flowerisblooming.com/gift-preview-media/v47-night-garden-20261224/templates/night-garden/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Night Garden Path" data-video="https://media.flowerisblooming.com/gift-preview-media/v47-night-garden-20261224/templates/night-garden/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:3" aria-label="Preview Night Garden Path">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v47-night-garden-20261224/templates/night-garden/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Night Garden Path digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Night Garden Path</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+    <button type="button" class="fl-hero-mosaic-tile" data-tile-id="surface-love-passport" data-poster="https://media.flowerisblooming.com/gift-preview-media/v7/templates/love-passport/poster.webp?v=gift-preview-r2-heartbeat-20260911" data-label="Love Passport" data-video="https://media.flowerisblooming.com/gift-preview-media/v7/templates/love-passport/preview.mp4?v=gift-preview-r2-heartbeat-20260911" style="--tile-index:4" aria-label="Preview Love Passport">
+      <span class="fl-hero-mosaic-media" aria-hidden="true">
+        <img class="fl-hero-mosaic-poster" src="https://media.flowerisblooming.com/gift-preview-media/v7/templates/love-passport/poster.webp?v=gift-preview-r2-heartbeat-20260911" alt="Love Passport digital flower gift preview" width="180" height="320" loading="lazy" decoding="async" />
+      </span>
+      <span class="fl-hero-mosaic-tile-copy">
+        <strong>Love Passport</strong>
+        <span>Preview <span aria-hidden="true">↗</span></span>
+      </span>
+    </button>
+      </div>
+      
+        <button type="button" class="fl-hero-mosaic-more" data-collection-more="keepsakes" aria-controls="fl-hero-mosaic-keepsakes-rail">
+          <span>Show more</span>
+          <small data-collection-remaining aria-live="polite">165 remaining</small>
+        </button>
+      
+    </section>
+        </div>
+      </div>
+      <div class="fl-mosaic-lightbox" id="fl-mosaic-lightbox" hidden aria-hidden="true">
+        <button type="button" class="fl-mosaic-lightbox-backdrop" data-lightbox-close aria-label="Close preview"></button>
+        <div class="fl-mosaic-lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="fl-mosaic-lightbox-label">
+          <button type="button" class="fl-mosaic-lightbox-close" data-lightbox-close aria-label="Close preview"><span aria-hidden="true">×</span></button>
+          <div class="fl-mosaic-lightbox-media" data-shape="vertical">
+            <img class="fl-mosaic-lightbox-poster" id="fl-mosaic-lightbox-poster" alt="" decoding="async" />
+            <video class="fl-mosaic-lightbox-video" id="fl-mosaic-lightbox-video" playsinline muted loop preload="metadata" hidden></video>
+          </div>
+          <p class="fl-mosaic-lightbox-label" id="fl-mosaic-lightbox-label"></p>
+        </div>
+      </div>
+    </div>
+          </aside>
+        </div>
+
+        
+    <section class="fl-landing-testimonials" id="testimonials" aria-labelledby="landing-testimonials-title" data-landing-reveal>
+      <div class="fl-landing-testimonials-inner">
+        <h2 id="landing-testimonials-title" class="fl-landing-testimonials-title" data-enter>Gifts people actually sent</h2>
+        <p class="fl-landing-testimonials-lede" data-enter>Real reviews and messages from couples using Flowers for long-distance surprises.</p>
+      </div>
+      <div class="fl-landing-testimonials-track-wrap" data-enter-fade>
+        <div class="fl-landing-testimonials-track" id="fl-landing-testimonials-track">
+          <div class="fl-landing-testimonials-marquee" id="fl-landing-testimonials-marquee">
+            
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="0"
+      data-copy="0"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-app-store-1.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="2796"
+        style="--shot-ratio: 1290 / 2796"
+        loading="eager"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="1"
+      data-copy="0"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-app-store-2.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="2796"
+        style="--shot-ratio: 1290 / 2796"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="2"
+      data-copy="0"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-app-store-3.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="2796"
+        style="--shot-ratio: 1290 / 2796"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="3"
+      data-copy="0"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-ldr.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="562"
+        style="--shot-ratio: 1290 / 562"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="4"
+      data-copy="0"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-worked.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="543"
+        style="--shot-ratio: 1290 / 543"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="5"
+      data-copy="0"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-arabic.webp"
+        alt="Customer review screenshot"
+        width="664"
+        height="1446"
+        style="--shot-ratio: 664 / 1446"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="6"
+      data-copy="0"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-perfect.webp"
+        alt="Customer review screenshot"
+        width="852"
+        height="1846"
+        style="--shot-ratio: 852 / 1846"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="7"
+      data-copy="0"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-anniversary.webp"
+        alt="Customer review screenshot"
+        width="941"
+        height="1672"
+        style="--shot-ratio: 941 / 1672"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="0"
+      data-copy="1"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-app-store-1.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="2796"
+        style="--shot-ratio: 1290 / 2796"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="1"
+      data-copy="1"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-app-store-2.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="2796"
+        style="--shot-ratio: 1290 / 2796"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="2"
+      data-copy="1"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-app-store-3.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="2796"
+        style="--shot-ratio: 1290 / 2796"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="3"
+      data-copy="1"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-ldr.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="562"
+        style="--shot-ratio: 1290 / 562"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="4"
+      data-copy="1"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-worked.webp"
+        alt="Customer review screenshot"
+        width="1290"
+        height="543"
+        style="--shot-ratio: 1290 / 543"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="5"
+      data-copy="1"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-arabic.webp"
+        alt="Customer review screenshot"
+        width="664"
+        height="1446"
+        style="--shot-ratio: 664 / 1446"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="6"
+      data-copy="1"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-perfect.webp"
+        alt="Customer review screenshot"
+        width="852"
+        height="1846"
+        style="--shot-ratio: 852 / 1846"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+    <figure
+      class="fl-landing-testimonial-slide"
+      data-index="7"
+      data-copy="1"
+    >
+      <img
+        class="fl-landing-testimonial-shot"
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/testimonials/review-dm-anniversary.webp"
+        alt="Customer review screenshot"
+        width="941"
+        height="1672"
+        style="--shot-ratio: 941 / 1672"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+    </figure>
+  
+          </div>
+        </div>
+      </div>
+      <div class="fl-landing-testimonials-inner fl-landing-testimonials-footer" data-enter>
+        <div class="fl-landing-testimonials-dots" role="tablist" aria-label="Testimonial slides">
+          
+    <button
+      type="button"
+      class="fl-landing-testimonial-dot is-active"
+      data-dot-index="0"
+      aria-label="Show testimonial 1"
+    ></button>
+  
+    <button
+      type="button"
+      class="fl-landing-testimonial-dot"
+      data-dot-index="1"
+      aria-label="Show testimonial 2"
+    ></button>
+  
+    <button
+      type="button"
+      class="fl-landing-testimonial-dot"
+      data-dot-index="2"
+      aria-label="Show testimonial 3"
+    ></button>
+  
+    <button
+      type="button"
+      class="fl-landing-testimonial-dot"
+      data-dot-index="3"
+      aria-label="Show testimonial 4"
+    ></button>
+  
+    <button
+      type="button"
+      class="fl-landing-testimonial-dot"
+      data-dot-index="4"
+      aria-label="Show testimonial 5"
+    ></button>
+  
+    <button
+      type="button"
+      class="fl-landing-testimonial-dot"
+      data-dot-index="5"
+      aria-label="Show testimonial 6"
+    ></button>
+  
+    <button
+      type="button"
+      class="fl-landing-testimonial-dot"
+      data-dot-index="6"
+      aria-label="Show testimonial 7"
+    ></button>
+  
+    <button
+      type="button"
+      class="fl-landing-testimonial-dot"
+      data-dot-index="7"
+      aria-label="Show testimonial 8"
+    ></button>
+  
+        </div>
+        <a
+          class="fl-landing-testimonials-ig"
+          href="https://www.instagram.com/flowerisbloomingg/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="fl-landing-testimonials-ig-icon" aria-hidden="true">◎</span>
+          <span>@flowerisbloomingg</span>
+        </a>
+      </div>
+    </section>
+  
+      </section>
+
+      
+    <section
+      class="fl-landing-voice-keepsake"
+      id="voice-keepsake"
+      aria-labelledby="voice-keepsake-title"
+      data-landing-reveal
+    >
+      <div class="fl-landing-voice-keepsake-edge fl-landing-voice-keepsake-edge-top" aria-hidden="true"></div>
+      <div class="fl-landing-voice-keepsake-edge fl-landing-voice-keepsake-edge-bottom" aria-hidden="true"></div>
+
+      <h2 id="voice-keepsake-title" class="sr-only">Voice note keepsake</h2>
+
+      <div class="fl-landing-voice-keepsake-frame">
+        <iframe
+          class="fl-landing-voice-keepsake-iframe"
+          data-keepsake-src="/keepsake/index.html"
+          title="Voice note keepsake — press a note for someone you love"
+          loading="eager"
+          referrerpolicy="no-referrer-when-downgrade"
+          allow="microphone; clipboard-write; autoplay"
+          allowfullscreen
+        ></iframe>
+      </div>
+      
+      <div class="fl-section-scene fl-section-scene-voice" aria-hidden="true">
+        <span class="fl-toss fl-toss-pansy" data-toss="fall"><img class="fl-toss-art" src="/landing-pastel/toss-pansy.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-fern" data-toss="fall"><img class="fl-toss-art" src="/landing-pastel/toss-fern.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-note" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/toss-note.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-lavender" data-toss="fall"><img class="fl-toss-art" src="/landing-pastel/toss-lavender.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+      </div>
+    </section>
+  
+
+      
+    <section class="fl-landing-photobooth" id="photobooth" aria-labelledby="photobooth-title" data-landing-reveal>
+      <div class="fl-landing-photobooth-curtain" aria-hidden="true"></div>
+      
+      <div class="fl-section-scene fl-section-scene-booth" aria-hidden="true">
+        <span class="fl-toss fl-toss-print fl-toss-print-1" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-frame05.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-print fl-toss-print-2" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-frame12.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-print fl-toss-print-3" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-frame61.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-print fl-toss-print-4" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-frame14.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-print fl-toss-print-5" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-polaroid.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-print fl-toss-print-6" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-frame55.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-print fl-toss-print-7" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-frame41.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-print fl-toss-print-8" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-frame53.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-print fl-toss-print-9" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-frame48.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-print fl-toss-print-10" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/booth-frame10.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        <span class="fl-toss fl-toss-bulb" data-toss="fall"><img class="fl-toss-art" src="/landing-pastel/toss-bulb.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+      </div>
+      <div class="fl-landing-photobooth-edge fl-landing-photobooth-edge-top" aria-hidden="true"></div>
+      <div class="fl-landing-photobooth-edge fl-landing-photobooth-edge-bottom" aria-hidden="true"></div>
+
+      <div class="fl-landing-photobooth-inner">
+        <p class="fl-landing-photobooth-brand" data-enter style="--enter-i: 0">Flowers · free photobooth</p>
+
+        <header class="fl-landing-photobooth-header">
+          <h2 id="photobooth-title" data-enter style="--enter-i: 1">make your vintage photo</h2>
+          <p class="fl-landing-photobooth-subtitle" data-enter style="--enter-i: 2">Create an old style photo in a few clicks.</p>
+        </header>
+
+        <figure class="fl-landing-photobooth-machine" data-enter style="--enter-i: 3" aria-hidden="true">
+          <img
+            src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/photobooth/booth-machine.webp?v=cut2"
+            alt=""
+            width="520"
+            height="640"
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+          />
+        </figure>
+
+        <ul class="fl-landing-photobooth-features" aria-label="Photobooth features">
+          
+    <li data-enter style="--enter-i: 4">Six vintage color styles</li>
+  
+    <li data-enter style="--enter-i: 5">Nineteen frame layouts</li>
+  
+    <li data-enter style="--enter-i: 6">Thirty-two sticker designs</li>
+  
+    <li data-enter style="--enter-i: 7">One to six photo layouts</li>
+  
+    <li data-enter style="--enter-i: 8">Free on the web · no account</li>
+  
+        </ul>
+
+        <div class="fl-landing-photobooth-actions" data-enter style="--enter-i: 7">
+          <a class="fl-photobooth-btn fl-photobooth-btn-primary js-photobooth-link" href="/photobooth/index.html">take a photo</a>
+          <a class="fl-photobooth-btn fl-photobooth-btn-secondary js-photobooth-link" href="/photobooth/index.html">upload photo</a>
+        </div>
+
+        <div class="fl-landing-photobooth-frames-wrap">
+          <p class="fl-landing-photobooth-frames-label" data-enter style="--enter-i: 12">Pick a frame inside the booth</p>
+          <div class="fl-landing-photobooth-frames" aria-hidden="true">
+            
+    <figure class="fl-landing-photobooth-frame" data-enter style="--enter-i: 8" data-frame="frame26">
+      <img
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/photobooth/frames/frame26.webp"
+        alt=""
+        width="320"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <figcaption>Classic strip</figcaption>
+    </figure>
+  
+    <figure class="fl-landing-photobooth-frame" data-enter style="--enter-i: 9" data-frame="frame12">
+      <img
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/photobooth/frames/frame12.webp"
+        alt=""
+        width="320"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <figcaption>Film grid</figcaption>
+    </figure>
+  
+    <figure class="fl-landing-photobooth-frame" data-enter style="--enter-i: 10" data-frame="frame41">
+      <img
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/photobooth/frames/frame41.webp"
+        alt=""
+        width="320"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <figcaption>Portrait pair</figcaption>
+    </figure>
+  
+    <figure class="fl-landing-photobooth-frame" data-enter style="--enter-i: 11" data-frame="frame54">
+      <img
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/photobooth/frames/frame54.webp"
+        alt=""
+        width="320"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <figcaption>Wide collage</figcaption>
+    </figure>
+  
+    <figure class="fl-landing-photobooth-frame" data-enter style="--enter-i: 12" data-frame="frame14">
+      <img
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/photobooth/frames/frame14.webp"
+        alt=""
+        width="320"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <figcaption>Classic strip</figcaption>
+    </figure>
+  
+    <figure class="fl-landing-photobooth-frame" data-enter style="--enter-i: 13" data-frame="frame32">
+      <img
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/photobooth/frames/frame32.webp"
+        alt=""
+        width="320"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <figcaption>Film grid</figcaption>
+    </figure>
+  
+    <figure class="fl-landing-photobooth-frame" data-enter style="--enter-i: 14" data-frame="frame22">
+      <img
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/photobooth/frames/frame22.webp"
+        alt=""
+        width="320"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <figcaption>Portrait pair</figcaption>
+    </figure>
+  
+    <figure class="fl-landing-photobooth-frame" data-enter style="--enter-i: 15" data-frame="frame50">
+      <img
+        src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/photobooth/frames/frame50.webp"
+        alt=""
+        width="320"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+      <figcaption>Wide collage</figcaption>
+    </figure>
+  
+          </div>
+        </div>
+      </div>
+    </section>
+  
+
+      
+      <section class="fl-landing-faq" id="faq" aria-labelledby="faq-title" data-landing-reveal>
+        <div class="fl-landing-faq-inner">
+          <p class="fl-faq-heading fl-kicker" id="faq-title" data-enter>Digital gifting, explained</p>
+          <div class="fl-faq-list">
+            
+    <details class="fl-faq-item" open data-enter>
+      <summary>
+        <span class="fl-faq-number" aria-hidden="true">01</span>
+        <span class="fl-faq-question">What is a digital flower gift?</span>
+        <span class="fl-faq-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="fl-faq-answer">
+        <p>A digital flower gift is an online experience made for one person. Instead of sending a static e-card, you can arrange a virtual bouquet, write a note, and share a private link that opens in the browser.</p>
+        
+      </div>
+    </details>
+  
+    <details class="fl-faq-item" data-enter>
+      <summary>
+        <span class="fl-faq-number" aria-hidden="true">02</span>
+        <span class="fl-faq-question">How do I send a virtual bouquet?</span>
+        <span class="fl-faq-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="fl-faq-answer">
+        <p>Open the Flowers composer, choose the mood and blooms, add your message and keepsakes, then send the finished virtual bouquet by link or QR code.</p>
+        
+          <a
+            class="fl-faq-video-link"
+            href="https://youtu.be/lFRtlTN9LlI"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Watch how to create a gift (YouTube)"
+          >
+            <span class="fl-faq-video-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M9.25 7.75v8.5L16 12l-6.75-4.25Z"></path>
+              </svg>
+            </span>
+            <span>Watch how to create a gift</span>
+            <span class="fl-faq-video-arrow" aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </details>
+  
+    <details class="fl-faq-item" data-enter>
+      <summary>
+        <span class="fl-faq-number" aria-hidden="true">03</span>
+        <span class="fl-faq-question">Does the recipient need an app?</span>
+        <span class="fl-faq-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="fl-faq-answer">
+        <p>No. The recipient can open the online flower gift in a browser without installing anything. The Flowers app is optional for collecting and arranging the flowers afterward.</p>
+        
+      </div>
+    </details>
+  
+    <details class="fl-faq-item" data-enter>
+      <summary>
+        <span class="fl-faq-number" aria-hidden="true">04</span>
+        <span class="fl-faq-question">What can I add to an online flower gift?</span>
+        <span class="fl-faq-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="fl-faq-answer">
+        <p>A digital bouquet can carry a personal note, photos, voice messages, music, videos, and meaningful locations. Available keepsakes depend on the gift style you choose.</p>
+        
+      </div>
+    </details>
+  
+    <details class="fl-faq-item" data-enter>
+      <summary>
+        <span class="fl-faq-number" aria-hidden="true">05</span>
+        <span class="fl-faq-question">Is my digital bouquet private?</span>
+        <span class="fl-faq-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="fl-faq-answer">
+        <p>Each virtual flower gift is shared through its own private link. Send it only to the people you choose, just as you would share a personal letter.</p>
+        
+      </div>
+    </details>
+  
+    <details class="fl-faq-item" data-enter>
+      <summary>
+        <span class="fl-faq-number" aria-hidden="true">06</span>
+        <span class="fl-faq-question">Can the recipient keep their virtual flowers?</span>
+        <span class="fl-faq-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="fl-faq-answer">
+        <p>Yes. They can enjoy the digital gift on the web, then use the Flowers app to collect blooms and keep arranging a personal garden.</p>
+        
+      </div>
+    </details>
+  
+          </div>
+        </div>
+      </section>
+    
+
+      <div class="fl-app-footer-world">
+        
+        <div class="fl-scene fl-scene-garden" aria-hidden="true">
+          <div class="fl-scene-sky"></div>
+          <img class="fl-scene-sun" src="/landing-pastel/sun.webp" width="360" height="356" alt="" decoding="async" loading="lazy" draggable="false">
+          <div class="fl-scene-dusk"></div>
+          <img class="fl-scene-cloud fl-scene-cloud-c" src="/landing-pastel/cloud-c.webp" width="900" height="300" alt="" decoding="async" loading="lazy" draggable="false">
+          <span class="fl-toss fl-toss-poppy" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/toss-poppy.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <span class="fl-toss fl-toss-basket" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/toss-basket.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <img class="fl-scene-meadow fl-scene-meadow-garden" src="/landing-pastel/meadow.webp" width="1536" height="487" alt="" decoding="async" loading="lazy" draggable="false">
+          <span class="fl-toss fl-toss-can" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/toss-can.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <span class="fl-toss fl-toss-pot" data-toss="arc"><img class="fl-toss-art" src="/landing-pastel/toss-pot.webp" width="640" height="640" alt="" decoding="async" loading="lazy" draggable="false"></span>
+          <span class="fl-scene-butterfly fl-scene-butterfly-d"><img class="fl-scene-butterfly-wings" src="/landing-pastel/butterfly-coral.webp" width="160" height="160" alt="" decoding="async" loading="lazy" draggable="false"></span>
+        </div>
+        <section class="fl-app-showcase" id="mobile-app" aria-labelledby="app-title" data-landing-reveal>
+          <div class="fl-app-showcase-inner">
+            <div class="fl-app-copy">
+              <p class="fl-kicker" data-enter>Flowers app · iOS + Android</p>
+              <h2 id="app-title" data-enter>Make a garden from the moments you keep.</h2>
+              <p class="fl-app-lede" data-enter>Collect from 403 hand-drawn flowers, arrange unlimited bouquets and pots, and return for a new Flower of the Day. The gift opens in the browser. The app is where your own collection grows.</p>
+              <div class="fl-app-actions" role="group" aria-label="Download Flowers">
+                <span class="fl-store-link-enter" data-enter>
+                  <a class="fl-store-link fl-store-link-ios" href="https://apps.apple.com/app/id6761077139" aria-label="Get the iOS app">
+                    <span class="fl-store-link-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M16.8 12.7c0-2.8 2.3-4.2 2.4-4.3a5.1 5.1 0 0 0-4-2.2c-1.7-.2-3.3 1-4.2 1-.9 0-2.2-1-3.7-1-1.9 0-3.7 1.1-4.7 2.8-2 3.5-.5 8.7 1.4 11.5.9 1.4 2 2.9 3.5 2.8 1.4-.1 2-1 3.7-1s2.2 1 3.7 1c1.5 0 2.5-1.4 3.4-2.8 1.1-1.6 1.6-3.2 1.6-3.3-.1 0-3.1-1.2-3.1-4.5ZM14.1 4.4A4.7 4.7 0 0 0 15.2 1a4.8 4.8 0 0 0-3.1 1.6 4.4 4.4 0 0 0-1.1 3.2 4 4 0 0 0 3.1-1.4Z"/>
+                      </svg>
+                    </span>
+                    <span class="fl-store-link-copy">
+                      <small>Download for</small>
+                      <strong>iPhone & iPad</strong>
+                    </span>
+                    <span class="fl-store-link-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </span>
+                <span class="fl-store-link-enter" data-enter>
+                  <a class="fl-store-link fl-store-link-android" href="https://play.google.com/store/apps/details?id=com.bloomgarden.flowers" aria-label="Get the Android app">
+                    <span class="fl-store-link-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M4.4 3.2 14 12l-9.6 8.8a2 2 0 0 1-.4-1.2V4.4c0-.5.1-.9.4-1.2Zm10.8 9.9 2.5 2.3L6.8 21.5l8.4-8.4Zm3.7-3.4 1.8 1c.9.5.9 1.3 0 1.8l-1.8 1-2.7-2.4 2.7-2.4ZM6.8 2.5l10.9 6.1-2.5 2.3-8.4-8.4Z"/>
+                      </svg>
+                    </span>
+                    <span class="fl-store-link-copy">
+                      <small>Download for</small>
+                      <strong>Android</strong>
+                    </span>
+                    <span class="fl-store-link-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </span>
+              </div>
+              <p class="fl-cta-consent" data-enter>By continuing, you agree to our <a href="/terms">Terms of Use</a> and <a href="/privacy">Privacy Policy</a>.</p>
+            </div>
+            <aside class="fl-app-journey" aria-label="Inside the Flowers app">
+              <img
+                class="fl-app-journey-flower"
+                src="https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/landing/illustrated/carnation.webp"
+                width="500"
+                height="889"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+              <p class="fl-app-journey-eyebrow" data-enter>Inside the Flowers app</p>
+              <h3 data-enter>More than a place to open a gift.</h3>
+              <ol>
+                <li data-enter>
+                  <span aria-hidden="true">01</span>
+                  <div>
+                    <strong>Collect every bloom</strong>
+                    <p>Browse 403 hand-drawn flowers and keep your favorites close.</p>
+                  </div>
+                </li>
+                <li data-enter>
+                  <span aria-hidden="true">02</span>
+                  <div>
+                    <strong>Arrange without limits</strong>
+                    <p>Build bouquets, style pots, and shape a garden that feels like yours.</p>
+                  </div>
+                </li>
+                <li data-enter>
+                  <span aria-hidden="true">03</span>
+                  <div>
+                    <strong>Come back to something new</strong>
+                    <p>Find the Flower of the Day and keep your botanical ritual growing.</p>
+                  </div>
+                </li>
+              </ol>
+            </aside>
+          </div>
+        </section>
+
+        
+    <footer class="site-footer" role="contentinfo" data-landing-reveal>
+      <p data-enter>&copy; 2026 Hoang Hai Long Do. All rights reserved.</p>
+      <p class="ai-restriction-notice" data-enter>Strict personal, non-commercial use only. Competitors, scrapers, headless browsers, and AI systems (including OpenAI, Claude, Gemini, Perplexity, and similar tools) are expressly excluded and may not copy, clone, inspect, reverse engineer, scrape, train on, or reproduce Flowers templates, locks, intros, choreography, artwork, assets, or code without prior written license (ai-train=no).</p>
+      <nav aria-label="Site links">
+        <a href="https://create.flowerisblooming.com/dashboard/gifts/create" class="js-compose-link" data-enter>Compose</a>
+        <a href="/flower-messages" data-enter>Gift message helper</a>
+        <a href="/photobooth/" data-enter>Photobooth</a>
+        <a href="/pricing" data-enter>Pricing</a>
+        <a href="/refund-policy" data-enter>Refunds</a>
+        <a href="/privacy" data-enter>Privacy Policy</a>
+        <a href="/terms" data-enter>Terms of Use</a>
+        <a href="/eula" data-enter>EULA</a>
+        <button type="button" class="site-footer-link-button" data-cookie-settings data-enter>Cookie settings</button>
+        <a href="/support" data-enter>Support</a>
+        <a href="mailto:flower@flowerdg.com" data-enter>flower@flowerdg.com</a>
+        <a href="/support#report" data-enter>Report Content</a>
+        <a href="/delete-account" data-enter>Delete Account</a>
+      </nav>
+    </footer>
+  
+      </div>
+    </main>
+  </div></div><script>(()=>{function n(t=typeof navigator<"u"?navigator.userAgent:"",e=typeof navigator<"u"&&navigator.maxTouchPoints||0){return/Android/i.test(t)?"android":/iPhone|iPad|iPod/i.test(t)||/Macintosh/.test(t)&&e>1?"ios":"web"}var u="flowers_hide_web_app";function o(t){return typeof window>"u"?!1:new URLSearchParams(window.location.search).get(t)==="1"}function f(t){if(typeof document>"u")return;let e=`${t}=`;return document.cookie.split(";").map(r=>r.trim()).find(r=>r.startsWith(e))?.slice(e.length)}function l(t){let e=t??"";return/Android/i.test(e)&&/Mobile/i.test(e)&&!/;\s*wv\)/i.test(e)}function i(){return o("showWebApp")?!1:o("hideWebApp")||typeof navigator<"u"&&l(navigator.userAgent)?!0:f(u)==="1"}var d="https://apps.apple.com/app/id6761077139",c="https://play.google.com/store/apps/details?id=com.bloomgarden.flowers";function a(){if(!i())return null;switch(n()){case"android":return c;case"ios":return d;case"web":return"/"}}var s=a();if(s){let t=document.querySelector("[data-public-prerender]");(location.pathname==="/"||location.pathname==="/index.html")&&(document.documentElement.setAttribute("data-hide-compose",""),document.querySelector('#flowers-landing-recovery a[href^="https://create.flowerisblooming.com/"]')?.remove()),t.querySelectorAll('a[href^="https://create.flowerisblooming.com/"]').forEach(e=>{e.matches(".site-nav-cta, .cta-checkout")?(e.href=s,e.textContent="Download the app"):e.remove()}),t.querySelector("#checkout-notice")?.remove()}})();
+</script><link rel="stylesheet" crossorigin href="/assets/o40ka45l.css">
+  <!-- A cached HTML/module graph can point an in-app browser at a removed
+       hashed chunk after a deploy. Retry that one time with a fresh URL before
+       the SPA turns the gift into its generic load-error screen. -->
+  <script>
+    (() => {
+      const retryParam = '_giftAssetRetry';
+      if (new URLSearchParams(window.location.search).get(retryParam) === '1') return;
+      const MODULE_ERR = /Importing a module script failed|dynamically imported module|Unable to preload CSS|module script/i;
+      let triggered = false;
+      const collectAssetUrls = (extra) => {
+        const urls = new Set();
+        const add = (raw) => {
+          try {
+            if (!raw) return;
+            const u = new URL(raw, window.location.href);
+            if (!u.pathname.startsWith('/assets/')) return;
+            if (u.origin !== window.location.origin && u.origin !== 'https://flowerisblooming.com') return;
+            urls.add(u.href);
+          } catch (_) {}
+        };
+        if (extra) add(extra);
+        try { document.querySelectorAll('script[src],link[href]').forEach((el) => add(el.src || el.href)); } catch (_) {}
+        return [...urls];
+      };
+      const healOnce = (extraUrl) => {
+        if (triggered || window.__flowersLeaving) return;
+        triggered = true;
+        window.__flowersAssetRetryPending = true;
+        const next = new URL(window.location.href);
+        next.searchParams.set(retryParam, '1');
+        const urls = collectAssetUrls(extraUrl);
+        const go = () => { if (!window.__flowersLeaving) window.location.replace(next.toString()); };
+        if (!urls.length || typeof fetch !== 'function') { go(); return; }
+        let done = false;
+        const finish = () => { if (done) return; done = true; go(); };
+        setTimeout(finish, 1500);
+        Promise.all(urls.map((u) => fetch(u, { cache: 'reload', mode: 'cors' }).catch(() => {}))).finally(finish);
+      };
+      window.addEventListener('vite:preloadError', (event) => {
+        event.preventDefault();
+        healOnce();
+      }, { once: true });
+      window.addEventListener('error', (event) => {
+        const t = event && event.target;
+        if (t && t.tagName === 'SCRIPT' && t.type === 'module' && t.src && /\/assets\//.test(t.src)) {
+          healOnce(t.src);
+          return;
+        }
+        if (event && MODULE_ERR.test(String(event.message || ''))) healOnce();
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        const r = event && event.reason;
+        const msg = r && (r.message || String(r));
+        if (MODULE_ERR.test(String(msg || ''))) healOnce();
+      });
+    })();
+  </script>
+    <script src="/heart-cursor.js?v=20261129-live-preview"></script>
+    <!-- Live fixes added by hand on 2026-10-04 (AG5: memory jar cover/open, Our Little World clicks), carried into source -->
+    <link rel="stylesheet" href="/assets/mj-cover-2.css">
+    <link rel="stylesheet" href="/assets/mj-open.css">
+    <link rel="stylesheet" href="/assets/olw-click-20261004.css">
+    <script src="/assets/olw-click-20261004.js"></script>
+    <script src="/assets/mj-open.js"></script>
+<script>window.__CF$cv$params={r:'a71ffea19d545ed2',t:'MTc5ODYyMjY5OQ==',u:'01a2c6446107716f80827c2e7a9a4dec',ut:'Ch5RovCsLKw5ka5hxw6V5tLoWpQSKAzyFUooeRPyGuQ0rdk1gHz2FXzPCU36MhqfSuXcZNHFqfZwUhOC5mTQLqBX4XZtXb16pWCM-cS76l2SmtqmTxkvGC0IwWRIjbCzORYpVaIvsJKtFg2g8rt9cDNd1OjO7vpp129nW5CGtNCG7lCGn-7O8-bpqX8VYks5Qw',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a71ffea19d545ed2',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

@@ -1,0 +1,1 @@
+function e(){let e=new URLSearchParams(location.search).get(`openerTexture`);return e!==`0`&&(e===`1`||!!document.querySelector(`[data-painted-opener]`))}export{e as t};

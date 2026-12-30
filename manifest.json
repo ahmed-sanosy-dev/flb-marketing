@@ -1,0 +1,27 @@
+{
+  "name": "Flowers",
+  "short_name": "Flowers",
+  "description": "Flowers is a botanical gift studio for creating private flower gifts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#083b2b",
+  "theme_color": "#083b2b",
+  "icons": [
+    {
+      "src": "https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/app-icon.webp",
+      "sizes": "1024x1024",
+      "type": "image/webp"
+    }
+  ]
+}

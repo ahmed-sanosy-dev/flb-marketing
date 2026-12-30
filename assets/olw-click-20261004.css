@@ -1,0 +1,12 @@
+html.gift-zoom-locked body.page-gift .screen-wrapper:has(#our-little-world),
+html.gift-zoom-locked body.page-gift .screen-wrapper.screen-active:has(#our-little-world) {
+  max-width: 100% !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  position: fixed !important;
+  inset: 0 !important;
+  transform: none !important;
+  align-items: stretch !important;
+  overflow: visible !important;
+}

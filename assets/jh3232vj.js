@@ -1,0 +1,12 @@
+import{o as e}from"./dlasjfsa.js";function t(t,n){let r=(t.recipientName??``).trim(),i=(t.senderName??``).trim(),a=r?`for ${r}`:`for you`,o=i?`with love, ${i}`:``,s=0,c=t=>t.split(` `).map(t=>`<b class="w">${Array.from(t).map(t=>`<i style="--i:${s++}">${e(t)}</i>`).join(``)}</b>`).join(`<i class="sp"> </i>`),l=`<div class="${n.prefix}-words" aria-label="${e(o?`${a}, ${o}`:a)}">
+      <div class="${n.prefix}-for" aria-hidden="true">${c(a)}</div>
+      ${o?`<div class="${n.prefix}-from" aria-hidden="true">${c(o)}</div>`:``}
+    </div>`,u=n.prefix,d=Math.min(10.5,200/Math.max(1,Array.from(a).length)),f=`
+      @font-face{font-family:'${u} Serif';font-style:italic;font-weight:400;font-display:swap;src:url(${n.fontUrl}) format('woff2')}
+      .${u}-words{position:absolute;left:16px;right:16px;${n.top?`top:${n.top};`:``}${n.bottom?`bottom:${n.bottom};`:``}z-index:3;text-align:center;pointer-events:none;color:${n.color};
+        font-family:'${u} Serif','Cormorant Garamond',Georgia,serif;font-style:italic;text-shadow:0 0 18px ${n.glow},0 1px 2px rgba(0,0,0,.35)}
+      .${u}-for{font-size:clamp(26px,${d.toFixed(2)}vw,64px);line-height:1;letter-spacing:.01em}
+      .${u}-from{margin-top:.55em;font-size:clamp(15px,4.2vw,22px);letter-spacing:.04em;opacity:.86}
+      .${u}-words i{display:inline-block;font-style:inherit;opacity:0;will-change:transform,opacity}
+      .${u}-words i.sp{width:.28em}
+      .${u}-words b.w{font-weight:inherit;white-space:nowrap}`,p=[],m=[];return{html:l,css:f,mount(e){p=Array.from(e.querySelectorAll(`.${u}-words i:not(.sp)`)),p.forEach((e,t)=>m.push(t*.618034%1))},update(e,t,r){let i=Math.max(1,p.length);p.forEach((a,o)=>{let s=Math.min(1,Math.max(0,e*1.6-o/i*.6)),c=Math.min(1,Math.max(0,t*1.8-o/i*.5-m[o]*.25)),l=c*c,u=m[o];if(n.away===`fade`){a.style.opacity=String(s*(1-c)),a.style.transform=`translateY(${((1-s)*18).toFixed(1)}px)`,n.lite||(a.style.filter=s<1||c>0?`blur(${((1-s)*6+c*7).toFixed(2)}px)`:``);return}let d=n.away===`right`?l*140+Math.sin(r*3+u*9)*6*c:(u-.5)*60*l,f=n.away===`right`?-l*14+Math.sin(c*5+u*7)*3*c:-l*60,p=(u-.5)*160*l,h=1+(n.away===`up`?1.6:.6)*l;a.style.opacity=String(s*(1-c)),a.style.transform=`translate(${d.toFixed(2)}vw, calc(${f.toFixed(2)}vh + ${((1-s)*18).toFixed(1)}px)) rotate(${p.toFixed(1)}deg) scale(${h.toFixed(3)})`,n.lite||(a.style.filter=s<1||c>0?`blur(${((1-s)*6+c*4).toFixed(2)}px)`:``)})}}}export{t};

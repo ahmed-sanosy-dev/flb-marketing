@@ -1,0 +1,1 @@
+import{E as e}from"./magqhlmq.js";import{a as t}from"./mqjpd9mv.js";var n=e({isLowTier:()=>r});function r(){let e=new URLSearchParams(location.search).get(`quality`);return e===`high`?document.documentElement.dataset.quality=`high`:(e===`low`||e===`medium`)&&(document.documentElement.dataset.quality=`low`),t()}export{n,r as t};

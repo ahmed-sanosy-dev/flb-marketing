@@ -1,0 +1,1 @@
+var e=`star-flowers`,t=[`original`,`sakura`,`marigold`,`snow`,`aurora`,`rose`];function n(e){if(typeof e!=`string`)return;let n=e.trim().toLowerCase();return t.includes(n)?n:void 0}function r(e){return n(e)??`original`}function i(e){let t=n(e);return t&&t!==`original`?t:void 0}var a=`starLook`;function o(e){return n(e.get(a))}export{r as a,o as i,t as n,i as o,n as r,e as t};

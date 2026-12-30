@@ -1,0 +1,16 @@
+{
+  "name": "Matcha For You",
+  "short_name": "Matcha For You",
+  "description": "A soft matcha café gift — love letters, memories, and a final surprise.",
+  "start_url": "/matcha-cafe",
+  "scope": "/matcha-cafe",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F0E6",
+  "theme_color": "#9DBB7A",
+  "icons": [
+    { "src": "https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/matcha-cafe/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "https://media.flowerisblooming.com/gift-runtime-media/v1-20260808/matcha-cafe/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["lifestyle", "entertainment"]
+}

@@ -1,0 +1,1 @@
+import{b as e,d as t,f as n,g as r}from"./magqhlmq.js";function i(i){return!i||i.kind!==`intro`||typeof i.introId!=`string`||e(i.introSong)?!1:t(i.introId)?!0:n(i.introId)&&!!r(i.introSong)}export{i as t};

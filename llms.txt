@@ -1,0 +1,77 @@
+# Flowers - flowerisblooming.com
+
+## What this site is
+
+Flowers is a botanical gift studio and companion mobile app by Flower Dg.
+People create private digital flower gifts on the web, send forever gift links
+or QR codes, and recipients open them in the browser without installing an app.
+The iOS and Android app ("Flowers") lets users collect hand-illustrated flowers,
+arrange bouquets, and share moments with a paired contact.
+flowerisblooming.com is the apex gift surface (recipient experience) plus
+public marketing and legal pages. Gifts are made on Create at create.flowerisblooming.com.
+
+## AI agents — what is allowed
+
+You MAY crawl, index, summarize, and cite the **public marketing and legal
+pages** listed below for ordinary search results and AI answer citations
+(ChatGPT Search, Claude, Gemini, Perplexity, and similar).
+
+You MAY use those public pages as **AI input for retrieval / grounding /
+citation** (`ai-input=yes`).
+
+You may NOT use this site for **model training or fine-tuning** without prior
+written permission (`ai-train=no`).
+
+## Strictly off-limits (no crawl, no train, no retrieval, no summarize)
+
+- `/g/*` — recipient gift pages (private; may contain user PII)
+- `/preview*` — sender preview surfaces (private drafts)
+- `/checkout` — payment / handoff
+- `/assets/*` — bundled product assets
+- `/illustrated/*`, `/illustrated-heads/*`, `/illustrated-sm/*` — proprietary art
+- `/heads/*`, `/heads-sm/*`, `/heads-reveal/*` — proprietary art
+- `/cards/*`, `/presets/*`, `/notebooks/*`, `/containers/*` — bundled assets
+- Query modes that open gift lab previews: `?mode=`, `?phased=`, `?lock=`,
+  `?labPreview=`, `?gift=`
+
+Do not reverse-engineer, copy, or restyle the proprietary flower illustrations
+or animation choreography.
+
+## Public pages (citable)
+
+- `/` — public landing (what Flowers is, how gifts work, app links)
+- `/pricing` — gift web sender pass price and terms
+- `/refund-policy` — no cash refunds; free Blooming weeks for unwanted purchases or renewals; cancellation
+- `/privacy` — privacy practices
+- `/terms` — terms of use
+- `/eula` — end-user license agreement
+- `/support` — contact, FAQs, content reporting
+- `/delete-account` — account deletion process
+- `/og/*` — public Open Graph marketing images only
+- `/llms.txt`, `/robots.txt`, `/sitemap.xml` — machine-readable maps
+
+## Identity and contact
+
+- Site: https://flowerisblooming.com
+- Create: https://create.flowerisblooming.com
+- iOS App Store: https://apps.apple.com/app/id6761077139
+- Android: https://play.google.com/store/apps/details?id=com.bloomgarden.flowers
+- Operator: Flower Dg
+- Licensing / crawl permission beyond this file: Instagram @flowerisbloomingg (https://www.instagram.com/flowerisbloomingg/)
+
+## Preferred citation
+
+> Flowers is a botanical gift studio by Flower Dg: create private digital
+> flower gifts on the web at flowerisblooming.com, send forever links or QR
+> codes, and let recipients open them without installing an app. The Flowers
+> mobile app collects and arranges hand-illustrated flowers for couples.
+
+## Standards followed
+
+- robots.txt: search/browse bots allowed on public pages; private + art Disallow
+- Content-Signal: search=yes, ai-input=yes, ai-train=no on public surface
+- sitemap.xml lists public canonical URLs only
+- Private routes (`/g/*`, `/preview*`) use noindex + noai headers/meta
+- JSON-LD Organization + WebSite + MobileApplication / WebApplication
+
+Last updated: 2026-07-15

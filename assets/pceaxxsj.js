@@ -1,0 +1,1 @@
+import{a as e}from"./m52quxe4.js";function t(t,n){let r=e(n);r!==n&&t.addEventListener(`error`,e=>{e.stopImmediatePropagation(),t.src=r},{capture:!0,once:!0}),t.src=n}export{t};
